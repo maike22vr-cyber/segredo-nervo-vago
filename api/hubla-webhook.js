@@ -1,3 +1,5 @@
+import { getSupabaseConfig } from "./_supabase.js";
+
 function deepFind(obj, keys) {
   if (!obj || typeof obj !== "object") return null;
   for (const k of keys) {
@@ -17,8 +19,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, info: "Webhook Hubla ativo. Envie eventos POST da Hubla para esta URL." });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+  const { supabaseUrl, supabaseKey, headers } = getSupabaseConfig();
   if (!supabaseUrl || !supabaseKey) {
     return res.status(200).json({ ok: true, skipped: "DB not configured" });
   }
@@ -49,20 +50,11 @@ export default async function handler(req, res) {
     const rawAmount = Number(deepFind(payload, ["totalAmountCents", "amountCents", "amount", "value", "total"]) || 47);
     const amountBRL = rawAmount >= 500 ? Number((rawAmount / 100).toFixed(2)) : rawAmount;
 
-    const baseUrl = supabaseUrl.replace(/\/$/, "");
-    const headers = {
-      "Content-Type": "application/json",
-      apikey: supabaseKey,
-    };
-    if (!supabaseKey.startsWith("sb_")) {
-      headers.Authorization = `Bearer ${supabaseKey}`;
-    }
-
     if (sck) {
-      const checkRes = await fetch(`${baseUrl}/rest/v1/quiz_sessions?session_id=eq.${encodeURIComponent(sck)}&select=session_id`, { headers });
+      const checkRes = await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?session_id=eq.${encodeURIComponent(sck)}&select=session_id`, { headers });
       const found = await checkRes.json();
       if (Array.isArray(found) && found.length > 0) {
-        await fetch(`${baseUrl}/rest/v1/quiz_sessions?session_id=eq.${encodeURIComponent(sck)}`, {
+        await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?session_id=eq.${encodeURIComponent(sck)}`, {
           method: "PATCH",
           headers,
           body: JSON.stringify({
@@ -77,8 +69,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Fallback: associa à sessão recente com clique no checkout e mesmo utm_content ou cria registro atribuído
-    await fetch(`${baseUrl}/rest/v1/quiz_sessions?on_conflict=session_id`, {
+    await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?on_conflict=session_id`, {
       method: "POST",
       headers: { ...headers, Prefer: "resolution=merge-duplicates,return=minimal" },
       body: JSON.stringify({

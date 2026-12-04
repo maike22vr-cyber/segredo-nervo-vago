@@ -1,10 +1,11 @@
+import { getSupabaseConfig } from "./_supabase.js";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+  const { supabaseUrl, supabaseKey, headers } = getSupabaseConfig();
 
   if (!supabaseUrl || !supabaseKey) {
     return res.status(200).json({ ok: true, mode: "unconfigured_db" });
@@ -37,18 +38,12 @@ export default async function handler(req, res) {
       row.checkout_clicked = true;
     }
 
-    const headers = {
-      "Content-Type": "application/json",
-      apikey: supabaseKey,
-      Prefer: "resolution=merge-duplicates,return=minimal",
-    };
-    if (!supabaseKey.startsWith("sb_")) {
-      headers.Authorization = `Bearer ${supabaseKey}`;
-    }
-
-    const r = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/quiz_sessions?on_conflict=session_id`, {
+    const r = await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?on_conflict=session_id`, {
       method: "POST",
-      headers,
+      headers: {
+        ...headers,
+        Prefer: "resolution=merge-duplicates,return=minimal",
+      },
       body: JSON.stringify(row),
     });
 

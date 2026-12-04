@@ -1,17 +1,18 @@
+import { getSupabaseConfig } from "./_supabase.js";
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const expectedPin = process.env.ADMIN_PIN || "2026";
-  const providedPin = req.headers["x-admin-pin"] || req.query?.pin || "";
+  const expectedPin = String(process.env.ADMIN_PIN || "2026").trim();
+  const providedPin = String(req.headers["x-admin-pin"] || req.query?.pin || "").trim();
 
-  if (String(providedPin) !== String(expectedPin)) {
+  if (providedPin !== expectedPin) {
     return res.status(401).json({ error: "PIN incorreto" });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+  const { supabaseUrl, supabaseKey, headers } = getSupabaseConfig();
 
   if (!supabaseUrl || !supabaseKey) {
     return res.status(200).json({
@@ -29,12 +30,7 @@ export default async function handler(req, res) {
       filterQuery += `&created_at=gte.${encodeURIComponent(since)}`;
     }
 
-    const headers = { apikey: supabaseKey };
-    if (!supabaseKey.startsWith("sb_")) {
-      headers.Authorization = `Bearer ${supabaseKey}`;
-    }
-
-    const r = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/quiz_sessions?${filterQuery}`, {
+    const r = await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?${filterQuery}`, {
       headers,
     });
 
