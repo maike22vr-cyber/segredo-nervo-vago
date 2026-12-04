@@ -27,3 +27,4 @@ create index if not exists idx_quiz_sessions_utm_campaign on public.quiz_session
 create index if not exists idx_quiz_sessions_purchased on public.quiz_sessions (purchased);
 
 alter table public.quiz_sessions enable row level security;
+grant all on table public.quiz_sessions to postgres, service_role;

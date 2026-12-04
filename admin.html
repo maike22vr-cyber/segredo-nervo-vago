@@ -665,6 +665,31 @@
   </header>
 
   <main class="wrap">
+    <!-- Caixa Visível de Desbloqueio do Banco Real (Sem window.prompt bloqueado pelo navegador!) -->
+    <section class="panel" id="pinAuthBox" style="display: none; background: var(--night); color: #ffffff; border-color: #2c3d6b;">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h2 style="font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #ffffff;">
+            Desbloquear Banco de Dados Real (Supabase)
+          </h2>
+          <p style="font-size: 13.5px; color: #c8d4ee; margin-top: 3px;" id="pinStatusText">
+            Digite a senha que você salvou na variável <strong>ADMIN_PIN</strong> lá na Vercel para ver seus leads e vendas reais.
+          </p>
+        </div>
+        <form id="pinForm" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <input
+            type="password"
+            id="pinField"
+            placeholder="Sua senha ADMIN_PIN"
+            style="background: #ffffff; color: #17203a; border: 2px solid #d5deed; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; font-weight: 700; min-width: 210px;"
+          />
+          <button type="submit" class="action-btn green" style="padding: 11px 18px; font-size: 14px;">
+            Carregar Dados Reais
+          </button>
+        </form>
+      </div>
+    </section>
+
     <!-- Filtro Global de Coorte -->
     <section class="filter-strip">
       <div class="cohort-pills">
@@ -858,12 +883,13 @@
         <table class="data-table">
           <thead>
             <tr>
+              <th>Horário</th>
               <th>Nome</th>
               <th>Campanha</th>
               <th>Público (Conjunto)</th>
               <th>Criativo</th>
               <th>Dor Principal</th>
-              <th>Status / Valor</th>
+              <th>Status / Ação</th>
             </tr>
           </thead>
           <tbody id="sessionsTableBody"></tbody>
@@ -1112,40 +1138,58 @@
         whSpan.textContent = window.location.origin + "/api/hubla-webhook";
       }
 
-      async function loadCloudData() {
-        let pin = sessionStorage.getItem("snv_admin_pin") || "";
-        if (!pin) {
-          pin = window.prompt("Digite o PIN de acesso ao Painel (Padrão: 2026):", "") || "";
-          if (!pin) {
-            currentMode = "demo";
-            syncModeButtons();
-            renderAll();
-            return;
-          }
+      const PIN_STORAGE_KEY = "snv_admin_pin_v2";
+      let cloudUnlocked = false;
+
+      async function loadCloudData(explicitPin) {
+        const pinBox = document.getElementById("pinAuthBox");
+        const pinMsg = document.getElementById("pinStatusText");
+        const savedPin = explicitPin !== undefined ? explicitPin : (localStorage.getItem(PIN_STORAGE_KEY) || "");
+
+        if (!savedPin) {
+          cloudUnlocked = false;
+          pinBox.style.display = "block";
+          renderAll();
+          return;
         }
+
         const days = document.getElementById("daysSelect").value || "30";
         try {
           const r = await fetch(`/api/stats?days=${encodeURIComponent(days)}`, {
-            headers: { "x-admin-pin": pin }
+            headers: { "x-admin-pin": savedPin }
           });
           if (r.status === 401) {
-            sessionStorage.removeItem("snv_admin_pin");
-            alert("PIN incorreto!");
+            localStorage.removeItem(PIN_STORAGE_KEY);
+            cloudUnlocked = false;
+            pinBox.style.display = "block";
+            pinMsg.innerHTML = `<span style="color: #ffd84a; font-weight: 700;">Senha incorreta!</span> Confira o valor exato que você colocou em <strong>ADMIN_PIN</strong> nas Environment Variables da Vercel.`;
+            renderAll();
             return;
           }
           if (!r.ok) throw new Error("API indisponível localmente");
-          sessionStorage.setItem("snv_admin_pin", pin);
+          localStorage.setItem(PIN_STORAGE_KEY, savedPin);
+          cloudUnlocked = true;
+          pinBox.style.display = "none";
           const data = await r.json();
           cloudSessions = Array.isArray(data.sessions) ? data.sessions : [];
-          cloudStatusMsg = data.configured === false ? " (Conecte o Supabase na Vercel p/ gravar tráfego real — veja README)" : "";
+          cloudStatusMsg = data.configured === false ? " (Conecte o Supabase na Vercel)" : "";
           renderAll();
         } catch (err) {
-          // Quando aberto localmente sem serverless Vercel, cai suavemente para Simulação
           currentMode = "demo";
+          pinBox.style.display = "none";
           syncModeButtons();
           renderAll();
         }
       }
+
+      document.getElementById("pinForm").onsubmit = (ev) => {
+        ev.preventDefault();
+        const typed = document.getElementById("pinField").value.trim();
+        if (!typed) return;
+        currentMode = "cloud";
+        syncModeButtons();
+        loadCloudData(typed);
+      };
 
       function syncModeButtons() {
         document.getElementById("modeCloudBtn").classList.toggle("active", currentMode === "cloud");
@@ -1496,10 +1540,13 @@
         });
 
         /* Individual Sessions Table */
-        const recent = sessions.slice(0, 14);
+        const recent = sessions.slice(0, 50);
         document.getElementById("sessionsTableBody").innerHTML = recent.length
           ? recent.map((s) => {
               const a = s.answers || {};
+              const dtStr = s.startedAt
+                ? new Date(s.startedAt).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+                : (typeof s.hour === "number" ? `${String(s.hour).padStart(2, "0")}h` : "—");
               const statusHtml = s.purchased
                 ? `<span class="status-tag paid">COMPROU · ${moneyBRL(s.purchaseValue || 47)}</span>`
                 : s.checkoutClicked
@@ -1507,18 +1554,40 @@
                   : s.maxPage >= 28
                     ? `<span class="status-tag offer">Viu Oferta (T28)</span>`
                     : `<span class="status-tag mid">Parou na Tela ${String(s.maxPage).padStart(2, "0")}</span>`;
+              const markBtn = currentMode === "cloud" && !s.purchased
+                ? `<button type="button" class="mark-paid-btn" data-sid="${s.id}" style="margin-left: 8px; border: 1px solid var(--go-border); background: var(--go-tint); color: var(--go); font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; cursor: pointer;">+ Marcar Venda</button>`
+                : "";
               return `
                 <tr>
+                  <td class="num" style="font-size: 12px; color: var(--ink-muted); white-space: nowrap;">${dtStr}</td>
                   <td style="font-weight: 700;">${a.name || "Visitante s/ nome"}</td>
                   <td style="font-size: 12.5px;">${s.utm_campaign || "direto"}</td>
                   <td style="font-size: 12.5px;">${s.utm_medium || "—"}</td>
                   <td style="font-weight: 600; font-size: 12.5px;">${s.utm_content || "direto"}</td>
                   <td style="font-size: 12.5px;">${LABELS.dayImpact[a.dayImpact] || LABELS.mindState[a.mindState] || "—"}</td>
-                  <td>${statusHtml}</td>
+                  <td style="white-space: nowrap;">${statusHtml}${markBtn}</td>
                 </tr>
               `;
             }).join("")
-          : `<tr><td colspan="6" style="color: var(--ink-muted);">Nenhuma sessão registrada neste modo.</td></tr>`;
+          : `<tr><td colspan="7" style="color: var(--ink-muted);">Nenhuma sessão registrada neste modo (desbloqueie com seu PIN acima se estiver em Produção).</td></tr>`;
+
+        document.querySelectorAll(".mark-paid-btn").forEach((btn) => {
+          btn.onclick = async () => {
+            const sid = btn.dataset.sid;
+            const valStr = window.prompt("Valor da venda aprovada na Hubla (R$):", "47");
+            if (!valStr) return;
+            const val = parseFloat(valStr.replace(",", ".")) || 47;
+            const pin = localStorage.getItem(PIN_STORAGE_KEY) || "";
+            btn.textContent = "Salvando...";
+            const resp = await fetch("/api/mark-sale", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-admin-pin": pin },
+              body: JSON.stringify({ sessionId: sid, purchased: true, value: val })
+            });
+            if (resp.ok) loadCloudData();
+            else alert("Erro ao salvar venda.");
+          };
+        });
       }
 
       /* Navigation & Controls */

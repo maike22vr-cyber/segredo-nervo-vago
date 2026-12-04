@@ -27,20 +27,36 @@ export default async function handler(req, res) {
   try {
     const payload = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const eventType = String(payload.type || payload.event || payload.status || "").toLowerCase();
+    const innerStatus = String(deepFind(payload, ["status", "paymentStatus", "invoiceStatus"]) || "").toLowerCase();
+
+    const isIgnored =
+      eventType.includes("pending") ||
+      eventType.includes("created") ||
+      eventType.includes("expired") ||
+      eventType.includes("refund") ||
+      eventType.includes("canceled") ||
+      innerStatus === "pending" ||
+      innerStatus === "canceled";
 
     const isPaid =
-      eventType.includes("payment_succeeded") ||
-      eventType.includes("paid") ||
-      eventType.includes("approved") ||
-      eventType.includes("sale") ||
-      eventType.includes("purchase") ||
-      String(deepFind(payload, ["status", "paymentStatus"]) || "").toLowerCase() === "paid";
+      !isIgnored &&
+      (eventType.includes("payment_succeeded") ||
+        eventType.includes("paid") ||
+        eventType.includes("approved") ||
+        eventType.includes("completed") ||
+        eventType.includes("newsale") ||
+        eventType.includes("sale") ||
+        eventType.includes("purchase") ||
+        innerStatus === "paid" ||
+        innerStatus === "approved" ||
+        innerStatus === "completed");
 
     if (!isPaid) {
-      return res.status(200).json({ ok: true, ignored_event: eventType });
+      return res.status(200).json({ ok: true, ignored_event: eventType || innerStatus });
     }
 
     const sck = deepFind(payload, ["sck", "session_id", "sessionId"]);
+    const buyerFirstName = String(deepFind(payload, ["firstName", "first_name", "name", "customerName"]) || "").trim().split(/\s+/)[0].toLowerCase();
     const utmCampaign = deepFind(payload, ["utm_campaign", "utmCampaign"]) || "hubla_direto";
     const utmMedium = deepFind(payload, ["utm_medium", "utmMedium"]) || "hubla_direto";
     const utmContent = deepFind(payload, ["utm_content", "utmContent", "src"]) || "hubla_direto";
@@ -50,6 +66,7 @@ export default async function handler(req, res) {
     const rawAmount = Number(deepFind(payload, ["totalAmountCents", "amountCents", "amount", "value", "total"]) || 47);
     const amountBRL = rawAmount >= 500 ? Number((rawAmount / 100).toFixed(2)) : rawAmount;
 
+    // 1) Tentativa exata via sck (session_id)
     if (sck) {
       const checkRes = await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?session_id=eq.${encodeURIComponent(sck)}&select=session_id`, { headers });
       const found = await checkRes.json();
@@ -69,6 +86,36 @@ export default async function handler(req, res) {
       }
     }
 
+    // 2) Se a Hubla não devolveu sck, busca a sessão recente (últimas 12h) que clicou no checkout
+    const since12h = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+    const recentRes = await fetch(
+      `${supabaseUrl}/rest/v1/quiz_sessions?purchased=eq.false&created_at=gte.${encodeURIComponent(since12h)}&order=updated_at.desc&limit=40`,
+      { headers }
+    );
+    const recentList = await recentRes.json();
+    if (Array.isArray(recentList) && recentList.length > 0) {
+      const candidate =
+        recentList.find((r) => buyerFirstName && String(r.answers?.name || "").trim().toLowerCase().startsWith(buyerFirstName)) ||
+        recentList.find((r) => r.checkout_clicked && utmContent !== "hubla_direto" && r.utm_content === utmContent) ||
+        recentList.find((r) => r.checkout_clicked);
+
+      if (candidate) {
+        await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?session_id=eq.${encodeURIComponent(candidate.session_id)}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({
+            checkout_clicked: true,
+            purchased: true,
+            purchase_value: amountBRL,
+            hubla_invoice_id: invoiceId,
+            updated_at: new Date().toISOString(),
+          }),
+        });
+        return res.status(200).json({ ok: true, matched: "recent_checkout_session", session_id: candidate.session_id, value: amountBRL });
+      }
+    }
+
+    // 3) Fallback: cria registro de venda atribuído às UTMs
     await fetch(`${supabaseUrl}/rest/v1/quiz_sessions?on_conflict=session_id`, {
       method: "POST",
       headers: { ...headers, Prefer: "resolution=merge-duplicates,return=minimal" },

@@ -1,11 +1,11 @@
-import { getSupabaseConfig } from "./_supabase.js";
+import { getSupabaseConfig, getExpectedAdminPin } from "./_supabase.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const expectedPin = String(process.env.ADMIN_PIN || "2026").trim();
+  const expectedPin = getExpectedAdminPin();
   const providedPin = String(req.headers["x-admin-pin"] || req.query?.pin || "").trim();
 
   if (providedPin !== expectedPin) {
@@ -18,13 +18,13 @@ export default async function handler(req, res) {
     return res.status(200).json({
       configured: false,
       sessions: [],
-      message: "Conecte SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY nas Environment Variables da Vercel para ativar dados reais.",
+      message: "Conecte SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY nas Environment Variables da Vercel.",
     });
   }
 
   try {
     const days = parseInt(req.query?.days || "30", 10);
-    let filterQuery = "select=*&order=created_at.desc&limit=2000";
+    let filterQuery = "select=*&utm_source=neq.diagnostico&order=created_at.desc&limit=2000";
     if (Number.isFinite(days) && days > 0 && days < 3650) {
       const since = new Date(Date.now() - days * 86400 * 1000).toISOString();
       filterQuery += `&created_at=gte.${encodeURIComponent(since)}`;

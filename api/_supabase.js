@@ -4,7 +4,6 @@ export function getSupabaseConfig() {
   const supabaseUrl = urlMatch ? urlMatch[0] : rawUrl.trim().replace(/\/$/, "");
 
   let rawKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
-  // Caso tenha vindo no formato NOME=valor ou entre aspas
   if (rawKey.includes("=")) {
     const secretMatch = rawKey.match(/(sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+|sb_publishable_[A-Za-z0-9_-]+)/);
     if (secretMatch) rawKey = secretMatch[1];
@@ -20,4 +19,12 @@ export function getSupabaseConfig() {
   }
 
   return { supabaseUrl, supabaseKey: rawKey, headers };
+}
+
+export function getExpectedAdminPin() {
+  let raw = String(process.env.ADMIN_PIN || "2026").trim();
+  if (raw.toUpperCase().startsWith("ADMIN_PIN=")) {
+    raw = raw.slice("ADMIN_PIN=".length).trim();
+  }
+  return raw.replace(/^["']|["']$/g, "").trim();
 }
