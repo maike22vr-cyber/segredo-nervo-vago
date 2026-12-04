@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inteligência de Funil &amp; UTMs — Segredo do Nervo Vago</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f3f5fa;
+      --surface: #ffffff;
+      --surface-subtle: #eaeff7;
+      --night: #17203a;
+      --ink: #17203a;
+      --ink-secondary: #3e4a63;
+      --ink-muted: #56637e;
+      --border: #d5deed;
+      --brand: #1769aa;
+      --brand-tint: #e8f2fb;
+      --go: #1d8332;
+      --go-tint: #e7f6eb;
+      --go-border: #a3dcb0;
+      --warn: #9a5b00;
+      --warn-tint: #fef5e6;
+      --warn-border: #f3d092;
+      --pain: #b91c22;
+      --pain-tint: #fdeeee;
+      --pain-border: #f3babc;
+      --font-display: "Sora", system-ui, -apple-system, sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(17, 26, 52, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-color: #b4c2db transparent;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--night);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #25335a;
+      color: #ffd84a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #233055;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(213, 222, 237, 0.18);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #cbd6ee;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--night);
+    }
+
+    .action-btn {
+      border: 1px solid rgba(213, 222, 237, 0.28);
+      background: #233055;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: #2f406e;
+    }
+
+    .action-btn.green {
+      background: var(--go);
+      border-color: var(--go);
+    }
+
+    .action-btn.green:hover {
+      background: #166827;
+    }
+
+    /* Main Navigation Tabs inside Header */
+    .main-tabs {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 22px;
+      border-top: 1px solid rgba(213, 222, 237, 0.12);
+    }
+
+    .main-tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #bcc8e4;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .main-tab-btn:hover {
+      color: #ffffff;
+    }
+
+    .main-tab-btn.active {
+      color: #ffd84a;
+      border-bottom-color: #ffd84a;
+    }
+
+    /* Container */
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Filter Bar */
+    .filter-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .cohort-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cohort-pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cohort-pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .cohort-pill.active-paid {
+      background: var(--go);
+      border-color: var(--go);
+      color: #ffffff;
+    }
+
+    /* Summary Ledger Table */
+    .ledger-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      overflow: hidden;
+    }
+
+    .ledger-cell {
+      padding: 15px 17px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ledger-cell:last-child {
+      border-right: none;
+    }
+
+    .ledger-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .ledger-val {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .ledger-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Copilot Diagnostic Banner */
+    .copilot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .diag-box {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .diag-box.bottleneck {
+      background: var(--pain-tint);
+      border: 1px solid var(--pain-border);
+      color: #691115;
+    }
+
+    .diag-box.creative {
+      background: var(--go-tint);
+      border: 1px solid var(--go-border);
+      color: #124a20;
+    }
+
+    .diag-box h2 {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .diag-box p {
+      font-size: 13.8px;
+      line-height: 1.48;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Sub-tabs inside UTM Explorer */
+    .utm-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subtab-btn.active {
+      background: var(--night);
+      border-color: var(--night);
+      color: #ffffff;
+    }
+
+    .drill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-tint);
+      border: 1px solid #b5d5f2;
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .drill-chip button {
+      background: none;
+      border: none;
+      color: var(--brand);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Code Box for Meta Ads UTM Copy */
+    .code-strip {
+      background: #131b31;
+      color: #e6eefc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Tables */
+    .funnel-table, .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .funnel-table th, .data-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      background: #f9fbfe;
+      white-space: nowrap;
+    }
+
+    .funnel-table td, .data-table td {
+      padding: 10px 11px;
+      border-bottom: 1px solid #edf1f8;
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+
+    .funnel-table tr.worst-drop {
+      background: #fff6f6;
+    }
+
+    .clickable-row {
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .clickable-row:hover {
+      background: #f4f8fe;
+    }
+
+    .bar-wrap {
+      width: 100%;
+      height: 11px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+
+    .bar-fill.offer {
+      background: var(--go);
+    }
+
+    .drop-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .drop-pill.high {
+      background: var(--pain-tint);
+      color: var(--pain);
+      border: 1px solid var(--pain-border);
+    }
+
+    .drop-pill.ok {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+
+    /* 2x2 Voice of Customer Rankings */
+    .voc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .rank-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rank-pct {
+      color: var(--brand);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .rank-track {
+      height: 9px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rank-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+
+    .rank-bar.green {
+      background: var(--go);
+    }
+
+    .rank-bar.pain {
+      background: var(--pain);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-tag.paid {
+      background: var(--go);
+      color: #ffffff;
+    }
+
+    .status-tag.ic {
+      background: var(--go-tint);
+      color: var(--go);
+      border: 1px solid var(--go-border);
+    }
+
+    .status-tag.offer {
+      background: var(--warn-tint);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .status-tag.mid {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 1024px) {
+      .ledger-strip { grid-template-columns: repeat(3, 1fr); }
+      .ledger-cell { border-bottom: 1px solid var(--border); }
+      .copilot-grid, .voc-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .ledger-strip { grid-template-columns: repeat(2, 1fr); }
+      .wrap { padding: 14px; }
+      .panel { padding: 16px; overflow-x: auto; }
+      .code-strip { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <span class="brand-badge">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-7 4 14 3-7h7"/></svg>
+        </span>
+        <span>Central de Inteligência — Segredo do Nervo Vago</span>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="seg-group" role="tablist" aria-label="Fonte de dados">
+          <button type="button" class="seg-btn active" id="modeCloudBtn">Produção (Banco Real)</button>
+          <button type="button" class="seg-btn" id="modeDemoBtn">Simulação (340)</button>
+          <button type="button" class="seg-btn" id="modeLiveBtn">Local (<span id="liveCountBadge" class="num">0</span>)</button>
+        </div>
+
+        <select id="daysSelect" class="action-btn" aria-label="Período" style="padding: 7px 10px;">
+          <option value="1">Hoje (24h)</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="30" selected>Últimos 30 dias</option>
+          <option value="365">Todo período</option>
+        </select>
+
+        <button type="button" class="action-btn" id="refreshCloudBtn">Atualizar</button>
+        <button type="button" class="action-btn" id="exportCsvBtn">Exportar CSV</button>
+        <button type="button" class="action-btn" id="clearLiveBtn" style="display: none;">Limpar Local</button>
+        <a href="/?utm_source=meta&utm_campaign=CBO_TESTE_MAIKE&utm_medium=Publico_Aberto_TDAH&utm_content=anuncio_0247&utm_term=Instagram_Reels" target="_blank" rel="noopener" class="action-btn green">Abrir Quiz</a>
+      </div>
+    </div>
+
+    <!-- Abas Principais -->
+    <nav class="main-tabs" aria-label="Visões do painel">
+      <button type="button" class="main-tab-btn active" data-maintab="quiz">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
+        <span>Funil &amp; Respostas do Quiz</span>
+      </button>
+      <button type="button" class="main-tab-btn" data-maintab="utms">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>UTMs, Públicos &amp; Origem das Compras</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Filtro Global de Coorte -->
+    <section class="filter-strip">
+      <div class="cohort-pills">
+        <span style="font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-right: 4px;">Recorte de Leads:</span>
+        <button type="button" class="cohort-pill active" data-cohort="all">Todos os Visitantes</button>
+        <button type="button" class="cohort-pill" data-cohort="paid">Compras Pagas na Hubla</button>
+        <button type="button" class="cohort-pill" data-cohort="buyers">Clicaram no Checkout (IC)</button>
+        <button type="button" class="cohort-pill" data-cohort="offer_drop">Viram Oferta e Não Compraram</button>
+      </div>
+      <div style="font-size: 12.5px; color: var(--ink-muted);" id="activeFilterSummary"></div>
+    </section>
+
+    <!-- Indicadores Operacionais Globais -->
+    <section class="ledger-strip" id="kpiLedger"></section>
+
+    <!-- ==========================================
+         ABA 1: FUNIL & RESPOSTAS DO QUIZ
+    =========================================== -->
+    <div id="tabQuizView" style="display: flex; flex-direction: column; gap: 22px;">
+      <section class="copilot-grid" id="copilotSection"></section>
+
+      <section class="voc-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Qual a DOR que mais se repete</h2>
+            <span class="panel-desc">Tela 08 (Impacto no Dia) + Tela 03 (Cabeça na Cama)</span>
+          </div>
+          <div class="rank-list" id="painRank"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Qual o DESEJO nº 1 dos leads</h2>
+            <span class="panel-desc">Tela 13 (Conquistas) + Tela 23 (Resultado Imediato)</span>
+          </div>
+          <div class="rank-list" id="desireRank"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Maiores Objeções e Barreiras</h2>
+            <span class="panel-desc">Tela 11 (O que impede hoje)</span>
+          </div>
+          <div class="rank-list" id="barrierRank"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Sinais Físicos no Corpo</h2>
+            <span class="panel-desc">Tela 04 (Mapa do Nervo Vago)</span>
+          </div>
+          <div class="rank-list" id="zoneRank"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Onde você está perdendo pessoas no Funil (Tela 01 → Tela 28 → Checkout → Compra)</h2>
+            <p class="panel-desc">Linhas em vermelho claro destacam os 3 maiores gargalos percentuais do funil.</p>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="funnel-table">
+            <thead>
+              <tr>
+                <th style="width: 270px;">Etapa do Quiz</th>
+                <th>Retenção Acumulada</th>
+                <th style="width: 90px;">Usuários</th>
+                <th style="width: 105px;">% do Topo</th>
+                <th style="width: 120px;">Queda na Tela</th>
+                <th style="width: 115px;">Tempo Médio</th>
+              </tr>
+            </thead>
+            <tbody id="funnelBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Mapa de Calor por Horário</h2>
+            <p class="panel-desc">Conversão em checkout e compras pagas por faixa de horário de entrada</p>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Janela de Horário</th>
+                <th>Visitas</th>
+                <th>Tempo Rolando</th>
+                <th>Checkout (IC)</th>
+                <th>Compras Pagas</th>
+                <th>Faturamento</th>
+              </tr>
+            </thead>
+            <tbody id="hourTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         ABA 2: UTMs, PÚBLICOS & ORIGEM DAS COMPRAS
+    =========================================== -->
+    <div id="tabUtmsView" style="display: none; flex-direction: column; gap: 22px;">
+      <!-- Explorador Hierárquico Campanha -> Público -> Criativo -> Posicionamento -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Rastreamento de Compras por Campanha, Público e Criativo</h2>
+            <p class="panel-desc">Clique em qualquer Campanha ou Público na tabela para filtrar os Criativos específicos daquele grupo.</p>
+          </div>
+          <div id="drilldownBar"></div>
+        </div>
+
+        <div class="utm-subtabs">
+          <button type="button" class="subtab-btn active" data-utmdim="utm_campaign">1. Campanhas (utm_campaign)</button>
+          <button type="button" class="subtab-btn" data-utmdim="utm_medium">2. Públicos / Conjuntos (utm_medium)</button>
+          <button type="button" class="subtab-btn" data-utmdim="utm_content">3. Criativos / Anúncios (utm_content)</button>
+          <button type="button" class="subtab-btn" data-utmdim="utm_term">4. Posicionamento (utm_term)</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th id="utmColHeader">Nome da Campanha</th>
+                <th>Visitas</th>
+                <th>Iniciaram</th>
+                <th>Oferta (T28)</th>
+                <th>Checkout (IC)</th>
+                <th>Compras Pagas</th>
+                <th>Conv. Venda</th>
+                <th>Faturamento</th>
+                <th>Dor nº 1 nesse Grupo</th>
+              </tr>
+            </thead>
+            <tbody id="utmExplorerBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Configuração de Parâmetros Meta Ads + Webhook Hubla -->
+      <section class="voc-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Script de UTMs para Colar no Meta Ads</h2>
+              <p class="panel-desc">Cole exatamente este código no campo "Parâmetros de URL" de todos os seus anúncios</p>
+            </div>
+          </div>
+          <div class="code-strip">
+            <span id="metaUtmString">utm_source=meta&amp;utm_campaign={{campaign.name}}&amp;utm_medium={{adset.name}}&amp;utm_content={{ad.name}}&amp;utm_term={{placement}}</span>
+            <button type="button" class="action-btn green" id="copyUtmBtn" style="flex-shrink: 0;">Copiar Código</button>
+          </div>
+          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px; line-height: 1.5;">
+            O Meta substitui automaticamente <strong>{{campaign.name}}</strong> pelo nome da Campanha, <strong>{{adset.name}}</strong> pelo Público/Conjunto e <strong>{{ad.name}}</strong> pelo Criativo. O Quiz captura tudo na Tela 1 e repassa junto com o código único da sessão (<strong>sck</strong>) para a Hubla.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Webhook Oficial da Hubla (Vendas Automáticas)</h2>
+              <p class="panel-desc">Cole esta URL em Hubla → Integrações → Webhooks (evento: Fatura Paga / Venda Aprovada)</p>
+            </div>
+          </div>
+          <div class="code-strip">
+            <span id="hublaWebhookUrl">https://seu-dominio.vercel.app/api/hubla-webhook</span>
+            <button type="button" class="action-btn green" id="copyWebhookBtn" style="flex-shrink: 0;">Copiar Webhook</button>
+          </div>
+          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px; line-height: 1.5;">
+            Quando o cliente paga na Hubla, o Webhook lê o código <strong>sck</strong> enviado pelo Quiz e marca automaticamente a <strong>Compra Paga + Valor R$</strong> na Campanha, Público, Criativo e nas respostas daquele cliente.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Últimas Sessões Individuais (Com UTMs + Status Compra) -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Jornada Individual dos Leads &amp; Compradores</h2>
+          <p class="panel-desc">Veja de qual campanha, público e criativo veio cada pessoa e o que ela respondeu</p>
+        </div>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Campanha</th>
+              <th>Público (Conjunto)</th>
+              <th>Criativo</th>
+              <th>Dor Principal</th>
+              <th>Status / Valor</th>
+            </tr>
+          </thead>
+          <tbody id="sessionsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "snv_sessions_v1";
+
+      const STEP_NAMES = {
+        1: "01 · Capa (Segredo do Nervo Vago)",
+        2: "02 · Faixa de Idade",
+        3: "03 · Cabeça ao Apagar a Luz (4 Fotos)",
+        4: "04 · Mapa do Nervo Vago (Multi)",
+        5: "05 · Validação Estatística Dinâmica",
+        6: "06 · Estudo Stanford Medicine",
+        7: "07 · Captura do Primeiro Nome",
+        8: "08 · Dor no Dia Seguinte",
+        9: "09 · Tentativas Anteriores",
+        10: "10 · Absolvição Biológica",
+        11: "11 · Barreiras e Objeções (Multi)",
+        12: "12 · Contraste R$ 350 vs. 5 Minutos",
+        13: "13 · O Que Quer Conquistar (Multi)",
+        14: "14 · Despertar 3h / Cansaço",
+        15: "15 · Como Age em 4 Passos",
+        16: "16 · Calculadora: Minutos na Cama",
+        17: "17 · Calculadora: Horas Dormidas",
+        18: "18 · Calculadora: Meta em Minutos",
+        19: "19 · Rotina Diária",
+        20: "20 · Últimos 30 Minutos na Cama",
+        21: "21 · Gráfico Animado (7 Noites)",
+        22: "22 · Pacto de 7 Noites",
+        23: "23 · Resultado Prioritário nº 1",
+        24: "24 · Loading: Analisando Perfil",
+        25: "25 · Laudo de Hiperativação Vagal",
+        26: "26 · Mural de Provas Reais",
+        27: "27 · Loading: Liberando Áudios",
+        28: "28 · Página de Oferta (R$ 47)"
+      };
+
+      const LABELS = {
+        dayImpact: {
+          foco: "Foco destruído / dia arrastado",
+          humor: "Irritação e falta de paciência",
+          saude: "Ansiedade e saúde cobrando a conta",
+          medo: "Medo e angústia na hora de deitar"
+        },
+        mindState: {
+          "40abas": "40 abas abertas pensando no amanhã",
+          exausto: "Corpo moído, mas mente a mil",
+          "3am": "Acorda às 3h da manhã e trava",
+          demora: "Rola 30+ min até pegar no sono"
+        },
+        goals: {
+          rapido: "Apagar em poucos minutos ao deitar",
+          direto: "Dormir direto sem acordar às 3h",
+          energia: "Acordar disposto(a) e mente limpa",
+          calma: "Desligar ansiedade e aperto no peito",
+          foco: "Render no trabalho sem viver de café"
+        },
+        barriers: {
+          meditacao: "Zero paciência p/ meditação lenta (20m)",
+          "medo-remedio": "Medo de depender de remédio / ressaca",
+          gominhas: "Já gastou com gominhas sem efeito",
+          telas: "Cérebro hiperestimulado por telas/trabalho",
+          rapido: "Precisa de algo rápido (5 min no escuro)"
+        },
+        zones: {
+          pensamentos: "Pensamentos repetitivos na cama",
+          ombros: "Maxilar, nuca ou ombros tensos",
+          relogio: "Olho no relógio calculando horas",
+          peito: "Peito apertado / coração batendo forte",
+          pernas: "Pernas inquietas rolando no colchão"
+        }
+      };
+
+      function buildDemoSessions() {
+        let seed = 4219;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+        const pickWeighted = (items) => {
+          const r = rand();
+          let acc = 0;
+          for (const [val, w] of items) {
+            acc += w;
+            if (r <= acc) return val;
+          }
+          return items[items.length - 1][0];
+        };
+
+        const names = ["Mariana", "Carlos", "Fernanda", "Rafael", "Juliana", "Rodrigo", "Patrícia", "Lucas", "Camila", "Bruno", "Aline", "Thiago", "Renata", "André", "Bianca", "Felipe"];
+        const campaigns = [
+          ["01_CBO_ESCALA_NERVO_VAGO", 0.52],
+          ["02_ABO_TESTE_CRIATIVOS", 0.31],
+          ["03_REMARKETING_IG_7D", 0.17]
+        ];
+        const adsetsByCamp = {
+          "01_CBO_ESCALA_NERVO_VAGO": [
+            ["Conj_01_Aberto_28_55", 0.48, 1.15],
+            ["Conj_02_Interesse_TDAH_Ansiedade", 0.34, 1.32],
+            ["Conj_03_Lookalike_1pct_Compradores", 0.18, 1.25]
+          ],
+          "02_ABO_TESTE_CRIATIVOS": [
+            ["Conj_Aberto_Teste_Hooks", 0.60, 0.88],
+            ["Conj_Interesse_Insonia_Melatonina", 0.40, 1.05]
+          ],
+          "03_REMARKETING_IG_7D": [
+            ["Conj_Engajou_IG_Visitou_LP", 1.0, 1.55]
+          ]
+        };
+        const creatives = [
+          ["anuncio_relogio_0247", 0.30, 0.25],
+          ["anuncio_40_abas", 0.27, 0.22],
+          ["anuncio_stanford_limpo", 0.20, 0.19],
+          ["anuncio_modo_aviao_01", 0.13, 0.14],
+          ["anuncio_notas_iphone", 0.10, 0.11]
+        ];
+        const placements = [
+          ["Instagram_Reels", 0.54],
+          ["Instagram_Stories", 0.28],
+          ["Facebook_Reels_Feed", 0.18]
+        ];
+
+        const stepPassProb = {
+          1: 0.78, 2: 0.95, 3: 0.96, 4: 0.93, 5: 0.96, 6: 0.95,
+          7: 0.84, 8: 0.96, 9: 0.96, 10: 0.97, 11: 0.94, 12: 0.97, 13: 0.95, 14: 0.97, 15: 0.96,
+          16: 0.95, 17: 0.97, 18: 0.97, 19: 0.96, 20: 0.96, 21: 0.97, 22: 0.95, 23: 0.97,
+          24: 0.91, 25: 0.95, 26: 0.94, 27: 0.89
+        };
+
+        const list = [];
+        for (let i = 0; i < 340; i++) {
+          const camp = pickWeighted(campaigns);
+          const adsetPool = adsetsByCamp[camp];
+          const adset = pickWeighted(adsetPool.map(([n, w]) => [n, w]));
+          const adsetMult = adsetPool.find((x) => x[0] === adset)[2];
+          const cr = pickWeighted(creatives.map(([c, w]) => [c, w]));
+          const crBaseIc = creatives.find((x) => x[0] === cr)[2];
+          const term = pickWeighted(placements);
+          const hour = pickWeighted([[23, 0.22], [1, 0.18], [2, 0.14], [21, 0.16], [15, 0.16], [9, 0.14]]);
+          const isNightOwl = hour >= 22 || hour <= 4;
+
+          let maxPage = 1;
+          const visited = [1];
+          const dwell = {};
+          for (let p = 1; p < 28; p++) {
+            dwell[p] = p === 7 ? 9400 + Math.round(rand() * 5000)
+              : (p === 24 || p === 27) ? 6200 + Math.round(rand() * 1400)
+              : (p === 4 || p === 11 || p === 13) ? 6800 + Math.round(rand() * 3200)
+              : 3100 + Math.round(rand() * 2400);
+            const boost = isNightOwl ? 0.015 : 0;
+            if (rand() <= Math.min(0.99, stepPassProb[p] + boost)) {
+              maxPage = p + 1;
+              visited.push(maxPage);
+            } else {
+              break;
+            }
+          }
+          if (maxPage === 28) dwell[28] = 28000 + Math.round(rand() * 34000);
+
+          const icBoost = (isNightOwl ? 1.25 : 0.85) * adsetMult;
+          const checkoutClicked = maxPage === 28 && rand() < Math.min(0.55, crBaseIc * 1.95 * icBoost);
+          const purchased = checkoutClicked && rand() < (isNightOwl ? 0.46 : 0.34);
+          const hasBump = purchased && rand() < 0.38;
+          const purchaseValue = purchased ? (hasBump ? 66.90 : 47.00) : 0;
+
+          const age = pickWeighted([["30-39", 0.36], ["40-54", 0.34], ["18-29", 0.18], ["55+", 0.12]]);
+          const mindState = adset.includes("TDAH")
+            ? pickWeighted([["40abas", 0.62], ["exausto", 0.22], ["3am", 0.10], ["demora", 0.06]])
+            : pickWeighted([["40abas", 0.40], ["exausto", 0.28], ["3am", 0.22], ["demora", 0.10]]);
+          const dayImpact = pickWeighted([["foco", 0.38], ["saude", 0.27], ["humor", 0.21], ["medo", 0.14]]);
+          const pastAttempts = pickWeighted([["tudo", 0.41], ["remedios", 0.29], ["chas", 0.19], ["primeira", 0.11]]);
+
+          const bodyZones = ["pensamentos"];
+          if (rand() < 0.68) bodyZones.push("ombros");
+          if (rand() < 0.57) bodyZones.push("relogio");
+          if (rand() < 0.46) bodyZones.push("peito");
+          if (rand() < 0.29) bodyZones.push("pernas");
+
+          const barriers = [];
+          if (rand() < 0.72) barriers.push("meditacao");
+          if (rand() < 0.64) barriers.push("medo-remedio");
+          if (rand() < 0.58) barriers.push("rapido");
+          if (rand() < 0.49) barriers.push("telas");
+          if (rand() < 0.39) barriers.push("gominhas");
+          if (barriers.length === 0) barriers.push("rapido");
+
+          const goals = [];
+          if (rand() < 0.81) goals.push("rapido");
+          if (rand() < 0.63) goals.push("energia");
+          if (rand() < 0.56) goals.push("direto");
+          if (rand() < 0.48) goals.push("calma");
+          if (goals.length === 0) goals.push("rapido");
+
+          const latencyMin = purchased ? 72 + Math.round(rand() * 40) : 45 + Math.round(rand() * 40);
+          const hoursSlept = Math.round((4.5 + rand() * 2.0) * 2) / 2;
+
+          list.push({
+            id: "demo-" + i,
+            hour,
+            utm_source: "meta",
+            utm_campaign: camp,
+            utm_medium: adset,
+            utm_content: cr,
+            utm_term: term,
+            maxPage,
+            visitedPages: visited,
+            dwellByPage: dwell,
+            checkoutClicked,
+            purchased,
+            purchaseValue,
+            answers: {
+              name: maxPage >= 8 ? names[i % names.length] : "",
+              age: maxPage >= 2 ? age : "",
+              mindState: maxPage >= 3 ? mindState : "",
+              bodyZones,
+              dayImpact: maxPage >= 8 ? dayImpact : "",
+              pastAttempts: maxPage >= 9 ? pastAttempts : "",
+              barriers: maxPage >= 11 ? barriers : [],
+              goals: maxPage >= 13 ? goals : [],
+              latencyMin,
+              hoursSlept,
+              desiredLatencyMin: 10
+            }
+          });
+        }
+        return list;
+      }
+
+      const DEMO_DATA = buildDemoSessions();
+      let cloudSessions = [];
+      let cloudStatusMsg = "";
+      let currentMode = "cloud"; // "cloud" | "demo" | "live"
+      let currentMainTab = "quiz"; // "quiz" | "utms"
+      let currentCohort = "all"; // "all" | "paid" | "buyers" | "offer_drop"
+      let currentUtmDim = "utm_campaign"; // "utm_campaign" | "utm_medium" | "utm_content" | "utm_term"
+      let drillFilter = null; // { key: "utm_campaign", value: "..." }
+
+      const whSpan = document.getElementById("hublaWebhookUrl");
+      if (whSpan && window.location.origin.startsWith("http")) {
+        whSpan.textContent = window.location.origin + "/api/hubla-webhook";
+      }
+
+      async function loadCloudData() {
+        let pin = sessionStorage.getItem("snv_admin_pin") || "";
+        if (!pin) {
+          pin = window.prompt("Digite o PIN de acesso ao Painel (Padrão: 2026):", "") || "";
+          if (!pin) {
+            currentMode = "demo";
+            syncModeButtons();
+            renderAll();
+            return;
+          }
+        }
+        const days = document.getElementById("daysSelect").value || "30";
+        try {
+          const r = await fetch(`/api/stats?days=${encodeURIComponent(days)}`, {
+            headers: { "x-admin-pin": pin }
+          });
+          if (r.status === 401) {
+            sessionStorage.removeItem("snv_admin_pin");
+            alert("PIN incorreto!");
+            return;
+          }
+          if (!r.ok) throw new Error("API indisponível localmente");
+          sessionStorage.setItem("snv_admin_pin", pin);
+          const data = await r.json();
+          cloudSessions = Array.isArray(data.sessions) ? data.sessions : [];
+          cloudStatusMsg = data.configured === false ? " (Conecte o Supabase na Vercel p/ gravar tráfego real — veja README)" : "";
+          renderAll();
+        } catch (err) {
+          // Quando aberto localmente sem serverless Vercel, cai suavemente para Simulação
+          currentMode = "demo";
+          syncModeButtons();
+          renderAll();
+        }
+      }
+
+      function syncModeButtons() {
+        document.getElementById("modeCloudBtn").classList.toggle("active", currentMode === "cloud");
+        document.getElementById("modeDemoBtn").classList.toggle("active", currentMode === "demo");
+        document.getElementById("modeLiveBtn").classList.toggle("active", currentMode === "live");
+      }
+
+      function getLiveSessions() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function getBaseSessions() {
+        if (currentMode === "cloud") return cloudSessions;
+        if (currentMode === "demo") return DEMO_DATA;
+        return getLiveSessions();
+      }
+
+      function getFilteredSessions() {
+        let raw = getBaseSessions();
+        if (drillFilter) {
+          raw = raw.filter((s) => (s[drillFilter.key] || "direto") === drillFilter.value);
+        }
+        if (currentCohort === "paid") return raw.filter((s) => s.purchased);
+        if (currentCohort === "buyers") return raw.filter((s) => s.checkoutClicked);
+        if (currentCohort === "offer_drop") return raw.filter((s) => s.maxPage >= 28 && !s.checkoutClicked);
+        return raw;
+      }
+
+      function pctStr(num, den) {
+        if (!den) return "0,0%";
+        return ((num / den) * 100).toFixed(1).replace(".", ",") + "%";
+      }
+
+      function moneyBRL(val) {
+        return "R$ " + Number(val || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderRankList(containerId, countsMap, labelDict, totalBase, barClass) {
+        const el = document.getElementById(containerId);
+        const entries = Object.entries(countsMap)
+          .filter(([, c]) => c > 0)
+          .sort((a, b) => b[1] - a[1]);
+
+        if (entries.length === 0) {
+          el.innerHTML = `<p style="font-size: 13px; color: var(--ink-muted);">Ainda sem respostas registradas neste recorte.</p>`;
+          return entries;
+        }
+
+        const denom = Math.max(1, totalBase);
+        el.innerHTML = entries.map(([key, count]) => {
+          const pct = Math.min(100, (count / denom) * 100);
+          const title = labelDict[key] || key;
+          return `
+            <div class="rank-item">
+              <div class="rank-top">
+                <span>${title}</span>
+                <span class="rank-pct num">${pct.toFixed(1).replace(".", ",")}% (${count})</span>
+              </div>
+              <div class="rank-track">
+                <div class="rank-bar ${barClass || ""}" style="width: ${pct.toFixed(1)}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        return entries;
+      }
+
+      function getTopPainForGroup(groupSessions) {
+        const counts = {};
+        groupSessions.forEach((s) => {
+          const m = s.answers?.mindState;
+          if (m) counts[m] = (counts[m] || 0) + 1;
+        });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (!sorted.length) return "—";
+        const shortMap = {
+          "40abas": "40 abas abertas",
+          exausto: "Exausto e ligado",
+          "3am": "Despertar das 3h",
+          demora: "Demora 30+ min"
+        };
+        return shortMap[sorted[0][0]] || sorted[0][0];
+      }
+
+      function renderAll() {
+        const liveSessions = getLiveSessions();
+        document.getElementById("liveCountBadge").textContent = liveSessions.length;
+        document.getElementById("clearLiveBtn").style.display = currentMode === "live" && liveSessions.length > 0 ? "inline-flex" : "none";
+
+        const allInMode = getBaseSessions();
+        const sessions = getFilteredSessions();
+        const modeLabel = currentMode === "cloud" ? "Produção (Supabase)" + cloudStatusMsg : currentMode === "demo" ? "Simulação de Escala" : "Testes Neste Navegador";
+
+        document.getElementById("activeFilterSummary").textContent =
+          `Exibindo ${sessions.length} de ${allInMode.length} sessões · ${modeLabel}`;
+
+        const total = sessions.length;
+        const started = sessions.filter((s) => s.maxPage >= 2).length;
+        const reachedOffer = sessions.filter((s) => s.maxPage >= 28).length;
+        const clickedIc = sessions.filter((s) => s.checkoutClicked).length;
+        const paidCount = sessions.filter((s) => s.purchased).length;
+        const totalRevenue = sessions.reduce((acc, s) => acc + (s.purchaseValue || 0), 0);
+        const avgTicket = paidCount > 0 ? totalRevenue / paidCount : 0;
+
+        /* KPI Strip */
+        document.getElementById("kpiLedger").innerHTML = `
+          <div class="ledger-cell">
+            <span class="ledger-label">Visitas no Quiz (T01)</span>
+            <span class="ledger-val num">${total}</span>
+            <span class="ledger-sub num">${pctStr(started, total)} iniciaram</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Chegaram na Oferta (T28)</span>
+            <span class="ledger-val num">${reachedOffer}</span>
+            <span class="ledger-sub num">${pctStr(reachedOffer, total)} de retenção</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Cliques Checkout (IC)</span>
+            <span class="ledger-val num">${clickedIc}</span>
+            <span class="ledger-sub num">${pctStr(clickedIc, reachedOffer)} da oferta</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Compras Pagas (Hubla)</span>
+            <span class="ledger-val num" style="color: var(--go);">${paidCount}</span>
+            <span class="ledger-sub num">${pctStr(paidCount, clickedIc)} de conversão IC→Pago</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Faturamento Rastreado</span>
+            <span class="ledger-val num" style="color: var(--go);">${moneyBRL(totalRevenue)}</span>
+            <span class="ledger-sub num">Ticket médio: ${moneyBRL(avgTicket)}</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Tempo Médio na Cama</span>
+            <span class="ledger-val num">${total ? Math.round(sessions.reduce((a, s) => a + (s.answers?.latencyMin || 60), 0) / total) : 0} min</span>
+            <span class="ledger-sub">Dor declarada na calculadora</span>
+          </div>
+        `;
+
+        /* Toggle Main Views */
+        document.getElementById("tabQuizView").style.display = currentMainTab === "quiz" ? "flex" : "none";
+        document.getElementById("tabUtmsView").style.display = currentMainTab === "utms" ? "flex" : "none";
+
+        /* Render Quiz Funnel & VoC */
+        const stepStats = [];
+        for (let p = 1; p <= 28; p++) {
+          const count = sessions.filter((s) => (s.maxPage || 1) >= p).length;
+          const prevCount = p === 1 ? total : stepStats[p - 2].count;
+          const dropCount = Math.max(0, prevCount - count);
+          const dropPct = p === 1 ? 0 : (prevCount > 0 ? (dropCount / prevCount) * 100 : 0);
+          const dwellers = sessions.filter((s) => s.dwellByPage && s.dwellByPage[p] > 0);
+          const avgSec = dwellers.length ? dwellers.reduce((a, s) => a + s.dwellByPage[p], 0) / dwellers.length / 1000 : 0;
+          stepStats.push({ page: p, name: STEP_NAMES[p], count, dropPct, avgSec });
+        }
+
+        const worstPages = [...stepStats].filter((x) => x.page > 1 && x.dropPct > 0).sort((a, b) => b.dropPct - a.dropPct).slice(0, 3).map((x) => x.page);
+        const tbody = document.getElementById("funnelBody");
+        if (total === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--ink-muted);">Nenhuma sessão neste filtro.</td></tr>`;
+        } else {
+          const rowsHtml = stepStats.map((st) => {
+            const topPct = total > 0 ? (st.count / total) * 100 : 0;
+            const isWorst = worstPages.includes(st.page);
+            return `
+              <tr class="${isWorst ? "worst-drop" : ""}">
+                <td style="font-weight: 700;">${st.name}</td>
+                <td><div class="bar-wrap"><div class="bar-fill ${st.page === 28 ? "offer" : ""}" style="width: ${topPct.toFixed(1)}%;"></div></div></td>
+                <td class="num" style="font-weight: 700;">${st.count}</td>
+                <td class="num">${topPct.toFixed(1).replace(".", ",")}%</td>
+                <td class="num">${st.page === 1 ? "—" : `<span class="drop-pill ${isWorst ? "high" : "ok"}">-${st.dropPct.toFixed(1).replace(".", ",")}%</span>`}</td>
+                <td class="num" style="color: var(--ink-secondary);">${st.avgSec > 0 ? st.avgSec.toFixed(1).replace(".", ",") + "s" : "—"}</td>
+              </tr>
+            `;
+          });
+
+          const icTopPct = total > 0 ? (clickedIc / total) * 100 : 0;
+          const paidTopPct = total > 0 ? (paidCount / total) * 100 : 0;
+          rowsHtml.push(`
+            <tr style="background: #f2f8fd;">
+              <td style="font-weight: 800; color: var(--brand);">Checkout · Clique p/ Hubla (IC)</td>
+              <td><div class="bar-wrap"><div class="bar-fill" style="width: ${icTopPct.toFixed(1)}%;"></div></div></td>
+              <td class="num" style="font-weight: 800;">${clickedIc}</td>
+              <td class="num" style="font-weight: 800;">${icTopPct.toFixed(1).replace(".", ",")}%</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr style="background: var(--go-tint);">
+              <td style="font-weight: 800; color: var(--go);">Venda Aprovada (Webhook Hubla)</td>
+              <td><div class="bar-wrap"><div class="bar-fill offer" style="width: ${paidTopPct.toFixed(1)}%;"></div></div></td>
+              <td class="num" style="font-weight: 800; color: var(--go);">${paidCount}</td>
+              <td class="num" style="font-weight: 800; color: var(--go);">${paidTopPct.toFixed(1).replace(".", ",")}%</td>
+              <td class="num"><span class="drop-pill ok">${moneyBRL(totalRevenue)}</span></td>
+              <td class="num">—</td>
+            </tr>
+          `);
+          tbody.innerHTML = rowsHtml.join("");
+        }
+
+        /* VoC Counts */
+        const painCounts = {}, desireCounts = {}, barrierCounts = {}, zoneCounts = {};
+        let ansPain = 0, ansGoals = 0, ansBar = 0, ansZone = 0;
+        sessions.forEach((s) => {
+          const a = s.answers || {};
+          if (a.dayImpact) { ansPain++; painCounts["imp_" + a.dayImpact] = (painCounts["imp_" + a.dayImpact] || 0) + 1; }
+          if (a.mindState) { painCounts["mind_" + a.mindState] = (painCounts["mind_" + a.mindState] || 0) + 1; }
+          if (Array.isArray(a.goals) && a.goals.length) { ansGoals++; a.goals.forEach((g) => { desireCounts[g] = (desireCounts[g] || 0) + 1; }); }
+          if (Array.isArray(a.barriers) && a.barriers.length) { ansBar++; a.barriers.forEach((b) => { barrierCounts[b] = (barrierCounts[b] || 0) + 1; }); }
+          if (Array.isArray(a.bodyZones) && a.bodyZones.length) { ansZone++; a.bodyZones.forEach((z) => { zoneCounts[z] = (zoneCounts[z] || 0) + 1; }); }
+        });
+
+        const mergedPainLabels = {};
+        Object.entries(LABELS.dayImpact).forEach(([k, v]) => { mergedPainLabels["imp_" + k] = v; });
+        Object.entries(LABELS.mindState).forEach(([k, v]) => { mergedPainLabels["mind_" + k] = v; });
+
+        const topPains = renderRankList("painRank", painCounts, mergedPainLabels, Math.max(ansPain, 1), "pain");
+        const topDesires = renderRankList("desireRank", desireCounts, LABELS.goals, Math.max(ansGoals, 1), "green");
+        const topBarriers = renderRankList("barrierRank", barrierCounts, LABELS.barriers, Math.max(ansBar, 1), "");
+        renderRankList("zoneRank", zoneCounts, LABELS.zones, Math.max(ansZone, 1), "");
+
+        const biggestDropObj = [...stepStats].filter((x) => x.page > 1).sort((a, b) => b.dropPct - a.dropPct)[0];
+        const topPainName = topPains[0] ? (mergedPainLabels[topPains[0][0]] || "") : "40 abas abertas";
+        const topDesireName = topDesires[0] ? (LABELS.goals[topDesires[0][0]] || "") : "Apagar rápido";
+        const topBarrierName = topBarriers[0] ? (LABELS.barriers[topBarriers[0][0]] || "") : "Zero paciência p/ meditação";
+
+        document.getElementById("copilotSection").innerHTML = `
+          <div class="diag-box bottleneck">
+            <h2>Diagnóstico Automático de Gargalo</h2>
+            <p>
+              ${biggestDropObj && total > 0
+                ? `A maior perda proporcional está em <strong>${biggestDropObj.name}</strong> (<strong class="num">-${biggestDropObj.dropPct.toFixed(1).replace(".", ",")}%</strong>, tempo médio <strong class="num">${biggestDropObj.avgSec.toFixed(1).replace(".", ",")}s</strong>).`
+                : `Sem sessões suficientes para apontar gargalo ainda.`}
+            </p>
+          </div>
+          <div class="diag-box creative">
+            <h2>Tese Campeã dos Compradores</h2>
+            <p>
+              Quem mais avança marca <strong>"${topPainName}"</strong> + objeção <strong>"${topBarrierName}"</strong> buscando <strong>"${topDesireName}"</strong>.
+            </p>
+          </div>
+        `;
+
+        /* Hourly Table */
+        const buckets = [
+          { label: "Madrugada (00h às 05h)", match: (h) => h >= 0 && h < 5, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 },
+          { label: "Noite na Cama (21h às 23h59)", match: (h) => h >= 21 && h <= 23, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 },
+          { label: "Tarde (12h às 20h59)", match: (h) => h >= 12 && h < 21, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 },
+          { label: "Manhã Pós-Insônia (05h às 11h59)", match: (h) => h >= 5 && h < 12, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 }
+        ];
+        sessions.forEach((s) => {
+          const h = typeof s.hour === "number" ? s.hour : 22;
+          const b = buckets.find((x) => x.match(h)) || buckets[1];
+          b.v++;
+          b.latSum += (s.answers?.latencyMin || 60);
+          if (s.checkoutClicked) b.ic++;
+          if (s.purchased) { b.paid++; b.rev += (s.purchaseValue || 47); }
+        });
+        document.getElementById("hourTableBody").innerHTML = buckets.map((b) => `
+          <tr>
+            <td style="font-weight: 700;">${b.label}</td>
+            <td class="num">${b.v}</td>
+            <td class="num">${b.v ? Math.round(b.latSum / b.v) + " min" : "—"}</td>
+            <td class="num">${pctStr(b.ic, b.v)} (${b.ic})</td>
+            <td class="num" style="font-weight: 800; color: var(--go);">${b.paid} (${pctStr(b.paid, b.v)})</td>
+            <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(b.rev)}</td>
+          </tr>
+        `).join("");
+
+        /* ==========================================
+           RENDER ABA 2: UTM ATTRIBUTION EXPLORER
+        =========================================== */
+        const dimHeaders = {
+          utm_campaign: "Nome da Campanha (utm_campaign)",
+          utm_medium: "Público / Conjunto (utm_medium)",
+          utm_content: "Criativo / Anúncio (utm_content)",
+          utm_term: "Posicionamento (utm_term)"
+        };
+        document.getElementById("utmColHeader").textContent = dimHeaders[currentUtmDim];
+
+        const drillBar = document.getElementById("drilldownBar");
+        if (drillFilter) {
+          drillBar.innerHTML = `
+            <span class="drill-chip">
+              Filtrado por: ${drillFilter.value}
+              <button type="button" id="clearDrillBtn" aria-label="Remover filtro">×</button>
+            </span>
+          `;
+          document.getElementById("clearDrillBtn").onclick = () => {
+            drillFilter = null;
+            renderAll();
+          };
+        } else {
+          drillBar.innerHTML = "";
+        }
+
+        const groups = {};
+        sessions.forEach((s) => {
+          const key = s[currentUtmDim] || "direto_sem_utm";
+          if (!groups[key]) groups[key] = { rows: [], visits: 0, started: 0, offer: 0, ic: 0, paid: 0, rev: 0 };
+          const g = groups[key];
+          g.rows.push(s);
+          g.visits++;
+          if (s.maxPage >= 2) g.started++;
+          if (s.maxPage >= 28) g.offer++;
+          if (s.checkoutClicked) g.ic++;
+          if (s.purchased) {
+            g.paid++;
+            g.rev += (s.purchaseValue || 47);
+          }
+        });
+
+        const sortedUtms = Object.entries(groups).sort((a, b) => b[1].rev - a[1].rev || b[1].ic - a[1].ic || b[1].visits - a[1].visits);
+        document.getElementById("utmExplorerBody").innerHTML = sortedUtms.length
+          ? sortedUtms.map(([name, g]) => `
+              <tr class="clickable-row" data-drillval="${name}">
+                <td style="font-weight: 800; color: var(--brand);">${name}</td>
+                <td class="num" style="font-weight: 700;">${g.visits}</td>
+                <td class="num">${pctStr(g.started, g.visits)}</td>
+                <td class="num">${pctStr(g.offer, g.visits)} (${g.offer})</td>
+                <td class="num" style="font-weight: 700;">${g.ic} (${pctStr(g.ic, g.visits)})</td>
+                <td class="num" style="font-weight: 800; color: var(--go);">${g.paid}</td>
+                <td class="num" style="font-weight: 700;">${pctStr(g.paid, g.visits)}</td>
+                <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(g.rev)}</td>
+                <td style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${getTopPainForGroup(g.rows)}</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--ink-muted);">Nenhuma UTM registrada neste filtro.</td></tr>`;
+
+        document.querySelectorAll("#utmExplorerBody .clickable-row").forEach((tr) => {
+          tr.onclick = () => {
+            const val = tr.dataset.drillval;
+            if (currentUtmDim === "utm_campaign") {
+              drillFilter = { key: "utm_campaign", value: val };
+              currentUtmDim = "utm_medium";
+            } else if (currentUtmDim === "utm_medium") {
+              drillFilter = { key: "utm_medium", value: val };
+              currentUtmDim = "utm_content";
+            } else {
+              drillFilter = { key: currentUtmDim, value: val };
+            }
+            document.querySelectorAll(".subtab-btn").forEach((b) => {
+              b.classList.toggle("active", b.dataset.utmdim === currentUtmDim);
+            });
+            renderAll();
+          };
+        });
+
+        /* Individual Sessions Table */
+        const recent = sessions.slice(0, 14);
+        document.getElementById("sessionsTableBody").innerHTML = recent.length
+          ? recent.map((s) => {
+              const a = s.answers || {};
+              const statusHtml = s.purchased
+                ? `<span class="status-tag paid">COMPROU · ${moneyBRL(s.purchaseValue || 47)}</span>`
+                : s.checkoutClicked
+                  ? `<span class="status-tag ic">Clicou Checkout</span>`
+                  : s.maxPage >= 28
+                    ? `<span class="status-tag offer">Viu Oferta (T28)</span>`
+                    : `<span class="status-tag mid">Parou na Tela ${String(s.maxPage).padStart(2, "0")}</span>`;
+              return `
+                <tr>
+                  <td style="font-weight: 700;">${a.name || "Visitante s/ nome"}</td>
+                  <td style="font-size: 12.5px;">${s.utm_campaign || "direto"}</td>
+                  <td style="font-size: 12.5px;">${s.utm_medium || "—"}</td>
+                  <td style="font-weight: 600; font-size: 12.5px;">${s.utm_content || "direto"}</td>
+                  <td style="font-size: 12.5px;">${LABELS.dayImpact[a.dayImpact] || LABELS.mindState[a.mindState] || "—"}</td>
+                  <td>${statusHtml}</td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="6" style="color: var(--ink-muted);">Nenhuma sessão registrada neste modo.</td></tr>`;
+      }
+
+      /* Navigation & Controls */
+      document.querySelectorAll(".main-tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          currentMainTab = btn.dataset.maintab;
+          document.querySelectorAll(".main-tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll(".subtab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          currentUtmDim = btn.dataset.utmdim;
+          document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAll();
+        };
+      });
+
+      document.getElementById("modeCloudBtn").onclick = () => {
+        currentMode = "cloud";
+        drillFilter = null;
+        syncModeButtons();
+        loadCloudData();
+      };
+
+      document.getElementById("modeDemoBtn").onclick = () => {
+        currentMode = "demo";
+        drillFilter = null;
+        syncModeButtons();
+        renderAll();
+      };
+
+      document.getElementById("modeLiveBtn").onclick = () => {
+        currentMode = "live";
+        drillFilter = null;
+        syncModeButtons();
+        renderAll();
+      };
+
+      document.getElementById("refreshCloudBtn").onclick = () => {
+        if (currentMode === "cloud") loadCloudData();
+        else renderAll();
+      };
+
+      document.getElementById("daysSelect").onchange = () => {
+        if (currentMode === "cloud") loadCloudData();
+      };
+
+      document.querySelectorAll(".cohort-pill").forEach((btn) => {
+        btn.onclick = () => {
+          currentCohort = btn.dataset.cohort;
+          document.querySelectorAll(".cohort-pill").forEach((b) => b.classList.remove("active", "active-paid"));
+          btn.classList.add(currentCohort === "paid" ? "active-paid" : "active");
+          renderAll();
+        };
+      });
+
+      document.getElementById("copyWebhookBtn").onclick = () => {
+        const wh = document.getElementById("hublaWebhookUrl").textContent;
+        navigator.clipboard?.writeText(wh);
+        const btn = document.getElementById("copyWebhookBtn");
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = "Copiar Webhook"; }, 1800);
+      };
+
+      document.getElementById("copyUtmBtn").onclick = () => {
+        const raw = "utm_source=meta&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}&utm_term={{placement}}";
+        navigator.clipboard?.writeText(raw);
+        const btn = document.getElementById("copyUtmBtn");
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = "Copiar Código"; }, 1800);
+      };
+
+      document.getElementById("clearLiveBtn").onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderAll();
+      };
+
+      document.getElementById("exportCsvBtn").onclick = () => {
+        const rows = getFilteredSessions();
+        const header = ["id", "nome", "idade", "utm_campaign", "utm_medium", "utm_content", "utm_term", "hora", "tela_maxima", "checkout_ic", "comprou_hubla", "valor_pago", "minutos_cama", "dor_dia", "mente_cama", "barreiras", "desejos"];
+        const csv = [
+          header.join(","),
+          ...rows.map((s) => {
+            const a = s.answers || {};
+            return [
+              s.id,
+              `"${(a.name || "").replace(/"/g, '""')}"`,
+              a.age || "",
+              `"${s.utm_campaign || "direto"}"`,
+              `"${s.utm_medium || ""}"`,
+              `"${s.utm_content || "direto"}"`,
+              `"${s.utm_term || ""}"`,
+              s.hour ?? "",
+              s.maxPage || 1,
+              s.checkoutClicked ? "SIM" : "NAO",
+              s.purchased ? "SIM" : "NAO",
+              s.purchaseValue || 0,
+              a.latencyMin || "",
+              a.dayImpact || "",
+              a.mindState || "",
+              `"${(a.barriers || []).join(";")}"`,
+              `"${(a.goals || []).join(";")}"`
+            ].join(",");
+          })
+        ].join("\n");
+
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `nervo-vago-utms-vendas-${currentMode}.csv`;
+        link.click();
+        URL.revokeObjectURL(url);
+      };
+
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === STORAGE_KEY) renderAll();
+      });
+
+      renderAll();
+      loadCloudData();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Segredo do Nervo Vago — Diagnóstico Neuro-Respiratório</title>
+  <meta name="description" content="Descubra em 2 minutos como desligar o estado de alerta do Nervo Vago em 5 minutos no fone e apagar sem gominhas caras." />
+  <meta property="og:title" content="O Segredo do Nervo Vago — Protocolo Sono Perfeito" />
+  <meta property="og:description" content="Pessoas com mente acelerada estão trocando as gominhas caras por esse áudio vagal de 5 minutos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://protocolosonoperfeito.com.br/__l5e/assets-v1/3ad0d7ce-2ecb-45d1-8cd9-f5b2f4c5dc9e/mockup-produto.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Oficial Maike Oliveira -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '883247214778587');
+    fbq('track', 'PageView');
+  </script>
+
+  <style>
+    :root {
+      --bg-app: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-soft: #e9eef8;
+      --bg-night: #17203a;
+      --bg-night-2: #222e52;
+      --ink: #17203a;
+      --ink-soft: #434e68;
+      --ink-muted: #5a6682;
+      --border: #d8e0ef;
+      --brand: #1769aa;
+      --brand-deep: #114f82;
+      --brand-tint: #eaf3fb;
+      --go: #1d8332;
+      --go-hover: #166827;
+      --go-tint: #e8f6ec;
+      --go-border: #a8dfb5;
+      --pain: #c92127;
+      --pain-tint: #fdf0f0;
+      --sun: #ffd84a;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 14px rgba(17, 26, 52, 0.06);
+      --shadow-md: 0 10px 26px rgba(17, 26, 52, 0.10);
+      --font-display: "Sora", system-ui, -apple-system, sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    html, body {
+      height: 100%;
+      background: #e5ebf5;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      caret-color: var(--brand);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(14, 22, 44, 0.14);
+      position: relative;
+    }
+
+    /* Header & Progress */
+    .quiz-header {
+      flex-shrink: 0;
+      padding: 12px 18px 10px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-night);
+      color: var(--sun);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand);
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Viewport Scroll Area */
+    .quiz-stage {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: #b7c4dc transparent;
+    }
+
+    .quiz-stage::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .quiz-stage::-webkit-scrollbar-thumb {
+      background: #b7c4dc;
+      border-radius: 999px;
+    }
+
+    .screen-pad {
+      padding: 24px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: stageEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .title-xl {
+      font-size: 23px;
+      line-height: 1.22;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .title-lg {
+      font-size: 20px;
+      line-height: 1.26;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .hl-brand {
+      color: var(--brand);
+    }
+
+    .hl-go {
+      color: var(--go);
+    }
+
+    .sub-note {
+      font-size: 14px;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Cover Screen (Screen 1) */
+    .cover-wrap {
+      min-height: 100%;
+      background: var(--bg-night);
+      color: #ffffff;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: center;
+    }
+
+    .cover-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-night-2);
+      border: 1px solid rgba(213, 222, 242, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #eef3ff;
+    }
+
+    .cover-h1 {
+      color: #ffffff;
+      font-size: 21px;
+      line-height: 1.18;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -0.025em;
+    }
+
+    .cover-h1 strong {
+      color: var(--sun);
+      font-weight: 800;
+    }
+
+    .cover-sub {
+      text-align: center;
+      font-size: 13.5px;
+      color: #c8d4ee;
+      line-height: 1.38;
+    }
+
+    .cover-visual {
+      position: relative;
+      flex: 1;
+      min-height: 230px;
+      max-height: 340px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .cover-photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(213, 222, 242, 0.22);
+      background: var(--bg-night-2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-photo-card.after {
+      border-color: #4ad664;
+    }
+
+    .cover-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(5, 10, 24, 0.45);
+    }
+
+    .cover-tag.pain {
+      background: #2b1826;
+      color: #ffd6d8;
+      border: 1px solid rgba(255, 130, 138, 0.35);
+    }
+
+    .cover-tag.good {
+      background: var(--go);
+      color: #ffffff;
+    }
+
+    .cover-center-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--sun);
+      color: var(--bg-night);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(5, 8, 20, 0.48);
+      text-align: center;
+      line-height: 1.15;
+      z-index: 3;
+    }
+
+    .cover-proof {
+      text-align: center;
+      font-size: 12.5px;
+      color: #c8d4ee;
+    }
+
+    .cover-proof strong {
+      color: #6be582;
+      font-weight: 700;
+    }
+
+    .cover-trust {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: #c8d4ee;
+    }
+
+    .cover-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Buttons & Options */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 16px 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.18s ease, transform 0.12s ease;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-deep);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-green {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      background: var(--go);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      padding: 17px 20px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(10, 24, 16, 0.22);
+      transition: background-color 0.18s ease, transform 0.12s ease;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-green:hover {
+      background: var(--go-hover);
+    }
+
+    .btn-green:active {
+      transform: scale(0.99);
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--brand);
+      background: #f9fbff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--brand);
+      background: var(--brand-tint);
+    }
+
+    .opt-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .opt-icon {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .opt-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .opt-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .opt-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid #b6c3dc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: transparent;
+      background: #ffffff;
+    }
+
+    .option-btn.selected .opt-check {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* 2x2 Visual Grid (Screen 3) */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .visual-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .visual-card:hover,
+    .visual-card.selected {
+      border-color: var(--brand);
+      background: var(--brand-tint);
+    }
+
+    .visual-art {
+      width: 100%;
+      height: 116px;
+      border-radius: 10px;
+      background: var(--bg-night);
+      overflow: hidden;
+      display: block;
+    }
+
+    .visual-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Body Map Split (Screen 4) */
+    .body-split {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .body-figure {
+      width: 41%;
+      flex-shrink: 0;
+      background: var(--bg-night);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid rgba(213, 222, 242, 0.22);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .body-figure img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .body-figure small {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 6px;
+      background: linear-gradient(to top, rgba(14, 20, 40, 0.94), rgba(14, 20, 40, 0));
+      color: #eef3ff;
+    }
+
+    .zone-marker {
+      position: absolute;
+      z-index: 2;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--sun);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .compact-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compact-opt {
+      padding: 10px 11px;
+      gap: 9px;
+    }
+
+    .compact-opt .opt-title {
+      font-size: 13.5px;
+    }
+
+    /* Surface Cards & Callouts */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-hero {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .callout-green {
+      background: var(--go-tint);
+      border: 1px solid var(--go-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      color: #134e22;
+    }
+
+    /* Stanford Editorial Card (Screen 6) */
+    .journal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .journal-bar {
+      background: #8c1515;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .journal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .journal-headline {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .journal-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .bar-compare {
+      background: var(--bg-app);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bar-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bar-meter {
+      height: 10px;
+      border-radius: 999px;
+      background: #dce3f0;
+      overflow: hidden;
+    }
+
+    /* Name Input (Screen 7) */
+    .name-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: border-color 0.18s ease;
+    }
+
+    .name-input::placeholder {
+      color: #697591;
+      font-weight: 500;
+    }
+
+    .name-input:focus {
+      border-color: var(--brand);
+      outline: none;
+    }
+
+    /* Stepper Screens (16, 17, 18) */
+    .stepper-display {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--brand);
+      text-align: center;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stepper-unit {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-left: 4px;
+    }
+
+    .stepper-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .step-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .step-circle:hover {
+      background: var(--brand-tint);
+      border-color: var(--brand);
+    }
+
+    .step-circle:active {
+      transform: scale(0.96);
+    }
+
+    .goal-pill {
+      align-self: center;
+      background: var(--go-tint);
+      border: 1px solid var(--go-border);
+      color: #135423;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    /* How It Works 4-Step Grid (Screen 15) */
+    .step-box {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 8px 13px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-photo {
+      width: 100%;
+      height: 104px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-night);
+    }
+
+    .step-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .step-badge-num {
+      position: absolute;
+      top: -10px;
+      right: -6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Analyzer Checklist (Screen 24 & 27) */
+    .load-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+
+    .load-item.active {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .load-item.done {
+      border-color: var(--go-border);
+      background: var(--go-tint);
+    }
+
+    .load-item.pending {
+      opacity: 0.48;
+    }
+
+    /* Offer Screen (Screen 28) */
+    .scarcity-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--bg-night);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 216, 74, 0.28);
+    }
+
+    .scarcity-sticky strong {
+      color: var(--sun);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .offer-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-md);
+    }
+
+    .offer-card-head {
+      background: var(--bg-night);
+      color: #ffffff;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .price-anchor {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .price-big {
+      font-family: var(--font-display);
+      font-size: 50px;
+      font-weight: 800;
+      color: var(--go);
+      line-height: 1;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-ans {
+      padding: 0 4px 15px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .proof-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--bg-night);
+    }
+
+    @media (max-width: 375px) {
+      .cover-h1 { font-size: 19px; }
+      .title-xl { font-size: 20px; }
+      .body-split { flex-direction: column; }
+      .body-figure { width: 100%; flex-direction: row; gap: 12px; padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="quiz-header" id="quizHeader" style="display: none;">
+      <div class="header-row">
+        <button type="button" class="back-btn" id="backBtn" aria-label="Voltar para etapa anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24"/></svg>
+          </span>
+          <span>Segredo do Nervo Vago</span>
+        </div>
+        <span class="step-counter" id="stepCounter">1/27</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <main class="quiz-stage" id="stage"></main>
+  </div>
+
+  <script>
+    (function () {
+      const HUBLA_BASE_URL = "https://pay.hub.la/3csn1FYyfpvdkQGaQdEF";
+      const TOTAL_PAGES = 28;
+
+      const ASSETS = {
+        insomnia: "https://protocolosonoperfeito.com.br/__l5e/assets-v1/4e84cb63-9c03-46a2-aa03-a06377e2da04/mulher-insonia.jpg",
+        mockup: "https://protocolosonoperfeito.com.br/__l5e/assets-v1/3ad0d7ce-2ecb-45d1-8cd9-f5b2f4c5dc9e/mockup-produto.png",
+        author: "https://protocolosonoperfeito.com.br/__l5e/assets-v1/35862526-63ed-412d-86d8-c3f878b45747/foto-autor.png",
+        proof1: "https://protocolosonoperfeito.com.br/social-proof/01-sono-obrigada.png",
+        proof3: "https://protocolosonoperfeito.com.br/social-proof/03-fiquei-com-sono.png",
+        proof5: "https://protocolosonoperfeito.com.br/social-proof/05-funciona-mesmo.png",
+        proof7: "https://protocolosonoperfeito.com.br/social-proof/07-crise.png",
+        proof8: "https://protocolosonoperfeito.com.br/social-proof/08-respiracao-ansiedade.png"
+      };
+
+      const ICONS = {
+        check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        clock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+        brain: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A3.5 3.5 0 0 0 6 5.5c0 .46.09.9.25 1.3A3.5 3.5 0 0 0 4 10c0 1.3.7 2.43 1.75 3.04A3.5 3.5 0 0 0 5 15.5 3.5 3.5 0 0 0 8.5 19H10v3h4v-3h1.5a3.5 3.5 0 0 0 3.5-3.5c0-.96-.39-1.83-1.02-2.46A3.5 3.5 0 0 0 20 10a3.5 3.5 0 0 0-2.25-3.2c.16-.4.25-.84.25-1.3A3.5 3.5 0 0 0 14.5 2c-1.1 0-2.08.5-2.72 1.29A3.49 3.49 0 0 0 9.5 2z"/></svg>',
+        heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 4.6a5.5 5.5 0 0 0-7.8 0L12 5.2l-.6-.6a5.5 5.5 0 0 0-7.8 7.8l.6.6L12 21l7.8-7.8.6-.6a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+        bolt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        moon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        headphones: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+        shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        wave: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-7 4 14 3-7h7"/></svg>',
+        gift: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
+      };
+
+      const initialPage = (() => {
+        const p = parseInt(new URLSearchParams(window.location.search).get("page") || "1", 10);
+        return Number.isFinite(p) && p >= 1 && p <= TOTAL_PAGES ? p : 1;
+      })();
+
+      const state = {
+        page: initialPage,
+        age: "",
+        mindState: "",
+        bodyZones: ["pensamentos", "ombros"],
+        name: "",
+        dayImpact: "",
+        pastAttempts: "",
+        barriers: [],
+        goals: [],
+        wakeFrequency: "",
+        latencyMin: 60,
+        hoursSlept: 5.5,
+        desiredLatencyMin: 10,
+        routine: "",
+        preBedHabit: "",
+        commitment: "",
+        firstResult: "",
+        openFaq: 0
+      };
+
+      let activeTimers = [];
+      function clearTimers() {
+        activeTimers.forEach((id) => { clearInterval(id); clearTimeout(id); });
+        activeTimers = [];
+      }
+
+      /* TELEMETRIA EM TEMPO REAL (Alimentando /admin.html) */
+      const SESSION_STORAGE_KEY = "snv_sessions_v1";
+      const urlParams = new URLSearchParams(window.location.search);
+      const sessionId = (() => {
+        try {
+          const existing = sessionStorage.getItem("snv_active_session_id");
+          if (existing) return existing;
+        } catch {}
+        const created = (typeof crypto !== "undefined" && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : "sess-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+        try { sessionStorage.setItem("snv_active_session_id", created); } catch {}
+        return created;
+      })();
+      const sessionStartedAt = new Date().toISOString();
+      const sessionHour = new Date().getHours();
+      const sessionUtms = (() => {
+        const cached = (() => {
+          try { return JSON.parse(localStorage.getItem("snv_utm_cache") || "{}"); } catch { return {}; }
+        })();
+        const fresh = {
+          utm_source: urlParams.get("utm_source") || cached.utm_source || "direto",
+          utm_campaign: urlParams.get("utm_campaign") || cached.utm_campaign || "organico_teste",
+          utm_medium: urlParams.get("utm_medium") || cached.utm_medium || "conjunto_aberto",
+          utm_content: urlParams.get("utm_content") || cached.utm_content || "acesso_direto",
+          utm_term: urlParams.get("utm_term") || cached.utm_term || "feed_stories",
+          fbclid: urlParams.get("fbclid") || cached.fbclid || "",
+          variant: urlParams.get("v") || "A"
+        };
+        try { localStorage.setItem("snv_utm_cache", JSON.stringify(fresh)); } catch {}
+        return fresh;
+      })();
+      const visitedPages = {};
+      const dwellByPage = {};
+      let lastTrackedPage = state.page;
+      let lastPageEnterTs = Date.now();
+      let checkoutClicked = false;
+
+      function syncTelemetry(forceCheckout) {
+        try {
+          if (forceCheckout) checkoutClicked = true;
+          const now = Date.now();
+          const elapsed = Math.min(120000, Math.max(0, now - lastPageEnterTs));
+          dwellByPage[lastTrackedPage] = (dwellByPage[lastTrackedPage] || 0) + elapsed;
+          lastPageEnterTs = now;
+          lastTrackedPage = state.page;
+          visitedPages[state.page] = true;
+
+          const all = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "[]");
+          const maxPage = Math.max(...Object.keys(visitedPages).map(Number), state.page);
+          const payload = {
+            id: sessionId,
+            startedAt: sessionStartedAt,
+            updatedAt: new Date().toISOString(),
+            hour: sessionHour,
+            utm_source: sessionUtms.utm_source,
+            utm_campaign: sessionUtms.utm_campaign,
+            utm_medium: sessionUtms.utm_medium,
+            utm_content: sessionUtms.utm_content,
+            utm_term: sessionUtms.utm_term,
+            variant: sessionUtms.variant,
+            maxPage,
+            visitedPages: Object.keys(visitedPages).map(Number),
+            dwellByPage: { ...dwellByPage },
+            checkoutClicked,
+            purchased: false,
+            purchaseValue: 0,
+            answers: {
+              age: state.age,
+              mindState: state.mindState,
+              bodyZones: [...state.bodyZones],
+              name: state.name,
+              dayImpact: state.dayImpact,
+              pastAttempts: state.pastAttempts,
+              barriers: [...state.barriers],
+              goals: [...state.goals],
+              wakeFrequency: state.wakeFrequency,
+              latencyMin: state.latencyMin,
+              hoursSlept: state.hoursSlept,
+              desiredLatencyMin: state.desiredLatencyMin,
+              routine: state.routine,
+              preBedHabit: state.preBedHabit,
+              commitment: state.commitment,
+              firstResult: state.firstResult
+            }
+          };
+          const idx = all.findIndex((s) => s.id === sessionId);
+          if (idx >= 0) all[idx] = payload;
+          else all.unshift(payload);
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(all.slice(0, 500)));
+
+          /* Envia para /api/track (Vercel -> Supabase) sem bloquear a tela */
+          const bodyStr = JSON.stringify({ ...payload, fbclid: sessionUtms.fbclid });
+          if (forceCheckout && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+            const blob = new Blob([bodyStr], { type: "application/json" });
+            navigator.sendBeacon("/api/track", blob);
+          } else {
+            fetch("/api/track", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: bodyStr,
+              keepalive: true
+            }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+      window.addEventListener("beforeunload", () => syncTelemetry(false));
+
+      function buildCheckoutUrl() {
+        try {
+          const url = new URL(HUBLA_BASE_URL);
+          url.searchParams.set("utm_source", sessionUtms.utm_source);
+          url.searchParams.set("utm_campaign", sessionUtms.utm_campaign);
+          url.searchParams.set("utm_medium", sessionUtms.utm_medium);
+          url.searchParams.set("utm_content", sessionUtms.utm_content);
+          url.searchParams.set("utm_term", sessionUtms.utm_term);
+          if (sessionUtms.fbclid) url.searchParams.set("fbclid", sessionUtms.fbclid);
+          url.searchParams.set("sck", sessionId);
+          url.searchParams.set("src", sessionUtms.utm_content);
+          return url.toString();
+        } catch (e) {
+          return HUBLA_BASE_URL;
+        }
+      }
+
+      function getRemainingSpots() {
+        const h = new Date().getHours();
+        if (h >= 22 || h < 5) return 1;
+        if (h < 8) return 7;
+        return Math.max(2, Math.round(7 - ((h - 8) * (5 / 14))));
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function userName() {
+        return state.name ? escapeHtml(state.name) : "Você";
+      }
+
+      function goNext() {
+        if (state.page < TOTAL_PAGES) {
+          state.page += 1;
+          render();
+        }
+      }
+
+      function goBack() {
+        if (state.page > 1) {
+          state.page -= 1;
+          render();
+        }
+      }
+
+      function selectSingle(key, val) {
+        state[key] = val;
+        render();
+        const t = setTimeout(goNext, 260);
+        activeTimers.push(t);
+      }
+
+      function toggleMulti(key, val) {
+        const arr = state[key];
+        const idx = arr.indexOf(val);
+        if (idx >= 0) arr.splice(idx, 1);
+        else arr.push(val);
+        render();
+      }
+
+      const ZONE_LABELS = {
+        pensamentos: "pensamentos acelerados que não desligam",
+        peito: "aperto no peito e batimentos perceptíveis",
+        ombros: "tensão no maxilar, nuca e ombros",
+        pernas: "inquietação física rolando na cama",
+        relogio: "ansiedade olhando as horas no relógio"
+      };
+
+      const AGE_STATS = {
+        "18-29": { pct: "86,4%", label: "18 a 29 anos" },
+        "30-39": { pct: "89,2%", label: "30 a 39 anos" },
+        "40-54": { pct: "91,7%", label: "40 a 54 anos" },
+        "55+": { pct: "93,1%", label: "acima de 55 anos" }
+      };
+
+      function formatZonesText() {
+        const items = state.bodyZones.map((z) => ZONE_LABELS[z]).filter(Boolean);
+        if (items.length === 0) return "pensamentos acelerados ao apagar a luz";
+        if (items.length === 1) return items[0];
+        if (items.length === 2) return items[0] + " e " + items[1];
+        return items.slice(0, -1).join(", ") + " e " + items[items.length - 1];
+      }
+
+      function getDynamicVerdict() {
+        if (state.barriers.includes("gominhas") || state.pastAttempts === "remedios") {
+          return "Saturação de melatonina identificada: seu cérebro já sabe que está escuro, mas o Nervo Vago segue em estado de vigília. A cadência de 5 minutos aciona o freio físico sem química.";
+        }
+        if (state.wakeFrequency === "sempre" || state.mindState === "3am") {
+          return "Pico de cortisol de madrugada identificado: seu sistema nervoso desperta entre 2h e 4h por falta de desativação vagal profunda antes de adormecer.";
+        }
+        if (state.pastAttempts === "tudo" || state.barriers.includes("meditacao")) {
+          return "Efeito rebote cortical identificado: tentar esvaziar a mente em silêncio hiperativa cérebros rápidos. A condução por voz desliga o alerta pelo corpo.";
+        }
+        if (state.bodyZones.includes("peito")) {
+          return "Hiperativação simpática torácica identificada: a proporção respiratória validada em Stanford reduz a frequência cardíaca já nos primeiros minutos.";
+        }
+        return "Nervo Vago travado em modo de alerta noturno: seu corpo está fisicamente cansado, mas precisa do sinal mecânico de expiração guiada para liberar o sono profundo.";
+      }
+
+      function getFirstAlertLabel() {
+        if (state.firstResult === "3am") return "Micro-despertares por descarga noturna de cortisol";
+        if (state.firstResult === "energia") return "Sono superficial sem restauração cognitiva profunda";
+        if (state.firstResult === "paz") return "Tensão autonômica acumulada no peito e nos ombros";
+        return "Latência elevada por hiperatividade mental ao deitar";
+      }
+
+      function render() {
+        clearTimers();
+        const header = document.getElementById("quizHeader");
+        const stage = document.getElementById("stage");
+        const fill = document.getElementById("progressFill");
+        const counter = document.getElementById("stepCounter");
+
+        const showHeader = state.page > 1 && state.page < TOTAL_PAGES;
+        header.style.display = showHeader ? "block" : "none";
+        if (showHeader) {
+          const pct = Math.round(((state.page - 1) / (TOTAL_PAGES - 1)) * 100);
+          fill.style.width = pct + "%";
+          counter.textContent = (state.page - 1) + "/26";
+        }
+        stage.scrollTop = 0;
+        syncTelemetry(false);
+
+        try {
+          if (typeof window.fbq === "function") {
+            if (state.page === 2) window.fbq("trackCustom", "QuizStart");
+            if (state.page === 28) window.fbq("track", "ViewContent", { content_name: "Oferta Segredo Nervo Vago" });
+          }
+        } catch (e) {}
+
+        switch (state.page) {
+          case 1: return renderPage1(stage);
+          case 2: return renderPage2(stage);
+          case 3: return renderPage3(stage);
+          case 4: return renderPage4(stage);
+          case 5: return renderPage5(stage);
+          case 6: return renderPage6(stage);
+          case 7: return renderPage7(stage);
+          case 8: return renderPage8(stage);
+          case 9: return renderPage9(stage);
+          case 10: return renderPage10(stage);
+          case 11: return renderPage11(stage);
+          case 12: return renderPage12(stage);
+          case 13: return renderPage13(stage);
+          case 14: return renderPage14(stage);
+          case 15: return renderPage15(stage);
+          case 16: return renderPage16(stage);
+          case 17: return renderPage17(stage);
+          case 18: return renderPage18(stage);
+          case 19: return renderPage19(stage);
+          case 20: return renderPage20(stage);
+          case 21: return renderPage21(stage);
+          case 22: return renderPage22(stage);
+          case 23: return renderPage23(stage);
+          case 24: return renderPage24(stage);
+          case 25: return renderPage25(stage);
+          case 26: return renderPage26(stage);
+          case 27: return renderPage27(stage);
+          case 28: return renderPage28(stage);
+        }
+      }
+
+      document.getElementById("backBtn").addEventListener("click", goBack);
+
+      /* TELA 01: CAPA */
+      function renderPage1(stage) {
+        stage.innerHTML = `
+          <div class="cover-wrap">
+            <div class="cover-top">
+              <div class="cover-brand">
+                ${ICONS.wave}
+                <span>O Segredo do Nervo Vago</span>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="cover-h1">
+                PESSOAS COM MENTE ACELERADA ESTÃO TROCANDO AS GOMINHAS CARAS PELO <strong>SEGREDO DO NERVO VAGO</strong> DE <strong>5 MINUTOS</strong>
+              </h1>
+              <p class="cover-sub" style="margin-top: 8px;">
+                Desligue o estado de alerta do corpo já na primeira noite — só dando play no escuro.
+              </p>
+            </div>
+
+            <div class="cover-visual">
+              <div class="cover-photo-card">
+                <img src="${ASSETS.insomnia}" alt="Acordada de madrugada olhando para o teto" />
+                <span class="cover-tag pain">03:14 · Mente no 220v</span>
+              </div>
+              <div class="cover-photo-card after">
+                <img src="${ASSETS.mockup}" alt="Celular com áudio guiado Modo Avião e fones na cama" />
+                <span class="cover-tag good">Play · 5 min no fone</span>
+              </div>
+              <div class="cover-center-badge">
+                Freio Vagal<br/>em 5 min
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <p class="cover-proof">
+                <strong>+8.420 brasileiros</strong> já descobriram a sequência certa para desligar na cama
+              </p>
+              <button type="button" class="btn-green" id="startBtn">
+                QUERO DESCOBRIR MEU PROTOCOLO
+              </button>
+              <div class="cover-trust">
+                <span>${ICONS.check} Teste gratuito</span>
+                <span>${ICONS.check} Análise na hora</span>
+                <span>${ICONS.check} 100% natural</span>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById("startBtn").onclick = goNext;
+      }
+
+      /* TELA 02: IDADE */
+      function renderPage2(stage) {
+        const opts = [
+          { value: "18-29", label: "18 – 29 anos", desc: "Rotina intensa de estudos, telas ou início de carreira" },
+          { value: "30-39", label: "30 – 39 anos", desc: "Alta carga mental de trabalho, metas e família" },
+          { value: "40-54", label: "40 – 54 anos", desc: "Acúmulo de responsabilidades e sono mais leve" },
+          { value: "55+", label: "55+ anos", desc: "Despertares frequentes e busca por descanso natural" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">Qual a sua faixa de idade?</h2>
+            <p class="sub-note">Usamos esse dado para calibrar o tônus esperado do seu Nervo Vago.</p>
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.age === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${ICONS.clock}</span>
+                  <span class="opt-text">
+                    <div class="opt-title">${o.label}</div>
+                    <div class="opt-desc">${o.desc}</div>
+                  </span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("age", b.dataset.val);
+        });
+      }
+
+      /* TELA 03: GRID 2X2 COMO FICA A CABEÇA */
+      function renderPage3(stage) {
+        const cards = [
+          { value: "demora", title: "Demora a pegar", desc: "Rolo 30+ min até apagar", img: "./assets/card-demora.jpg" },
+          { value: "40abas", title: "40 abas abertas", desc: "Penso em tudo de amanhã", img: "./assets/card-40-abas.jpg" },
+          { value: "exausto", title: "Exausto e ligado", desc: "Corpo moído, mente a mil", img: "./assets/card-exausto.jpg" },
+          { value: "3am", title: "Despertar das 3h", desc: "Acordo no meio da noite", img: "./assets/card-3h.jpg" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">Como fica sua <span class="hl-brand">cabeça na cama</span> quando você apaga a luz?</h2>
+            <div class="grid-2x2">
+              ${cards.map((c) => `
+                <button type="button" class="visual-card ${state.mindState === c.value ? "selected" : ""}" data-val="${c.value}">
+                  <div class="visual-art">
+                    <img src="${c.img}" alt="${c.title}" loading="eager" />
+                  </div>
+                  <div class="opt-title" style="padding: 0 4px;">${c.title}</div>
+                  <div class="opt-desc" style="padding: 0 4px;">${c.desc}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".visual-card").forEach((b) => {
+          b.onclick = () => selectSingle("mindState", b.dataset.val);
+        });
+      }
+
+      /* TELA 04: MAPA DO NERVO VAGO (MULTI-SELECT) */
+      function renderPage4(stage) {
+        const zones = [
+          { value: "pensamentos", label: "Pensamentos repetitivos" },
+          { value: "peito", label: "Peito apertado / coração forte" },
+          { value: "ombros", label: "Maxilar, nuca ou ombros tensos" },
+          { value: "pernas", label: "Pernas inquietas no colchão" },
+          { value: "relogio", label: "Olho no relógio fazendo contas" }
+        ];
+        const hasHead = state.bodyZones.includes("pensamentos") || state.bodyZones.includes("relogio");
+        const hasNeck = state.bodyZones.includes("ombros");
+        const hasChest = state.bodyZones.includes("peito");
+        const hasLegs = state.bodyZones.includes("pernas");
+
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-lg">Onde você mais sente o <span class="hl-brand">estado de alerta</span> travando seu corpo?</h2>
+            <p class="sub-note" style="margin-top: -8px;">Toque em todos os sinais que acontecem com você</p>
+
+            <div class="body-split">
+              <div class="body-figure">
+                <img src="./assets/mapa-nervo-vago.jpg" alt="Ilustração anatômica do Nervo Vago iluminado" loading="eager" />
+                ${hasHead ? '<span class="zone-marker" style="top: 21%; left: 50%;"></span>' : ""}
+                ${hasNeck ? '<span class="zone-marker" style="top: 40%; left: 48%;"></span>' : ""}
+                ${hasChest ? '<span class="zone-marker" style="top: 63%; left: 55%; background: #ff6b6b;"></span>' : ""}
+                ${hasLegs ? '<span class="zone-marker" style="top: 83%; left: 52%;"></span>' : ""}
+                <small>Rota do Nervo Vago</small>
+              </div>
+
+              <div class="compact-stack">
+                ${zones.map((z) => {
+                  const sel = state.bodyZones.includes(z.value);
+                  return `
+                    <button type="button" class="option-btn compact-opt ${sel ? "selected" : ""}" data-val="${z.value}">
+                      <span class="opt-check">${sel ? ICONS.check : ""}</span>
+                      <span class="opt-title">${z.label}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" id="cont4" ${state.bodyZones.length === 0 ? "disabled" : ""}>
+              Continuar
+            </button>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => toggleMulti("bodyZones", b.dataset.val);
+        });
+        document.getElementById("cont4").onclick = goNext;
+      }
+
+      /* TELA 05: INTERSTÍCIO 1 — VALIDAÇÃO ESTATÍSTICA DINÂMICA */
+      function renderPage5(stage) {
+        const info = AGE_STATS[state.age] || AGE_STATS["30-39"];
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 100%;">
+            <h2 class="title-xl">Você não está <span class="hl-brand">sozinho(a).</span></h2>
+            <div class="surface-card" style="text-align: center; display: flex; flex-direction: column; gap: 10px;">
+              <div class="stat-hero tabular">${info.pct}</div>
+              <p class="sub-note">das pessoas na faixa de <strong>${info.label}</strong> com mente agitada</p>
+              <p style="font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4;">
+                relatam <span class="hl-brand">${formatZonesText()}</span> na hora de dormir — mesmo quando o corpo está exausto.
+              </p>
+            </div>
+            <p class="sub-note">Isso acontece porque o sono não depende apenas de cansaço: depende de desligar o alarme autonômico.</p>
+            <button type="button" class="btn-primary" id="cont5">Entendi, quero continuar</button>
+          </div>
+        `;
+        document.getElementById("cont5").onclick = goNext;
+      }
+
+      /* TELA 06: INTERSTÍCIO 2 — ESTUDO REAL DE STANFORD */
+      function renderPage6(stage) {
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">5 minutos que superam a meditação tradicional</h2>
+
+            <div class="journal-card">
+              <div class="journal-bar">
+                <span>STANFORD MEDICINE · ESTUDO CLÍNICO</span>
+                <span>Cell Reports Medicine</span>
+              </div>
+              <div class="journal-body">
+                <div class="journal-headline">
+                  Pesquisadores de Stanford descobrem que 5 minutos de cadência respiratória vagal reduzem mais a ansiedade e o alerta fisiológico do que meditar.
+                </div>
+                <div class="journal-meta">
+                  Conduzido por Dr. Andrew Huberman &amp; Dr. David Spiegel · Universidade de Stanford
+                </div>
+
+                <div class="bar-compare">
+                  <div>
+                    <div class="bar-row-label">
+                      <span style="color: var(--go);">Cadência Vagal Guiada (5 min)</span>
+                      <span class="tabular" style="color: var(--go);">Maior queda de alerta</span>
+                    </div>
+                    <div class="bar-meter">
+                      <div style="width: 91%; height: 100%; background: var(--go); border-radius: 999px;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="bar-row-label">
+                      <span style="color: var(--ink-muted);">Meditação Mindfulness comum</span>
+                      <span class="tabular" style="color: var(--ink-muted);">Efeito lento</span>
+                    </div>
+                    <div class="bar-meter">
+                      <div style="width: 44%; height: 100%; background: #8c9ab8; border-radius: 999px;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p style="font-size: 13.5px; color: var(--ink-soft); line-height: 1.45;">
+                  Quando a expiração é mais longa que a inspiração na cadência exata, o <strong>Nervo Vago</strong> força mecanicamente o coração a desacelerar em segundos.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" id="cont6">Continuar</button>
+          </div>
+        `;
+        document.getElementById("cont6").onclick = goNext;
+      }
+
+      /* TELA 07: NOME */
+      function renderPage7(stage) {
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 85%;">
+            <h2 class="title-xl">Como posso te chamar?</h2>
+            <p class="sub-note">Para gerar seu diagnóstico individual do Nervo Vago.</p>
+            <input type="text" id="nameInput" class="name-input" placeholder="Seu primeiro nome" value="${escapeHtml(state.name)}" autocomplete="given-name" />
+            <button type="button" class="btn-primary" id="cont7" ${state.name.trim() ? "" : "disabled"}>Continuar</button>
+          </div>
+        `;
+        const inp = document.getElementById("nameInput");
+        const btn = document.getElementById("cont7");
+        inp.focus();
+        inp.oninput = () => {
+          state.name = inp.value;
+          btn.disabled = !inp.value.trim();
+        };
+        inp.onkeydown = (e) => {
+          if (e.key === "Enter" && inp.value.trim()) {
+            state.name = inp.value.trim();
+            goNext();
+          }
+        };
+        btn.onclick = () => {
+          if (inp.value.trim()) {
+            state.name = inp.value.trim();
+            goNext();
+          }
+        };
+      }
+
+      /* TELA 08: DOR NO DIA SEGUINTE */
+      function renderPage8(stage) {
+        const opts = [
+          { value: "foco", title: "Meu foco e produtividade", desc: "Passo o dia arrastado(a), esquecendo coisas simples", icon: ICONS.bolt },
+          { value: "humor", title: "Meu humor e paciência", desc: "Fico irritado(a) até com quem eu mais amo", icon: ICONS.heart },
+          { value: "saude", title: "Minha saúde e ansiedade", desc: "Sinto meu corpo e minha mente cobrando a conta", icon: ICONS.shield },
+          { value: "medo", title: "Angústia na hora de deitar", desc: "Já olho pra cama com medo de mais uma noite em claro", icon: ICONS.moon }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl"><span class="hl-brand">${userName()}</span>, o que mais te machuca hoje depois de uma noite mal dormida?</h2>
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.dayImpact === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${o.icon}</span>
+                  <span class="opt-text">
+                    <div class="opt-title">${o.title}</div>
+                    <div class="opt-desc">${o.desc}</div>
+                  </span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("dayImpact", b.dataset.val);
+        });
+      }
+
+      /* TELA 09: TENTATIVAS ANTERIORES */
+      function renderPage9(stage) {
+        const opts = [
+          { value: "chas", label: "Sim, chás ou higiene do sono — mas logo perde o efeito" },
+          { value: "remedios", label: "Sim, melatonina ou remédios, mas acordo pesado(a)" },
+          { value: "primeira", label: "Estou buscando um método fisiológico pela primeira vez" },
+          { value: "tudo", label: "Já tentei de tudo (meditação, chuva no YouTube) e nada calou a mente" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">Você já tentou <span class="hl-brand">destravar seu sono</span> antes?</h2>
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.pastAttempts === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${ICONS.wave}</span>
+                  <span class="opt-title">${o.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("pastAttempts", b.dataset.val);
+        });
+      }
+
+      /* TELA 10: INTERSTÍCIO 3 — ABSOLVIÇÃO BIOLÓGICA */
+      function renderPage10(stage) {
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 90%; text-align: center;">
+            <div style="width: 64px; height: 64px; border-radius: 18px; background: var(--brand-tint); color: var(--brand); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+              ${ICONS.brain}
+            </div>
+            <h2 class="title-xl"><span class="hl-brand">${userName()}</span>, sua mente não tem defeito — seu corpo só aprendeu a ficar em guarda.</h2>
+            <p class="sub-note" style="font-size: 15.5px;">
+              É biologia de sobrevivência, não falta de força de vontade. Quando você deita e tenta "obrigar a cabeça a parar de pensar", o cérebro entende como ameaça e liga ainda mais forte.
+            </p>
+            <div class="surface-card" style="font-weight: 700; color: var(--ink); font-size: 15px;">
+              O <span class="hl-brand">Segredo do Nervo Vago</span> faz o caminho inverso: desliga o alarme pelo corpo em minutos, sem brigar com os pensamentos.
+            </div>
+            <button type="button" class="btn-primary" id="cont10">Entendi, continuar</button>
+          </div>
+        `;
+        document.getElementById("cont10").onclick = goNext;
+      }
+
+      /* TELA 11: BARREIRAS (MULTI-SELECT) */
+      function renderPage11(stage) {
+        const opts = [
+          { value: "meditacao", label: "Não tenho paciência para meditações lentas de 20 minutos" },
+          { value: "medo-remedio", label: "Não quero depender de remédio nem acordar grogue" },
+          { value: "gominhas", label: "Já gastei dinheiro com gominhas e suplementos sem resultado" },
+          { value: "telas", label: "Meu cérebro chega à noite superestimulado de trabalho e telas" },
+          { value: "rapido", label: "Preciso de algo prático que funcione rápido no escuro" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">O que mais te impede de desligar rápido hoje?</h2>
+            <p class="sub-note" style="margin-top: -8px;">Selecione todas que se aplicam</p>
+            <div class="options-stack">
+              ${opts.map((o) => {
+                const sel = state.barriers.includes(o.value);
+                return `
+                  <button type="button" class="option-btn ${sel ? "selected" : ""}" data-val="${o.value}">
+                    <span class="opt-check">${sel ? ICONS.check : ""}</span>
+                    <span class="opt-title">${o.label}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <button type="button" class="btn-primary" id="cont11" ${state.barriers.length === 0 ? "disabled" : ""}>Continuar</button>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => toggleMulti("barriers", b.dataset.val);
+        });
+        document.getElementById("cont11").onclick = goNext;
+      }
+
+      /* TELA 12: INTERSTÍCIO 4 — CONTRASTE FARMÁCIA VS. NERVO VAGO */
+      function renderPage12(stage) {
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 90%; text-align: center;">
+            <h2 class="title-lg">Gominhas de melatonina e fórmulas caras custam R$ 180 a R$ 350 todo mês — e param de funcionar no dia em que o pote acaba.</h2>
+            <div class="callout-green" style="text-align: center; display: flex; flex-direction: column; gap: 10px;">
+              <p style="font-size: 16px; font-weight: 700; line-height: 1.4;">
+                O <strong>Segredo do Nervo Vago</strong> ativa o freio natural que já existe dentro do seu corpo em <strong>5 minutos no fone</strong>.
+              </p>
+              <p style="font-size: 13.5px; color: #1e5c2d;">
+                Sem farmácia todo mês. Sem ressaca química pela manhã. Só colocar o fone, apagar a tela e acompanhar a voz.
+              </p>
+            </div>
+            <button type="button" class="btn-primary" id="cont12">Continuar</button>
+          </div>
+        `;
+        document.getElementById("cont12").onclick = goNext;
+      }
+
+      /* TELA 13: METAS (MULTI-SELECT) */
+      function renderPage13(stage) {
+        const opts = [
+          { value: "rapido", label: "Apagar em poucos minutos ao encostar no travesseiro" },
+          { value: "direto", label: "Dormir a noite inteira sem acordar às 3h da manhã" },
+          { value: "energia", label: "Acordar disposto(a) e com a cabeça limpa" },
+          { value: "calma", label: "Desligar a ansiedade e o aperto no peito à noite" },
+          { value: "foco", label: "Render no trabalho sem viver à base de café" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">O que você quer <span class="hl-brand">conquistar</span> já nos próximos dias?</h2>
+            <p class="sub-note" style="margin-top: -8px;">Selecione todas que se aplicam</p>
+            <div class="options-stack">
+              ${opts.map((o) => {
+                const sel = state.goals.includes(o.value);
+                return `
+                  <button type="button" class="option-btn ${sel ? "selected" : ""}" data-val="${o.value}">
+                    <span class="opt-check">${sel ? ICONS.check : ""}</span>
+                    <span class="opt-title">${o.label}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <button type="button" class="btn-primary" id="cont13" ${state.goals.length === 0 ? "disabled" : ""}>Continuar</button>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => toggleMulti("goals", b.dataset.val);
+        });
+        document.getElementById("cont13").onclick = goNext;
+      }
+
+      /* TELA 14: DESPERTAR DE MADRUGADA / CANSAÇO MATINAL */
+      function renderPage14(stage) {
+        const opts = [
+          { value: "sempre", label: "Sim, quase toda noite acordo ou levanto destruído(a)" },
+          { value: "as-vezes", label: "Às vezes, principalmente em semanas estressantes" },
+          { value: "raramente", label: "Raramente — minha maior luta é só pegar no sono" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">Você acorda de madrugada (entre 2h e 4h) ou já levanta sentindo que não descansou nada?</h2>
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.wakeFrequency === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${ICONS.moon}</span>
+                  <span class="opt-title">${o.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("wakeFrequency", b.dataset.val);
+        });
+      }
+
+      /* TELA 15: INTERSTÍCIO 5 — COMO AGE EM 4 PASSOS */
+      function renderPage15(stage) {
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl"><span class="hl-brand">${userName()}</span>, veja como o Segredo do Nervo Vago age na cama</h2>
+
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="callout-green" style="padding: 11px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700;">
+                ${ICONS.check} <span>Basta dar play com a tela do celular apagada</span>
+              </div>
+              <div class="callout-green" style="padding: 11px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700;">
+                ${ICONS.check} <span>Apenas 5 minutos deitado(a) no escuro</span>
+              </div>
+              <div class="callout-green" style="padding: 11px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700;">
+                ${ICONS.check} <span>Sem contar segundos na cabeça (contar acorda o cérebro!)</span>
+              </div>
+            </div>
+
+            <div class="grid-2x2" style="margin-top: 4px;">
+              <div class="step-box">
+                <span class="step-badge-num">1</span>
+                <div class="step-photo">
+                  <img src="./assets/step1-antes.jpg" alt="Antes: mente em alerta" loading="lazy" />
+                </div>
+                <div class="opt-title" style="padding: 0 4px;">Antes</div>
+                <div class="opt-desc" style="padding: 0 4px;">Mente no 220v e sistema nervoso armado</div>
+              </div>
+              <div class="step-box">
+                <span class="step-badge-num">2</span>
+                <div class="step-photo">
+                  <img src="./assets/step2-play.jpg" alt="Play no fone com celular virado para baixo" loading="lazy" />
+                </div>
+                <div class="opt-title" style="padding: 0 4px;">Play no Fone</div>
+                <div class="opt-desc" style="padding: 0 4px;">Minha voz guia o ritmo exato sem esforço mental</div>
+              </div>
+              <div class="step-box">
+                <span class="step-badge-num">3</span>
+                <div class="step-photo">
+                  <img src="./assets/step3-freio.jpg" alt="Freio vagal acionado no peito e ombros" loading="lazy" />
+                </div>
+                <div class="opt-title" style="padding: 0 4px;">Freio Vagal</div>
+                <div class="opt-desc" style="padding: 0 4px;">Batimentos caem e ombros afundam no colchão</div>
+              </div>
+              <div class="step-box">
+                <span class="step-badge-num">4</span>
+                <div class="step-photo">
+                  <img src="./assets/step4-sono.jpg" alt="Sono profundo e reparador" loading="lazy" />
+                </div>
+                <div class="opt-title" style="padding: 0 4px;">Desligamento</div>
+                <div class="opt-desc" style="padding: 0 4px;">O sono profundo assume naturalmente</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" id="cont15">Entendi! Continuar</button>
+          </div>
+        `;
+        document.getElementById("cont15").onclick = goNext;
+      }
+
+      /* TELA 16: STEPPER 1 — MINUTOS ATÉ DORMIR HOJE */
+      function renderPage16(stage) {
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 88%; align-items: center;">
+            <h2 class="title-xl">Quantos minutos você leva <span class="hl-brand">rolando na cama</span> até pegar no sono hoje?</h2>
+            <p class="sub-note">Uma estimativa média das suas noites difíceis</p>
+
+            <div class="stepper-display">
+              <span id="latVal">${state.latencyMin}</span><span class="stepper-unit">min</span>
+            </div>
+
+            <div class="stepper-row">
+              <button type="button" class="step-circle" data-d="-15">-15</button>
+              <button type="button" class="step-circle" data-d="-5">-5</button>
+              <button type="button" class="step-circle" data-d="5">+5</button>
+              <button type="button" class="step-circle" data-d="15">+15</button>
+            </div>
+
+            <button type="button" class="btn-primary" id="cont16" style="margin-top: 10px;">Continuar</button>
+          </div>
+        `;
+        stage.querySelectorAll(".step-circle").forEach((b) => {
+          b.onclick = () => {
+            const d = parseInt(b.dataset.d, 10);
+            state.latencyMin = Math.max(15, Math.min(180, state.latencyMin + d));
+            if (state.desiredLatencyMin >= state.latencyMin) {
+              state.desiredLatencyMin = Math.max(5, state.latencyMin - 10);
+            }
+            document.getElementById("latVal").textContent = state.latencyMin;
+          };
+        });
+        document.getElementById("cont16").onclick = goNext;
+      }
+
+      /* TELA 17: STEPPER 2 — HORAS DORMIDAS */
+      function renderPage17(stage) {
+        const fmt = (n) => String(n.toFixed(1)).replace(".", ",");
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 88%; align-items: center;">
+            <h2 class="title-xl">Quantas <span class="hl-brand">horas reais de sono</span> você consegue somar por noite hoje?</h2>
+
+            <div class="stepper-display">
+              <span id="hrsVal">${fmt(state.hoursSlept)}</span><span class="stepper-unit">h</span>
+            </div>
+
+            <div class="stepper-row">
+              <button type="button" class="step-circle" data-d="-1">-1h</button>
+              <button type="button" class="step-circle" data-d="-0.5">-0,5</button>
+              <button type="button" class="step-circle" data-d="0.5">+0,5</button>
+              <button type="button" class="step-circle" data-d="1">+1h</button>
+            </div>
+
+            <button type="button" class="btn-primary" id="cont17" style="margin-top: 10px;">Continuar</button>
+          </div>
+        `;
+        stage.querySelectorAll(".step-circle").forEach((b) => {
+          b.onclick = () => {
+            const d = parseFloat(b.dataset.d);
+            state.hoursSlept = Math.max(2.5, Math.min(9.0, Math.round((state.hoursSlept + d) * 2) / 2));
+            document.getElementById("hrsVal").textContent = fmt(state.hoursSlept);
+          };
+        });
+        document.getElementById("cont17").onclick = goNext;
+      }
+
+      /* TELA 18: STEPPER 3 — META EM MINUTOS */
+      function renderPage18(stage) {
+        const maxDesired = Math.max(5, state.latencyMin - 5);
+        state.desiredLatencyMin = Math.min(state.desiredLatencyMin, maxDesired);
+        const saved = Math.max(5, state.latencyMin - state.desiredLatencyMin);
+
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 88%; align-items: center;">
+            <h2 class="title-xl">Em quantos minutos você gostaria de <span class="hl-brand">apagar</span> ao deitar?</h2>
+
+            <div class="stepper-display">
+              <span id="desVal">${state.desiredLatencyMin}</span><span class="stepper-unit">min</span>
+            </div>
+
+            <div class="stepper-row">
+              <button type="button" class="step-circle" data-d="-5">-5</button>
+              <button type="button" class="step-circle" data-d="-1">-1</button>
+              <button type="button" class="step-circle" data-d="1">+1</button>
+              <button type="button" class="step-circle" data-d="5">+5</button>
+            </div>
+
+            <div class="goal-pill tabular" id="goalSavedPill">
+              Meta: economizar ${saved} min de agonia toda noite
+            </div>
+
+            <button type="button" class="btn-primary" id="cont18">Continuar</button>
+          </div>
+        `;
+        stage.querySelectorAll(".step-circle").forEach((b) => {
+          b.onclick = () => {
+            const d = parseInt(b.dataset.d, 10);
+            state.desiredLatencyMin = Math.max(5, Math.min(maxDesired, state.desiredLatencyMin + d));
+            const s = Math.max(5, state.latencyMin - state.desiredLatencyMin);
+            document.getElementById("desVal").textContent = state.desiredLatencyMin;
+            document.getElementById("goalSavedPill").textContent = `Meta: economizar ${s} min de agonia toda noite`;
+          };
+        });
+        document.getElementById("cont18").onclick = goNext;
+      }
+
+      /* TELA 19: ROTINA DIÁRIA */
+      function renderPage19(stage) {
+        const opts = [
+          { value: "fora", label: "Trabalho fora com muita pressão e prazos" },
+          { value: "home", label: "Home office / empreendedor(a) — não desligo nunca" },
+          { value: "familia", label: "Cuido da casa, família e mil pendências mentais" },
+          { value: "corrida", label: "Rotina bastante corrida e horários irregulares" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">Como é sua <span class="hl-brand">rotina diária</span> hoje?</h2>
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.routine === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${ICONS.bolt}</span>
+                  <span class="opt-title">${o.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("routine", b.dataset.val);
+        });
+      }
+
+      /* TELA 20: ÚLTIMOS 30 MINUTOS NA CAMA */
+      function renderPage20(stage) {
+        const opts = [
+          { value: "celular", label: "Fico rolando vídeos no celular até o olho arder" },
+          { value: "tv", label: "Deixo TV ou vídeo ligado pra distrair os pensamentos" },
+          { value: "escuro", label: "Apago tudo, mas minha cabeça dispara no silêncio" },
+          { value: "relogio", label: "Tento relaxar, mas fico calculando quantas horas restam" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">O que acontece nos <span class="hl-brand">últimos 30 minutos</span> antes de tentar dormir?</h2>
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.preBedHabit === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${ICONS.moon}</span>
+                  <span class="opt-title">${o.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("preBedHabit", b.dataset.val);
+        });
+      }
+
+      /* TELA 21: INTERSTÍCIO 6 — GRÁFICO ANIMADO DE PREVISÃO */
+      function renderPage21(stage) {
+        const fastTarget = Math.max(5, state.desiredLatencyMin - 2);
+        const weeklyHoursSaved = (((state.latencyMin - fastTarget) * 7) / 60).toFixed(1).replace(".", ",");
+
+        stage.innerHTML = `
+          <div class="screen-pad" style="text-align: center;">
+            <h2 class="title-xl"><span class="hl-brand">${userName()}</span>, esse desligamento é totalmente alcançável!</h2>
+
+            <div class="callout-green">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 18px;" class="tabular">
+                <div>
+                  <div style="font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--ink);">${state.latencyMin} min</div>
+                  <div style="font-size: 12px; color: var(--ink-soft);">hoje na cama</div>
+                </div>
+                <div style="font-size: 22px; font-weight: 800; color: var(--go);">→</div>
+                <div>
+                  <div style="font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--go);">${state.desiredLatencyMin} min</div>
+                  <div style="font-size: 12px; color: var(--ink-soft);">sua meta</div>
+                </div>
+              </div>
+              <div style="margin-top: 10px; background: #ffffff; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--go);">
+                Ganho estimado: +${weeklyHoursSaved}h de sono profundo por semana
+              </div>
+            </div>
+
+            <div class="surface-card" style="padding: 16px;">
+              <div style="font-size: 12px; font-weight: 800; color: var(--ink-muted); margin-bottom: 10px;">
+                CURVA DE DESATIVAÇÃO DO NERVO VAGO (7 NOITES)
+              </div>
+              <div style="position: relative; height: 175px; width: 100%;">
+                <svg viewBox="0 0 300 150" style="width: 100%; height: 100%; overflow: visible;">
+                  <defs>
+                    <linearGradient id="vagoArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1769aa" stop-opacity="0.26"/>
+                      <stop offset="100%" stop-color="#1d8332" stop-opacity="0.02"/>
+                    </linearGradient>
+                  </defs>
+                  <line x1="16" y1="98" x2="284" y2="98" stroke="#b8c6df" stroke-width="1" stroke-dasharray="4 4"/>
+                  <path id="chartArea" d="M 18 24 C 80 28, 125 68, 185 95 C 225 112, 255 120, 282 124 L 282 142 L 18 142 Z" fill="url(#vagoArea)" style="opacity: 0; transition: opacity 0.9s ease 0.25s;"/>
+                  <path id="chartStroke" d="M 18 24 C 80 28, 125 68, 185 95 C 225 112, 255 120, 282 124" fill="none" stroke="#1769aa" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360" style="transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);"/>
+                  <circle cx="18" cy="24" r="5" fill="#17203a"/>
+                  <circle cx="185" cy="95" r="5" fill="#1769aa"/>
+                  <circle cx="282" cy="124" r="6" fill="#1d8332"/>
+                </svg>
+                <div style="position: absolute; top: 2px; left: 10px; font-size: 12px; font-weight: 800; color: var(--ink);" class="tabular">Hoje: ${state.latencyMin}m</div>
+                <div style="position: absolute; top: 68px; left: 52%; font-size: 11.5px; font-weight: 700; color: var(--brand); background: #ffffff; padding: 1px 6px; border-radius: 6px;" class="tabular">Noite 3: ${state.desiredLatencyMin}m</div>
+                <div style="position: absolute; bottom: 38px; right: 4px; font-size: 12px; font-weight: 800; color: var(--go); background: var(--go-tint); border: 1px solid var(--go-border); padding: 2px 8px; border-radius: 8px;" class="tabular">Noite 7: ${fastTarget}m</div>
+              </div>
+              <p style="font-size: 12.5px; color: var(--ink-soft); margin-top: 6px;">
+                Com a condução vagal certa, seu corpo condiciona o reflexo e pode apagar em até <strong style="color: var(--go);">${fastTarget} minutos</strong>.
+              </p>
+            </div>
+
+            <button type="button" class="btn-primary" id="cont21">VAMOS LÁ</button>
+          </div>
+        `;
+        const t = setTimeout(() => {
+          const s = document.getElementById("chartStroke");
+          const a = document.getElementById("chartArea");
+          if (s) s.style.strokeDashoffset = "0";
+          if (a) a.style.opacity = "1";
+        }, 120);
+        activeTimers.push(t);
+        document.getElementById("cont21").onclick = goNext;
+      }
+
+      /* TELA 22: PACTO DE COMPROMETIMENTO */
+      function renderPage22(stage) {
+        const opts = [
+          { value: "sim", label: "Sim, me comprometo pelas 7 noites!" },
+          { value: "hoje", label: "Quero dar play já hoje à noite" },
+          { value: "duvidas", label: "Quero ver, mas ainda tenho dúvidas" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <div style="border-radius: 16px; overflow: hidden; border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; height: 145px;">
+              <img src="${ASSETS.insomnia}" alt="Noite em alerta" style="width: 100%; height: 100%; object-fit: cover;" />
+              <img src="${ASSETS.mockup}" alt="Áudio Modo Avião na cabeceira" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+
+            <h2 class="title-lg">Você se compromete a colocar o fone e dar play no <span class="hl-brand">áudio de 5 minutos</span> por pelo menos 7 noites para condicionar seu Nervo Vago?</h2>
+
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.commitment === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${ICONS.headphones}</span>
+                  <span class="opt-title">${o.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("commitment", b.dataset.val);
+        });
+      }
+
+      /* TELA 23: RESULTADO Nº 1 */
+      function renderPage23(stage) {
+        const opts = [
+          { value: "apagar", label: "Apagar rápido sem ficar pensando no amanhã" },
+          { value: "3am", label: "Dormir direto sem acordar às 3h da manhã" },
+          { value: "energia", label: "Levantar com energia real logo no 1º alarme" },
+          { value: "paz", label: "Sentir o peito calmo e o corpo leve ao deitar" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">Qual resultado você quer sentir <span class="hl-brand">primeiro</span>?</h2>
+            <div class="options-stack">
+              ${opts.map((o) => `
+                <button type="button" class="option-btn ${state.firstResult === o.value ? "selected" : ""}" data-val="${o.value}">
+                  <span class="opt-icon">${ICONS.check}</span>
+                  <span class="opt-title">${o.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll(".option-btn").forEach((b) => {
+          b.onclick = () => selectSingle("firstResult", b.dataset.val);
+        });
+      }
+
+      /* TELA 24: LOADING 1 — ANALISANDO PERFIL */
+      function renderPage24(stage) {
+        const tasks = [
+          "Calculando Latência de Desligamento",
+          "Avaliando Tônus do Nervo Vago",
+          "Analisando Alertas Noturnos de Cortisol",
+          "Mapeando Cadência Respiratória Ideal"
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 88%;">
+            <div style="text-align: center;">
+              <h2 class="title-xl">Preparando sua análise, <span class="hl-brand">${userName()}</span>...</h2>
+              <p class="sub-note" style="margin-top: 4px;">Cruzando suas respostas com os parâmetros neuro-respiratórios</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;" id="loadList1">
+              ${tasks.map((t, i) => `
+                <div class="load-item ${i === 0 ? "active" : "pending"}" id="l1-${i}">
+                  <span class="opt-icon" id="l1-ic-${i}">${ICONS.wave}</span>
+                  <div style="flex: 1;">
+                    <div style="font-size: 14px; font-weight: 700;">${t}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div>
+              <div class="progress-track" style="height: 9px;">
+                <div class="progress-fill" id="l1Bar" style="width: 4%;"></div>
+              </div>
+              <p class="sub-note tabular" id="l1Pct" style="margin-top: 8px; font-size: 13px; font-weight: 700;">4% concluído</p>
+            </div>
+          </div>
+        `;
+
+        let pct = 4;
+        const bar = document.getElementById("l1Bar");
+        const txt = document.getElementById("l1Pct");
+        const iv = setInterval(() => {
+          pct = Math.min(100, pct + 2);
+          if (bar) bar.style.width = pct + "%";
+          if (txt) txt.textContent = pct + "% concluído";
+          const stepIdx = Math.floor((pct / 100) * tasks.length);
+          tasks.forEach((_, idx) => {
+            const el = document.getElementById("l1-" + idx);
+            const ic = document.getElementById("l1-ic-" + idx);
+            if (!el || !ic) return;
+            if (idx < stepIdx || pct === 100) {
+              el.className = "load-item done";
+              ic.innerHTML = ICONS.check;
+              ic.style.background = "var(--go)";
+              ic.style.color = "#ffffff";
+            } else if (idx === stepIdx) {
+              el.className = "load-item active";
+            }
+          });
+          if (pct >= 100) {
+            clearInterval(iv);
+            const doneT = setTimeout(goNext, 450);
+            activeTimers.push(doneT);
+          }
+        }, 105);
+        activeTimers.push(iv);
+      }
+
+      /* TELA 25: LAUDO PERSONALIZADO */
+      function renderPage25(stage) {
+        const rawScore = 6.2 + Math.min(2.2, state.latencyMin / 65) + Math.max(0, (7 - state.hoursSlept) * 0.35);
+        const alertScore = Math.min(9.7, Math.max(7.4, rawScore)).toFixed(1).replace(".", ",");
+        const alerts = [
+          getFirstAlertLabel(),
+          "Nervo Vago retido em estado de vigília simpática",
+          "Resistência ao desligamento em silêncio",
+          "Déficit de recuperação profunda durante a madrugada"
+        ];
+        const benefits = [
+          "Freio físico acionado em 5 minutos no fone",
+          "Queda natural dos batimentos sem esforço mental",
+          "Sem contar segundos na cabeça (condução passiva)",
+          "Áudio SOS específico para despertares às 3h",
+          "Zero ressaca química ou peso ao acordar",
+          "Sem mensalidade — acesso vitalício no celular"
+        ];
+
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl"><span class="hl-brand">${userName()}</span>, sua análise está pronta.</h2>
+
+            <div class="surface-card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="text-align: center;">
+                <div style="font-family: var(--font-display); font-size: 44px; font-weight: 800; color: var(--pain); line-height: 1;" class="tabular">${alertScore}<span style="font-size: 20px; color: var(--ink-muted);">/10</span></div>
+                <div style="font-size: 13.5px; color: var(--ink-soft); margin-top: 6px;">
+                  Índice de Alerta Noturno: <strong style="color: var(--pain);">Hiperativação Vagal</strong>
+                </div>
+              </div>
+
+              <div style="border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="font-size: 13px; font-weight: 800; color: var(--ink-soft); text-align: center;">
+                  Sinais de alerta identificados no seu perfil:
+                </div>
+                ${alerts.map((a) => `
+                  <div style="display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; background: var(--pain-tint); padding: 9px 11px; border-radius: 10px; color: #7d1317; font-weight: 600;">
+                    <span style="font-weight: 800;">×</span>
+                    <span>${a}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="callout-green" style="font-size: 14px; font-weight: 600; line-height: 1.45; text-align: center;">
+              ${getDynamicVerdict()}
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 class="title-lg" style="font-size: 17px; margin-bottom: 4px;">O que muda ao ativar o <span class="hl-brand">Segredo do Nervo Vago</span>:</h3>
+              ${benefits.map((b) => `
+                <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 600;">
+                  <span style="color: var(--go); display: inline-flex;">${ICONS.check}</span>
+                  <span>${b}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="offer-card">
+              <img src="${ASSETS.proof1}" alt="Relato real de aluno que sentiu sono na hora" class="proof-img" loading="lazy" />
+              <div style="padding: 12px 14px; text-align: center;">
+                <div style="font-size: 13.5px; font-weight: 700;">"Deu até sono, obrigada!"</div>
+                <div style="font-size: 12px; color: var(--ink-muted);">Relato real após acompanhar a cadência guiada</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" id="cont25">Continuar</button>
+          </div>
+        `;
+        document.getElementById("cont25").onclick = goNext;
+      }
+
+      /* TELA 26: MURAL DE PROVAS SOCIAIS REAIS */
+      function renderPage26(stage) {
+        const proofs = [
+          { img: ASSETS.proof3, badge: "Apagou em minutos", quote: "Deu certo, agora fiquei com sono" },
+          { img: ASSETS.proof5, badge: "Efeito imediato", quote: "Funciona mesmo na hora de deitar" },
+          { img: ASSETS.proof7, badge: "Alívio em crise noturna", quote: "Toda vez que estou em crise faço isso e fico bem em pouco tempo" },
+          { img: ASSETS.proof8, badge: "Mente ansiosa desacelerada", quote: "Essa técnica de respiração em momentos de ansiedade ajuda muito" }
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad">
+            <h2 class="title-xl">Veja o que acontece quando mentes aceleradas ativam o <span class="hl-brand">Segredo do Nervo Vago</span></h2>
+
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              ${proofs.map((p) => `
+                <div class="offer-card">
+                  <img src="${p.img}" alt="${p.quote}" class="proof-img" loading="lazy" />
+                  <div style="padding: 12px 14px; text-align: center; display: flex; flex-direction: column; gap: 3px;">
+                    <div style="font-size: 13px; font-weight: 800; color: var(--go);">${p.badge}</div>
+                    <div style="font-size: 13.5px; font-weight: 600; color: var(--ink);">"${p.quote}"</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <button type="button" class="btn-green" id="cont26">Quero dormir assim hoje à noite</button>
+          </div>
+        `;
+        document.getElementById("cont26").onclick = goNext;
+      }
+
+      /* TELA 27: LOADING 2 — LIBERANDO SEQUÊNCIA DE ÁUDIOS */
+      function renderPage27(stage) {
+        const steps = [
+          "Calibrando Áudio 01: Modo Avião (5 minutos)",
+          "Ajustando Áudio 02: Desaceleração Pós-Rotina (9 min)",
+          "Liberando Áudio 03: Desligamento Profundo (20 min)",
+          "Incluindo Bônus SOS Despertar das 3h da Manhã",
+          "Sequência Pronta para Uso Hoje à Noite"
+        ];
+        stage.innerHTML = `
+          <div class="screen-pad" style="justify-content: center; min-height: 88%;">
+            <div style="background: var(--bg-night); color: #ffffff; border-radius: 18px; padding: 22px 18px; text-align: center;">
+              <h2 style="color: #ffffff; font-size: 19px; font-weight: 800; line-height: 1.3;">
+                Sua sequência personalizada do <span style="color: var(--sun);">Protocolo Sono Perfeito</span> está sendo liberada!
+              </h2>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              ${steps.map((s, i) => `
+                <div class="load-item ${i === 0 ? "active" : "pending"}" id="l2-${i}">
+                  <span class="opt-icon" id="l2-ic-${i}">${ICONS.headphones}</span>
+                  <span style="font-size: 13.5px; font-weight: 700;">${s}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div>
+              <div class="progress-track" style="height: 9px;">
+                <div class="progress-fill" id="l2Bar" style="width: 5%; background: var(--go);"></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        let pct = 5;
+        const bar = document.getElementById("l2Bar");
+        const iv = setInterval(() => {
+          pct = Math.min(100, pct + 2);
+          if (bar) bar.style.width = pct + "%";
+          const idxDone = Math.floor((pct / 100) * steps.length);
+          steps.forEach((_, idx) => {
+            const el = document.getElementById("l2-" + idx);
+            const ic = document.getElementById("l2-ic-" + idx);
+            if (!el || !ic) return;
+            if (idx < idxDone || pct === 100) {
+              el.className = "load-item done";
+              ic.innerHTML = ICONS.check;
+              ic.style.background = "var(--go)";
+              ic.style.color = "#ffffff";
+            } else if (idx === idxDone) {
+              el.className = "load-item active";
+            }
+          });
+          if (pct >= 100) {
+            clearInterval(iv);
+            const doneT = setTimeout(goNext, 450);
+            activeTimers.push(doneT);
+          }
+        }, 115);
+        activeTimers.push(iv);
+      }
+
+      /* TELA 28: OFERTA FINAL DIRETA */
+      function renderPage28(stage) {
+        const spots = getRemainingSpots();
+        const ageInfo = AGE_STATS[state.age] || AGE_STATS["30-39"];
+        const fastTarget = Math.max(5, state.desiredLatencyMin);
+        const checkoutHref = buildCheckoutUrl();
+        const todayStr = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+
+        const bonuses = [
+          { title: "Bônus 1: Áudio SOS 3h da Manhã", desc: "Acordou no meio da madrugada? Dê play no escuro para voltar a apagar antes que sua mente dispare." },
+          { title: "Bônus 2: Guia Rápido Direto ao Ponto", desc: "Vídeos curtíssimos para deixar os áudios a 1 toque na sua cabeceira ainda hoje." },
+          { title: "Bônus 3: Mapa do Ritual Anti-Alerta", desc: "O ajuste simples de 2 minutos antes de deitar que impede picos noturnos de cortisol." }
+        ];
+
+        const stack = [
+          { text: "Áudio 01: Modo Avião (5 min — Cadência de Stanford)", bonus: false },
+          { text: "Áudio 02: Desaceleração Pós-Rotina (9 min)", bonus: false },
+          { text: "Áudio 03: Desligamento Profundo para noites difíceis (20 min)", bonus: false },
+          { text: "Acesso vitalício e imediato pelo celular (sem mensalidade)", bonus: false },
+          { text: "BÔNUS: Áudio 04 — Botão SOS 3h da Manhã", bonus: true },
+          { text: "BÔNUS: Guia Rápido em Vídeo Direto ao Ponto", bonus: true },
+          { text: "BÔNUS: Mapa do Ritual Anti-Alerta Noturno", bonus: true }
+        ];
+
+        const faqs = [
+          { q: "Funciona mesmo se minha mente não para (ou se tenho TDAH)?", a: "Sim! O protocolo foi criado por Maike Oliveira (que tem TDAH) exatamente para quem não consegue esvaziar a mente. Você não briga com os pensamentos: acompanha a cadência da voz e o reflexo mecânico do Nervo Vago desacelera o coração e desliga o alerta." },
+          { q: "Odeio meditação lenta e não sei respirar certo. Vou conseguir?", a: "100%. Não tem misticismo nem contagem mental — porque contar segundos na cabeça mantém o cérebro acordado. Minha voz conduz o tempo exato de puxar e soltar o ar do início ao fim." },
+          { q: "Qual a diferença para vídeos gratuitos no YouTube?", a: "No YouTube você leva susto com anúncios altos no meio do relaxamento, fica exposto à luz da tela e ouve músicas genéricas sem proporção vagal. Aqui você tem ferramentas cirúrgicas de 5, 9 e 20 minutos prontas para ouvir de tela apagada." },
+          { q: "Como recebo meu acesso?", a: "Imediatamente após a confirmação do Pix ou cartão, você recebe no seu e-mail o link de acesso imediato a todos os áudios e bônus para usar já hoje à noite." },
+          { q: "Preciso parar meus suplementos ou medicamentos?", a: "Não. São práticas naturais de regulação fisiológica pela respiração, 100% seguras e sem efeitos colaterais, que não interferem em acompanhamentos médicos." },
+          { q: "O valor de R$ 47 é pagamento único mesmo?", a: "Sim! Pagamento único de R$ 47,00. Sem mensalidade, sem pegadinhas e com acesso vitalício." },
+          { q: "E se não funcionar para mim?", a: "Você tem 7 dias de Garantia Incondicional. Teste na sua cama hoje à noite: se não sentir seu corpo desacelerando de verdade, devolvemos 100% do seu dinheiro com 1 clique." }
+        ];
+
+        stage.innerHTML = `
+          <div>
+            <div class="scarcity-sticky">
+              Restam <strong>${spots}</strong> ${spots === 1 ? "acesso com bônus liberado" : "acessos com bônus liberados"} para ${ageInfo.label} hoje
+            </div>
+
+            <div class="screen-pad">
+              <div style="text-align: center;">
+                <h1 class="title-xl">
+                  <span class="hl-brand">${userName()}</span>, sua sequência personalizada do <span class="hl-go">Protocolo Sono Perfeito</span> foi gerada!
+                </h1>
+                <p class="sub-note" style="margin-top: 8px;">
+                  Com o <strong>Segredo do Nervo Vago</strong> calibrado para o seu perfil. Não feche esta página para não perder sua condição especial.
+                </p>
+              </div>
+
+              <!-- Linha do Tempo Personalizada -->
+              <div class="offer-card">
+                <div class="offer-card-head">
+                  <div style="font-family: var(--font-display); font-size: 17px; font-weight: 800;">Seu Plano de Desativação Vagal</div>
+                  <div style="font-size: 12.5px; color: #c8d4ee; margin-top: 2px;">Meta calculada: apagar em até ${fastTarget} minutos</div>
+                </div>
+                <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+                  <div style="display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+                    <span class="opt-icon">${ICONS.headphones}</span>
+                    <div style="flex: 1;">
+                      <div style="font-size: 12px; font-weight: 800; color: var(--brand);">HOJE À NOITE</div>
+                      <div style="font-size: 14px; font-weight: 700;">Dá play no Modo Avião (5 min) e sente os ombros soltarem no colchão</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+                    <span class="opt-icon">${ICONS.wave}</span>
+                    <div style="flex: 1;">
+                      <div style="font-size: 12px; font-weight: 800; color: var(--brand);">EM 3 NOITES</div>
+                      <div style="font-size: 14px; font-weight: 700;">Redução drástica das voltas na cama e dos despertares às 3h</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--go-border); background: var(--go-tint); border-radius: 12px; padding: 12px;">
+                    <span class="opt-icon" style="background: var(--go); color: #ffffff;">${ICONS.moon}</span>
+                    <div style="flex: 1;">
+                      <div style="font-size: 12px; font-weight: 800; color: var(--go);">EM 7 NOITES · META</div>
+                      <div style="font-size: 14px; font-weight: 700;">Reflexo vagal condicionado: desligando em até ${fastTarget} min</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 Bônus -->
+              <h2 class="title-lg">Liberando hoje, você ainda recebe <span class="hl-brand">3 bônus gratuitos</span>:</h2>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                ${bonuses.map((b) => `
+                  <div class="surface-card" style="padding: 15px; display: flex; gap: 12px; align-items: flex-start;">
+                    <span class="opt-icon" style="background: var(--go-tint); color: var(--go);">${ICONS.gift}</span>
+                    <div>
+                      <div style="font-weight: 700; font-size: 14.5px; color: var(--ink);">${b.title}</div>
+                      <div style="font-size: 13px; color: var(--ink-soft); margin-top: 3px; line-height: 1.4;">${b.desc}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Card de Oferta + Stack + Preço -->
+              <div class="offer-card">
+                <div class="offer-card-head">
+                  <div style="font-family: var(--font-display); font-size: 16px; font-weight: 800;">Tudo o que você recebe acesso imediato</div>
+                  <div style="font-size: 12px; color: #c8d4ee; margin-top: 4px;">Condição válida até ${todayStr}</div>
+                </div>
+                <img src="${ASSETS.mockup}" alt="Mockup Protocolo Sono Perfeito" style="width: 100%; max-height: 210px; object-fit: cover; display: block;" />
+                <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+                  ${stack.map((item) => `
+                    <div style="display: flex; align-items: flex-start; gap: 9px; font-size: 13.8px; font-weight: 600;">
+                      <span style="color: var(--go); flex-shrink: 0; margin-top: 2px;">${item.bonus ? ICONS.gift : ICONS.check}</span>
+                      <span>${item.text}</span>
+                    </div>
+                  `).join("")}
+
+                  <div style="border-top: 1px solid var(--border); margin-top: 8px; padding-top: 16px; text-align: center;">
+                    <div class="price-anchor">TUDO ISSO DE R$ 312,00</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-top: 6px;">POR APENAS</div>
+                    <div class="price-big">R$ 47</div>
+                    <div style="font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; font-weight: 600;">
+                      Pagamento único · Sem mensalidade · Acesso imediato
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="${checkoutHref}" class="btn-green cta-checkout">
+                QUERO ATIVAR O MODO AVIÃO HOJE
+              </a>
+
+              <!-- Autoridade Curta Maike -->
+              <div class="surface-card" style="display: flex; gap: 14px; align-items: center; padding: 16px;">
+                <img src="${ASSETS.author}" alt="Maike Oliveira" style="width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+                <div style="font-size: 13px; color: var(--ink-soft); line-height: 1.42;">
+                  <strong style="color: var(--ink); font-size: 14px; display: block; margin-bottom: 2px;">Criado por Maike Oliveira</strong>
+                  Tenho TDAH e criei o Protocolo Sono Perfeito unindo os estudos de Stanford à prática real para desligar cérebros hiperativos no escuro, sem meditação lenta.
+                </div>
+              </div>
+
+              <!-- Garantia 7 Dias -->
+              <div class="surface-card" style="text-align: center; border: 1.5px solid var(--brand); background: var(--brand-tint);">
+                <div style="width: 68px; height: 68px; border-radius: 999px; background: var(--bg-night); color: var(--sun); font-family: var(--font-display); font-weight: 800; font-size: 11px; line-height: 1.15; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                  GARANTIA<br/>7 NOITES
+                </div>
+                <h3 style="font-size: 17px; font-weight: 800;">Teste por 7 Noites na sua cama — Risco Zero</h3>
+                <p style="font-size: 13.5px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48;">
+                  Entre agora, coloque o fone ao deitar e teste o áudio Modo Avião de 5 minutos por até 7 dias corridos. Se não sentir seu corpo desacelerando de verdade, devolvemos 100% dos seus R$ 47 sem burocracia.
+                </p>
+              </div>
+
+              <!-- FAQ -->
+              <div class="surface-card" style="padding: 18px;">
+                <h3 class="title-lg" style="margin-bottom: 10px;">Perguntas Frequentes</h3>
+                <div id="faqWrap">
+                  ${faqs.map((f, idx) => `
+                    <div class="faq-item">
+                      <button type="button" class="faq-btn" data-faq="${idx}">
+                        <span>${f.q}</span>
+                        <span style="font-weight: 800; color: var(--brand);">${state.openFaq === idx ? "−" : "+"}</span>
+                      </button>
+                      ${state.openFaq === idx ? `<div class="faq-ans">${f.a}</div>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <a href="${checkoutHref}" class="btn-green cta-checkout">
+                SIM, QUERO DESTRAVAR MEU SONO AGORA
+              </a>
+
+              <p style="text-align: center; font-size: 12px; color: var(--ink-muted); padding-bottom: 10px;">
+                Ambiente criptografado Hubla · Liberação imediata no seu e-mail
+              </p>
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll(".faq-btn").forEach((b) => {
+          b.onclick = () => {
+            const idx = parseInt(b.dataset.faq, 10);
+            state.openFaq = state.openFaq === idx ? -1 : idx;
+            const scrollPos = stage.scrollTop;
+            renderPage28(stage);
+            stage.scrollTop = scrollPos;
+          };
+        });
+
+        stage.querySelectorAll(".cta-checkout").forEach((link) => {
+          link.addEventListener("click", () => {
+            syncTelemetry(true);
+            try {
+              if (typeof window.fbq === "function") {
+                window.fbq("track", "InitiateCheckout", { value: 47.0, currency: "BRL", content_name: "Protocolo Sono Perfeito - Segredo do Nervo Vago" });
+              }
+            } catch (e) {}
+          });
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "segredo-nervo-vago",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Funil interativo O Segredo do Nervo Vago + Painel de Inteligência & UTMs + Webhook Hubla"
+}
