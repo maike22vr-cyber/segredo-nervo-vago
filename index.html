@@ -702,6 +702,22 @@
       color: #134e22;
     }
 
+    .callout-blue {
+      background: var(--brand-tint);
+      border: 1px solid #b4d2ee;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: #114173;
+    }
+
+    .pubmed-print {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
     /* Stanford Editorial Card (Screen 6) */
     .journal-card {
       background: var(--bg-card);
@@ -1561,52 +1577,28 @@
           </div>
         `;
         document.getElementById("cont5").onclick = goNext;
+        const preloadStan = new Image();
+        preloadStan.src = "./assets/pubmed-stanford-36630953.png";
       }
 
-      /* TELA 06: INTERSTÍCIO 2 — ESTUDO REAL DE STANFORD */
+      /* TELA 06: INTERSTÍCIO 2 — ESTUDO REAL DE STANFORD (PUBMED PMID: 36630953) */
       function renderPage6(stage) {
         stage.innerHTML = `
           <div class="screen-pad">
-            <h2 class="title-xl">5 minutos que superam a meditação tradicional</h2>
+            <h2 class="title-lg">Você não perde o sono por falta de cansaço — e sim por excesso de <span style="color: #8c1515;">alerta fisiológico</span></h2>
+            <p class="sub-note" style="margin-top: -6px;">
+              Veja o que pesquisadores da <strong>Universidade de Stanford</strong> descobriram ao comparar 5 minutos de cadência respiratória contra a meditação comum:
+            </p>
 
-            <div class="journal-card">
-              <div class="journal-bar">
-                <span>STANFORD MEDICINE · ESTUDO CLÍNICO</span>
-                <span>Cell Reports Medicine</span>
-              </div>
-              <div class="journal-body">
-                <div class="journal-headline">
-                  Pesquisadores de Stanford descobrem que 5 minutos de cadência respiratória vagal reduzem mais a ansiedade e o alerta fisiológico do que meditar.
-                </div>
-                <div class="journal-meta">
-                  Conduzido por Dr. Andrew Huberman &amp; Dr. David Spiegel · Universidade de Stanford
-                </div>
+            <img
+              src="./assets/pubmed-stanford-36630953.png"
+              alt="Estudo clínico da Universidade de Stanford indexado no PubMed (PMID: 36630953)"
+              class="pubmed-print"
+              loading="eager"
+            />
 
-                <div class="bar-compare">
-                  <div>
-                    <div class="bar-row-label">
-                      <span style="color: var(--go);">Cadência Vagal Guiada (5 min)</span>
-                      <span class="tabular" style="color: var(--go);">Maior queda de alerta</span>
-                    </div>
-                    <div class="bar-meter">
-                      <div style="width: 91%; height: 100%; background: var(--go); border-radius: 999px;"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="bar-row-label">
-                      <span style="color: var(--ink-muted);">Meditação Mindfulness comum</span>
-                      <span class="tabular" style="color: var(--ink-muted);">Efeito lento</span>
-                    </div>
-                    <div class="bar-meter">
-                      <div style="width: 44%; height: 100%; background: #8c9ab8; border-radius: 999px;"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <p style="font-size: 13.5px; color: var(--ink-soft); line-height: 1.45;">
-                  Quando a expiração é mais longa que a inspiração na cadência exata, o <strong>Nervo Vago</strong> força mecanicamente o coração a desacelerar em segundos.
-                </p>
-              </div>
+            <div class="callout-blue" style="font-size: 13.8px; line-height: 1.45;">
+              <strong>Tradução direta:</strong> Apenas <strong>5 minutos diários</strong> soltando o ar de forma prolongada reduzem mais o estado de alerta físico do corpo do que meditar em silêncio.
             </div>
 
             <button type="button" class="btn-primary" id="cont6">Continuar</button>
@@ -2263,7 +2255,7 @@
               <div style="text-align: center;">
                 <div style="font-family: var(--font-display); font-size: 44px; font-weight: 800; color: var(--pain); line-height: 1;" class="tabular">${alertScore}<span style="font-size: 20px; color: var(--ink-muted);">/10</span></div>
                 <div style="font-size: 13.5px; color: var(--ink-soft); margin-top: 6px;">
-                  Índice de Alerta Noturno: <strong style="color: var(--pain);">Hiperativação Vagal</strong>
+                  Índice de Alerta Noturno: <strong style="color: var(--pain);">Freio Vagal Travado (Alerta Simpático)</strong>
                 </div>
               </div>
 
@@ -2478,6 +2470,23 @@
                       <div style="font-size: 14px; font-weight: 700;">Reflexo vagal condicionado: desligando em até ${fastTarget} min</div>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              <!-- Evidência Clínica de Polissonografia (Momento 2 · PubMed PMID: 25234581) -->
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <h2 class="title-lg">O que acontece na cama quando você <span class="hl-go">ativa o Nervo Vago</span> antes de dormir:</h2>
+                <p class="sub-note" style="margin-top: -4px;">
+                  Medido por <strong>polissonografia</strong> (exame clínico padrão-ouro do sono) e indexado na Biblioteca Nacional de Medicina dos EUA:
+                </p>
+                <img
+                  src="./assets/pubmed-insonia-25234581.png"
+                  alt="Estudo clínico de Polissonografia em Insônia no PubMed (PMID: 25234581)"
+                  class="pubmed-print"
+                  loading="lazy"
+                />
+                <div class="callout-green" style="font-size: 13.8px; line-height: 1.45;">
+                  <strong>Tradução direta:</strong> Ativar o Nervo Vago ao deitar <strong>reduziu o tempo rolando na cama</strong>, <strong>cortou os despertares na madrugada</strong> e aumentou a eficiência do sono.
                 </div>
               </div>
 

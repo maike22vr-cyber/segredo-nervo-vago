@@ -1,5 +1,4 @@
-node_modules
-.vercel
-.env
-.env.*
 .DS_Store
+node_modules/
+.vercel/
+anuncios/
