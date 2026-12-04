@@ -37,14 +37,18 @@ export default async function handler(req, res) {
       row.checkout_clicked = true;
     }
 
+    const headers = {
+      "Content-Type": "application/json",
+      apikey: supabaseKey,
+      Prefer: "resolution=merge-duplicates,return=minimal",
+    };
+    if (!supabaseKey.startsWith("sb_")) {
+      headers.Authorization = `Bearer ${supabaseKey}`;
+    }
+
     const r = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/quiz_sessions?on_conflict=session_id`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-        Prefer: "resolution=merge-duplicates,return=minimal",
-      },
+      headers,
       body: JSON.stringify(row),
     });
 

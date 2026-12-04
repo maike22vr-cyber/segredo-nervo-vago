@@ -29,11 +29,13 @@ export default async function handler(req, res) {
       filterQuery += `&created_at=gte.${encodeURIComponent(since)}`;
     }
 
+    const headers = { apikey: supabaseKey };
+    if (!supabaseKey.startsWith("sb_")) {
+      headers.Authorization = `Bearer ${supabaseKey}`;
+    }
+
     const r = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/quiz_sessions?${filterQuery}`, {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
+      headers,
     });
 
     if (!r.ok) {

@@ -53,8 +53,10 @@ export default async function handler(req, res) {
     const headers = {
       "Content-Type": "application/json",
       apikey: supabaseKey,
-      Authorization: `Bearer ${supabaseKey}`,
     };
+    if (!supabaseKey.startsWith("sb_")) {
+      headers.Authorization = `Bearer ${supabaseKey}`;
+    }
 
     if (sck) {
       const checkRes = await fetch(`${baseUrl}/rest/v1/quiz_sessions?session_id=eq.${encodeURIComponent(sck)}&select=session_id`, { headers });
