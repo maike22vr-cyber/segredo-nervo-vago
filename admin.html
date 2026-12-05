@@ -3,36 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inteligência de Funil &amp; UTMs — Segredo do Nervo Vago</title>
+  <title>Analytics de Quiz &amp; UTMs — Segredo do Nervo Vago</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #f3f5fa;
+      --bg: #f2f5fa;
       --surface: #ffffff;
-      --surface-subtle: #eaeff7;
-      --night: #17203a;
-      --ink: #17203a;
-      --ink-secondary: #3e4a63;
-      --ink-muted: #56637e;
-      --border: #d5deed;
-      --brand: #1769aa;
-      --brand-tint: #e8f2fb;
-      --go: #1d8332;
-      --go-tint: #e7f6eb;
-      --go-border: #a3dcb0;
-      --warn: #9a5b00;
-      --warn-tint: #fef5e6;
-      --warn-border: #f3d092;
-      --pain: #b91c22;
-      --pain-tint: #fdeeee;
-      --pain-border: #f3babc;
+      --surface-subtle: #e9eef7;
+      --surface-muted: #f7f9fc;
+      --night: #151e36;
+      --night-2: #212e52;
+      --ink: #151e36;
+      --ink-secondary: #37435c;
+      --ink-muted: #4f5d78;
+      --border: #d3dced;
+      --border-soft: #e5ebf5;
+      --brand: #1565a6;
+      --brand-tint: #e8f2fc;
+      --brand-border: #b3d4f4;
+      --go: #187a2f;
+      --go-tint: #e6f6ea;
+      --go-border: #9fd8ac;
+      --warn: #8f5200;
+      --warn-tint: #fef4e4;
+      --warn-border: #f0cc8e;
+      --pain: #b41b21;
+      --pain-tint: #fdeeed;
+      --pain-border: #f2b7ba;
       --font-display: "Sora", system-ui, -apple-system, sans-serif;
       --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
       --radius: 14px;
-      --shadow: 0 4px 16px rgba(17, 26, 52, 0.05);
+      --shadow: 0 6px 20px rgba(16, 25, 50, 0.05);
     }
 
     * {
@@ -53,7 +57,7 @@
       font-size: 15px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      scrollbar-color: #b4c2db transparent;
+      scrollbar-color: #b1c0da transparent;
     }
 
     button, select, input {
@@ -73,24 +77,25 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Top Header */
+    /* Sticky Topbar */
     .topbar {
       background: var(--night);
       color: #ffffff;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(10, 16, 34, 0.18);
     }
 
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 14px 24px 10px;
+      padding: 13px 24px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-title {
@@ -98,7 +103,7 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: -0.02em;
@@ -108,23 +113,24 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: #25335a;
+      background: var(--night-2);
       color: #ffd84a;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .toolbar-controls {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
     }
 
     .seg-group {
       display: inline-flex;
-      background: #233055;
+      background: var(--night-2);
       padding: 3px;
       border-radius: 10px;
       border: 1px solid rgba(213, 222, 237, 0.18);
@@ -133,10 +139,10 @@
     .seg-btn {
       border: none;
       background: transparent;
-      color: #cbd6ee;
-      font-size: 13px;
+      color: #cdd8f0;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 7px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
@@ -149,11 +155,11 @@
 
     .action-btn {
       border: 1px solid rgba(213, 222, 237, 0.28);
-      background: #233055;
+      background: var(--night-2);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 9px;
       cursor: pointer;
       text-decoration: none;
@@ -164,7 +170,7 @@
     }
 
     .action-btn:hover {
-      background: #2f406e;
+      background: #2c3d6b;
     }
 
     .action-btn.green {
@@ -173,32 +179,34 @@
     }
 
     .action-btn.green:hover {
-      background: #166827;
+      background: #136325;
     }
 
-    /* Main Navigation Tabs inside Header */
+    /* Main Navigation Tabs */
     .main-tabs {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 0 24px;
       display: flex;
       gap: 22px;
       border-top: 1px solid rgba(213, 222, 237, 0.12);
+      overflow-x: auto;
     }
 
     .main-tab-btn {
       background: none;
       border: none;
       border-bottom: 3px solid transparent;
-      color: #bcc8e4;
+      color: #c2cee8;
       font-family: var(--font-display);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       padding: 11px 2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      white-space: nowrap;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -211,14 +219,14 @@
       border-bottom-color: #ffd84a;
     }
 
-    /* Container */
+    /* Main Container */
     .wrap {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 22px 24px 48px;
+      padding: 20px 24px 52px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     /* Filter Bar */
@@ -226,7 +234,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px 18px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -238,7 +246,7 @@
     .cohort-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
@@ -246,12 +254,12 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .cohort-pill.active {
@@ -266,30 +274,35 @@
       color: #ffffff;
     }
 
-    /* Summary Ledger Table */
+    /* Inlead-Style 7-Metric Scoreboard */
     .ledger-strip {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       overflow: hidden;
     }
 
     .ledger-cell {
-      padding: 15px 17px;
+      padding: 14px 15px;
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .ledger-cell:last-child {
       border-right: none;
     }
 
-    .ledger-label {
+    .ledger-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-muted);
@@ -300,52 +313,49 @@
       font-size: 23px;
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
     }
 
     .ledger-sub {
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-secondary);
+      line-height: 1.38;
     }
 
-    /* Copilot Diagnostic Banner */
-    .copilot-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .bench-tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
     }
 
-    .diag-box {
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .diag-box.bottleneck {
-      background: var(--pain-tint);
-      border: 1px solid var(--pain-border);
-      color: #691115;
-    }
-
-    .diag-box.creative {
+    .bench-tag.ok {
       background: var(--go-tint);
+      color: var(--go);
       border: 1px solid var(--go-border);
-      color: #124a20;
     }
 
-    .diag-box h2 {
-      font-family: var(--font-display);
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .bench-tag.warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
     }
 
-    .diag-box p {
-      font-size: 13.8px;
-      line-height: 1.48;
+    .bench-tag.bad {
+      background: var(--pain-tint);
+      color: var(--pain);
+      border: 1px solid var(--pain-border);
+    }
+
+    .bench-tag.neutral {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
     }
 
     /* Panels */
@@ -359,11 +369,11 @@
 
     .panel-head {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .panel-title {
@@ -377,100 +387,281 @@
     .panel-desc {
       font-size: 13px;
       color: var(--ink-muted);
+      margin-top: 3px;
+      max-width: 72ch;
     }
 
-    /* Sub-tabs inside UTM Explorer */
-    .utm-subtabs {
+    .inline-switch-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
     }
 
-    .subtab-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink-secondary);
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
+    .ui-switch {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
       border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1px solid var(--border);
     }
 
-    .subtab-btn.active {
+    .ui-switch button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .ui-switch button.active {
       background: var(--night);
-      border-color: var(--night);
       color: #ffffff;
     }
 
-    .drill-chip {
+    /* Visual Step-by-Step Column Chart */
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--brand-tint);
-      border: 1px solid #b5d5f2;
-      color: var(--brand);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
+      gap: 7px;
     }
 
-    .drill-chip button {
-      background: none;
-      border: none;
-      color: var(--brand);
-      font-weight: 800;
-      cursor: pointer;
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
     }
 
-    /* Code Box for Meta Ads UTM Copy */
-    .code-strip {
-      background: #131b31;
-      color: #e6eefc;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
+    .vchart-scroll {
       overflow-x: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      padding-bottom: 8px;
     }
 
-    /* Tables */
-    .funnel-table, .data-table {
+    .vchart-stage {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 38px 10px 8px;
+      background:
+        linear-gradient(to bottom, var(--border-soft) 1px, transparent 1px) 0 38px / 100% 52px repeat-y;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .vcol {
+      flex: 1 0 64px;
+      min-width: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      border-radius: 10px;
+      transition: background-color 0.14s ease;
+      position: relative;
+    }
+
+    .vcol:hover,
+    .vcol.selected {
+      background: var(--brand-tint);
+    }
+
+    .vcol-drop-flag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .vcol-drop-flag.alert {
+      background: var(--pain-tint);
+      color: var(--pain);
+      border: 1px solid var(--pain-border);
+    }
+
+    .vcol-drop-flag.ok {
+      color: var(--ink-muted);
+      background: transparent;
+    }
+
+    .vcol-pct {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .vcol-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .vcol-track {
+      width: 100%;
+      max-width: 44px;
+      height: 196px;
+      background: var(--surface-subtle);
+      border-radius: 8px 8px 3px 3px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .vcol-fill {
+      width: 100%;
+      border-radius: 7px 7px 0 0;
+      min-height: 4px;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vcol-fill.healthy {
+      background: var(--brand);
+    }
+
+    .vcol-fill.warn {
+      background: #c56a00;
+    }
+
+    .vcol-fill.leak {
+      background: var(--pain);
+    }
+
+    .vcol-fill.goal {
+      background: var(--go);
+    }
+
+    .vcol-code {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .vcol-short {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-align: center;
+      line-height: 1.25;
+      max-width: 76px;
+      min-height: 30px;
+      overflow: hidden;
+    }
+
+    /* Selected Question / Step Inspector Box */
+    .step-inspector {
+      margin-top: 16px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .inspector-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      min-width: 118px;
+    }
+
+    .mini-stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Automatic Funnel Rules Audit Table */
+    .audit-table,
+    .funnel-table,
+    .data-table,
+    .leads-matrix {
       width: 100%;
       border-collapse: collapse;
     }
 
-    .funnel-table th, .data-table th {
+    .audit-table th,
+    .funnel-table th,
+    .data-table th,
+    .leads-matrix th {
       text-align: left;
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-muted);
-      padding: 10px 11px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
-      background: #f9fbfe;
+      background: #f8fafd;
       white-space: nowrap;
     }
 
-    .funnel-table td, .data-table td {
-      padding: 10px 11px;
-      border-bottom: 1px solid #edf1f8;
+    .audit-table td,
+    .funnel-table td,
+    .data-table td,
+    .leads-matrix td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-soft);
       font-size: 13.5px;
       vertical-align: middle;
     }
 
-    .funnel-table tr.worst-drop {
+    .funnel-table tr.leak-row {
       background: #fff6f6;
+    }
+
+    .funnel-table tr.expand-row td {
+      background: var(--surface-muted);
+      padding: 14px 18px;
     }
 
     .clickable-row {
@@ -479,11 +670,12 @@
     }
 
     .clickable-row:hover {
-      background: #f4f8fe;
+      background: #f2f7fe;
     }
 
     .bar-wrap {
       width: 100%;
+      min-width: 110px;
       height: 11px;
       background: var(--surface-subtle);
       border-radius: 999px;
@@ -496,16 +688,23 @@
       background: var(--brand);
     }
 
+    .bar-fill.leak {
+      background: var(--pain);
+    }
+
     .bar-fill.offer {
       background: var(--go);
     }
 
     .drop-pill {
-      display: inline-block;
-      padding: 2px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .drop-pill.high {
@@ -514,12 +713,19 @@
       border: 1px solid var(--pain-border);
     }
 
-    .drop-pill.ok {
-      background: var(--surface-subtle);
-      color: var(--ink-secondary);
+    .drop-pill.mid {
+      background: var(--warn-tint);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
     }
 
-    /* 2x2 Voice of Customer Rankings */
+    .drop-pill.ok {
+      background: var(--go-tint);
+      color: var(--go);
+      border: 1px solid var(--go-border);
+    }
+
+    /* VoC Rankings */
     .voc-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -529,20 +735,20 @@
     .rank-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .rank-item {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .rank-top {
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
     }
@@ -554,7 +760,7 @@
     }
 
     .rank-track {
-      height: 9px;
+      height: 8px;
       background: var(--surface-subtle);
       border-radius: 999px;
       overflow: hidden;
@@ -574,10 +780,143 @@
       background: var(--pain);
     }
 
+    /* Inlead-Style Lead-by-Lead Horizontal Matrix */
+    .leads-search-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      min-width: 300px;
+      color: var(--ink);
+    }
+
+    .leads-matrix th {
+      border-right: 1px solid var(--border-soft);
+      font-size: 12px;
+    }
+
+    .leads-matrix td {
+      border-right: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      max-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .leads-matrix td.sticky-lead,
+    .leads-matrix th.sticky-lead {
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 4;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.05);
+      max-width: 230px;
+    }
+
+    .leads-matrix th.sticky-lead {
+      background: #f8fafd;
+      z-index: 5;
+    }
+
+    .cell-exit {
+      background: var(--pain-tint);
+      color: var(--pain);
+      font-weight: 700;
+    }
+
+    .cell-ans {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .cell-pass {
+      color: var(--go);
+      font-weight: 700;
+    }
+
+    .cell-empty {
+      color: #9aa6bf;
+    }
+
+    /* UTM Sub-tabs & Code Strips */
+    .utm-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--night);
+      border-color: var(--night);
+      color: #ffffff;
+    }
+
+    .drill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-tint);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .drill-chip button {
+      background: none;
+      border: none;
+      color: var(--brand);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .code-strip {
+      background: var(--night);
+      color: #e6eefc;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
     .status-tag {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -606,17 +945,38 @@
       color: var(--ink-secondary);
     }
 
-    @media (max-width: 1024px) {
-      .ledger-strip { grid-template-columns: repeat(3, 1fr); }
-      .ledger-cell { border-bottom: 1px solid var(--border); }
-      .copilot-grid, .voc-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1180px) {
+      .ledger-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .ledger-cell {
+        border-bottom: 1px solid var(--border);
+      }
+      .step-inspector {
+        grid-template-columns: 1fr;
+      }
     }
 
-    @media (max-width: 640px) {
-      .ledger-strip { grid-template-columns: repeat(2, 1fr); }
-      .wrap { padding: 14px; }
-      .panel { padding: 16px; overflow-x: auto; }
-      .code-strip { flex-direction: column; align-items: stretch; }
+    @media (max-width: 820px) {
+      .ledger-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .voc-grid {
+        grid-template-columns: 1fr;
+      }
+      .wrap {
+        padding: 14px;
+      }
+      .panel {
+        padding: 16px;
+      }
+      .search-input {
+        min-width: 100%;
+      }
+      .code-strip {
+        flex-direction: column;
+        align-items: stretch;
+      }
     }
   </style>
 </head>
@@ -627,7 +987,7 @@
         <span class="brand-badge">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-7 4 14 3-7h7"/></svg>
         </span>
-        <span>Central de Inteligência — Segredo do Nervo Vago</span>
+        <span>Analytics do Funil — Segredo do Nervo Vago</span>
       </div>
 
       <div class="toolbar-controls">
@@ -651,21 +1011,24 @@
       </div>
     </div>
 
-    <!-- Abas Principais -->
     <nav class="main-tabs" aria-label="Visões do painel">
       <button type="button" class="main-tab-btn active" data-maintab="quiz">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
-        <span>Funil &amp; Respostas do Quiz</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg>
+        <span>1. Gráfico por Pergunta &amp; Gargalos</span>
+      </button>
+      <button type="button" class="main-tab-btn" data-maintab="leads">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>2. Planilha de Leads Etapa a Etapa (Estilo Inlead)</span>
       </button>
       <button type="button" class="main-tab-btn" data-maintab="utms">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        <span>UTMs, Públicos &amp; Origem das Compras</span>
+        <span>3. UTMs, Criativos &amp; Origem das Compras</span>
       </button>
     </nav>
   </header>
 
   <main class="wrap">
-    <!-- Caixa Visível de Desbloqueio do Banco Real (Sem window.prompt bloqueado pelo navegador!) -->
+    <!-- Login PIN Banco Real -->
     <section class="panel" id="pinAuthBox" style="display: none; background: var(--night); color: #ffffff; border-color: #2c3d6b;">
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
         <div>
@@ -673,7 +1036,7 @@
             Desbloquear Banco de Dados Real (Supabase)
           </h2>
           <p style="font-size: 13.5px; color: #c8d4ee; margin-top: 3px;" id="pinStatusText">
-            Digite a senha que você salvou na variável <strong>ADMIN_PIN</strong> lá na Vercel para ver seus leads e vendas reais.
+            Digite a senha salva em <strong>ADMIN_PIN</strong> na Vercel para carregar seus visitantes, respostas e vendas reais.
           </p>
         </div>
         <form id="pinForm" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -681,10 +1044,10 @@
             type="password"
             id="pinField"
             placeholder="Sua senha ADMIN_PIN"
-            style="background: #ffffff; color: #17203a; border: 2px solid #d5deed; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; font-weight: 700; min-width: 210px;"
+            style="background: #ffffff; color: #151e36; border: 2px solid #d3dced; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; font-weight: 700; min-width: 210px;"
           />
           <button type="submit" class="action-btn green" style="padding: 11px 18px; font-size: 14px;">
-            Carregar Dados Reais
+            Entrar e Carregar Dados
           </button>
         </form>
       </div>
@@ -693,53 +1056,159 @@
     <!-- Filtro Global de Coorte -->
     <section class="filter-strip">
       <div class="cohort-pills">
-        <span style="font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-right: 4px;">Recorte de Leads:</span>
+        <span style="font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-right: 4px;">Filtrar Público:</span>
         <button type="button" class="cohort-pill active" data-cohort="all">Todos os Visitantes</button>
-        <button type="button" class="cohort-pill" data-cohort="paid">Compras Pagas na Hubla</button>
-        <button type="button" class="cohort-pill" data-cohort="buyers">Clicaram no Checkout (IC)</button>
+        <button type="button" class="cohort-pill" data-cohort="started">Iniciaram o Quiz (Leads)</button>
         <button type="button" class="cohort-pill" data-cohort="offer_drop">Viram Oferta e Não Compraram</button>
+        <button type="button" class="cohort-pill" data-cohort="buyers">Clicaram no Checkout (IC)</button>
+        <button type="button" class="cohort-pill" data-cohort="paid">Compras Pagas na Hubla</button>
       </div>
-      <div style="font-size: 12.5px; color: var(--ink-muted);" id="activeFilterSummary"></div>
+      <div style="font-size: 12.5px; font-weight: 600; color: var(--ink-muted);" id="activeFilterSummary"></div>
     </section>
 
-    <!-- Indicadores Operacionais Globais -->
+    <!-- Placar Oficial de 7 Métricas (Padrão Inlead + Metas de Escala) -->
     <section class="ledger-strip" id="kpiLedger"></section>
 
-    <!-- ==========================================
-         ABA 1: FUNIL & RESPOSTAS DO QUIZ
-    =========================================== -->
-    <div id="tabQuizView" style="display: flex; flex-direction: column; gap: 22px;">
-      <section class="copilot-grid" id="copilotSection"></section>
+    <!-- ==========================================================
+         ABA 1: GRÁFICO VISUAL POR PERGUNTA, AUDITORIA & TABELA
+    =========================================================== -->
+    <div id="tabQuizView" style="display: flex; flex-direction: column; gap: 20px;">
 
+      <!-- GRÁFICO VISUAL DE COLUNAS PERGUNTA A PERGUNTA -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Gráfico Visual de Retenção e Saída por Pergunta</h2>
+            <p class="panel-desc">
+              Veja exatamente quantos % dos visitantes estão em cada pergunta e onde ocorrem quedas acima do limite de 5% entre etapas. Clique em qualquer barra para abrir o raio-x das respostas daquela pergunta.
+            </p>
+          </div>
+
+          <div class="inline-switch-row">
+            <div class="ui-switch" role="group" aria-label="Modo de etapas">
+              <button type="button" class="active" data-stepview="questions">Por Pergunta (P1 a P16)</button>
+              <button type="button" data-stepview="all">Todas as 28 Telas</button>
+            </div>
+
+            <div class="ui-switch" role="group" aria-label="Critério de contagem">
+              <button type="button" class="active" data-metricmode="answered">Responderam a Pergunta</button>
+              <button type="button" data-metricmode="reached">Chegaram na Tela</button>
+            </div>
+
+            <div class="ui-switch" role="group" aria-label="Base de porcentagem">
+              <button type="button" class="active" data-pctbase="visitors">% dos Visitantes</button>
+              <button type="button" data-pctbase="starters">% dos Iniciados</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot" style="background: var(--brand);"></span> Saudável (perda até 5%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background: #c56a00;"></span> Atenção (perda entre 5% e 9%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--pain);"></span> Gargalo Forte (perda acima de 9%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--go);"></span> Oferta Final / Checkout / Venda</span>
+        </div>
+
+        <div class="vchart-scroll">
+          <div class="vchart-stage" id="visualStepChart"></div>
+        </div>
+
+        <!-- Raio-X Interativo da Pergunta Clicada -->
+        <div class="step-inspector" id="stepInspectorBox"></div>
+      </section>
+
+      <!-- AUDITORIA AUTOMÁTICA DAS 5 REGRAS DE OURO (COMO ANALISAR UM FUNIL DE QUIZ) -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Diagnóstico Automático de Saúde do Funil</h2>
+            <p class="panel-desc">
+              Cálculo automático das metas de validação de funil (Taxa de Interação &ge; 70%, Perda máxima de 5% por etapa, Retenção &ge; 60%, Passagem ao Checkout &ge; 15% e Conversão de Checkout &ge; 15%).
+            </p>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th style="width: 220px;">Métrica Analisada</th>
+                <th style="width: 120px;">Seu Número</th>
+                <th style="width: 135px;">Meta Ideal</th>
+                <th style="width: 130px;">Status</th>
+                <th>Leitura Prática &amp; Onde Ajustar</th>
+              </tr>
+            </thead>
+            <tbody id="auditRulesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TABELA QUE CALCULA TUDO AUTOMATICAMENTE (ETAPA POR ETAPA) -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Tabela Completa de Queda e Tempo por Pergunta</h2>
+            <p class="panel-desc">
+              Toda etapa com perda superior a 5% fica destacada em vermelho. Clique em uma pergunta para expandir a porcentagem escolhida em cada alternativa.
+            </p>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="funnel-table">
+            <thead>
+              <tr>
+                <th style="width: 265px;">Pergunta / Etapa</th>
+                <th style="min-width: 140px;">Gráfico (%)</th>
+                <th style="width: 120px;">Chegaram</th>
+                <th style="width: 130px;">Responderam</th>
+                <th style="width: 110px;">Saíram Aqui</th>
+                <th style="width: 145px;">Perda na Etapa</th>
+                <th style="width: 165px;">Tempo na Tela</th>
+              </tr>
+            </thead>
+            <tbody id="funnelBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VOZ DO CLIENTE (4 RANKINGS) + MAPA POR HORÁRIO -->
       <section class="voc-grid">
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Qual a DOR que mais se repete</h2>
-            <span class="panel-desc">Tela 08 (Impacto no Dia) + Tela 03 (Cabeça na Cama)</span>
+            <div>
+              <h2 class="panel-title">Qual a DOR que mais se repete</h2>
+              <p class="panel-desc">Pergunta 2 (Cabeça na Cama) + Pergunta 5 (Impacto no Dia)</p>
+            </div>
           </div>
           <div class="rank-list" id="painRank"></div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Qual o DESEJO nº 1 dos leads</h2>
-            <span class="panel-desc">Tela 13 (Conquistas) + Tela 23 (Resultado Imediato)</span>
+            <div>
+              <h2 class="panel-title">Qual o DESEJO nº 1 dos leads</h2>
+              <p class="panel-desc">Pergunta 8 (Conquistas) + Pergunta 16 (Resultado Imediato)</p>
+            </div>
           </div>
           <div class="rank-list" id="desireRank"></div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Maiores Objeções e Barreiras</h2>
-            <span class="panel-desc">Tela 11 (O que impede hoje)</span>
+            <div>
+              <h2 class="panel-title">Maiores Objeções e Barreiras</h2>
+              <p class="panel-desc">Pergunta 7 (O que mais impede de desligar hoje)</p>
+            </div>
           </div>
           <div class="rank-list" id="barrierRank"></div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Sinais Físicos no Corpo</h2>
-            <span class="panel-desc">Tela 04 (Mapa do Nervo Vago)</span>
+            <div>
+              <h2 class="panel-title">Sinais Físicos no Corpo</h2>
+              <p class="panel-desc">Pergunta 3 (Mapa do Nervo Vago)</p>
+            </div>
           </div>
           <div class="rank-list" id="zoneRank"></div>
         </div>
@@ -748,32 +1217,8 @@
       <section class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Onde você está perdendo pessoas no Funil (Tela 01 → Tela 28 → Checkout → Compra)</h2>
-            <p class="panel-desc">Linhas em vermelho claro destacam os 3 maiores gargalos percentuais do funil.</p>
-          </div>
-        </div>
-        <div style="overflow-x: auto;">
-          <table class="funnel-table">
-            <thead>
-              <tr>
-                <th style="width: 270px;">Etapa do Quiz</th>
-                <th>Retenção Acumulada</th>
-                <th style="width: 90px;">Usuários</th>
-                <th style="width: 105px;">% do Topo</th>
-                <th style="width: 120px;">Queda na Tela</th>
-                <th style="width: 115px;">Tempo Médio</th>
-              </tr>
-            </thead>
-            <tbody id="funnelBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <div>
-            <h2 class="panel-title">Mapa de Calor por Horário</h2>
-            <p class="panel-desc">Conversão em checkout e compras pagas por faixa de horário de entrada</p>
+            <h2 class="panel-title">Conversão por Faixa de Horário</h2>
+            <p class="panel-desc">Horário em que o visitante entrou no funil x passagem para o checkout e compras aprovadas</p>
           </div>
         </div>
         <div style="overflow-x: auto;">
@@ -781,8 +1226,9 @@
             <thead>
               <tr>
                 <th>Janela de Horário</th>
-                <th>Visitas</th>
-                <th>Tempo Rolando</th>
+                <th>Visitantes</th>
+                <th>Taxa Interação</th>
+                <th>Chegaram Oferta</th>
                 <th>Checkout (IC)</th>
                 <th>Compras Pagas</th>
                 <th>Faturamento</th>
@@ -794,16 +1240,72 @@
       </section>
     </div>
 
-    <!-- ==========================================
-         ABA 2: UTMs, PÚBLICOS & ORIGEM DAS COMPRAS
-    =========================================== -->
-    <div id="tabUtmsView" style="display: none; flex-direction: column; gap: 22px;">
-      <!-- Explorador Hierárquico Campanha -> Público -> Criativo -> Posicionamento -->
+    <!-- ==========================================================
+         ABA 2: PLANILHA DE LEADS ETAPA A ETAPA (ESTILO INLEAD)
+    =========================================================== -->
+    <div id="tabLeadsView" style="display: none; flex-direction: column; gap: 20px;">
       <section class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Rastreamento de Compras por Campanha, Público e Criativo</h2>
-            <p class="panel-desc">Clique em qualquer Campanha ou Público na tabela para filtrar os Criativos específicos daquele grupo.</p>
+            <h2 class="panel-title">Planilha Individual de Leads Etapa por Etapa</h2>
+            <p class="panel-desc">
+              Acompanhe exatamente o que cada visitante clicou da Capa até o Checkout. A célula vermelha mostra a pergunta exata em que a pessoa abandonou o funil.
+            </p>
+          </div>
+        </div>
+
+        <div class="leads-search-bar">
+          <input
+            type="search"
+            id="leadSearchInput"
+            class="search-input"
+            placeholder="Pesquisar por nome, campanha, criativo, idade ou resposta..."
+          />
+          <span class="num" style="font-size: 13px; font-weight: 700; color: var(--ink-muted);" id="leadsMatrixCount"></span>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="leads-matrix">
+            <thead>
+              <tr>
+                <th class="sticky-lead">Lead / Entrada / Status</th>
+                <th>Capa (T01)</th>
+                <th>P1 · Idade</th>
+                <th>P2 · Cabeça</th>
+                <th>P3 · Corpo</th>
+                <th>P4 · Nome</th>
+                <th>P5 · Dor Dia</th>
+                <th>P6 · Tentou</th>
+                <th>P7 · Barreiras</th>
+                <th>P8 · Desejos</th>
+                <th>P9 · 3h Manhã</th>
+                <th>P10–12 · Calc</th>
+                <th>P13 · Rotina</th>
+                <th>P14 · 30m Cama</th>
+                <th>P15 · Pacto</th>
+                <th>P16 · 1º Result.</th>
+                <th>Oferta (T28)</th>
+                <th>Checkout / Venda</th>
+                <th>Tracking (Campanha / Criativo)</th>
+              </tr>
+            </thead>
+            <tbody id="leadsMatrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================================
+         ABA 3: UTMs, PÚBLICOS, COMPRAS & MICROSOFT CLARITY
+    =========================================================== -->
+    <div id="tabUtmsView" style="display: none; flex-direction: column; gap: 20px;">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Desempenho por Campanha, Público e Criativo</h2>
+            <p class="panel-desc">
+              Compare qual criativo tem Taxa de Interação acima de 70%, maior retenção até a Oferta e mais compras pagas na Hubla. Clique em qualquer linha para filtrar o nível seguinte.
+            </p>
           </div>
           <div id="drilldownBar"></div>
         </div>
@@ -820,14 +1322,14 @@
             <thead>
               <tr>
                 <th id="utmColHeader">Nome da Campanha</th>
-                <th>Visitas</th>
-                <th>Iniciaram</th>
-                <th>Oferta (T28)</th>
-                <th>Checkout (IC)</th>
+                <th>Visitantes</th>
+                <th>Interação (Meta 70%)</th>
+                <th>Retenção Oferta</th>
+                <th>Passam Checkout</th>
                 <th>Compras Pagas</th>
-                <th>Conv. Venda</th>
+                <th>Conv. Checkout</th>
                 <th>Faturamento</th>
-                <th>Dor nº 1 nesse Grupo</th>
+                <th>Dor nº 1</th>
               </tr>
             </thead>
             <tbody id="utmExplorerBody"></tbody>
@@ -835,110 +1337,88 @@
         </div>
       </section>
 
-      <!-- Configuração de Parâmetros Meta Ads + Webhook Hubla -->
       <section class="voc-grid">
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Script de UTMs para Colar no Meta Ads</h2>
-              <p class="panel-desc">Cole exatamente este código no campo "Parâmetros de URL" de todos os seus anúncios</p>
+              <h2 class="panel-title">Parâmetros de URL para o Meta Ads</h2>
+              <p class="panel-desc">Cole no campo "Parâmetros de URL" em todos os anúncios</p>
             </div>
           </div>
           <div class="code-strip">
             <span id="metaUtmString">utm_source=meta&amp;utm_campaign={{campaign.name}}&amp;utm_medium={{adset.name}}&amp;utm_content={{ad.name}}&amp;utm_term={{placement}}</span>
             <button type="button" class="action-btn green" id="copyUtmBtn" style="flex-shrink: 0;">Copiar Código</button>
           </div>
-          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px; line-height: 1.5;">
-            O Meta substitui automaticamente <strong>{{campaign.name}}</strong> pelo nome da Campanha, <strong>{{adset.name}}</strong> pelo Público/Conjunto e <strong>{{ad.name}}</strong> pelo Criativo. O Quiz captura tudo na Tela 1 e repassa junto com o código único da sessão (<strong>sck</strong>) para a Hubla.
+          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px;">
+            O funil salva esses parâmetros logo na Capa e envia automaticamente junto com o identificador da sessão (<strong>sck</strong>) para o checkout da Hubla.
           </p>
         </div>
 
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Webhook Oficial da Hubla (Vendas Automáticas)</h2>
-              <p class="panel-desc">Cole esta URL em Hubla → Integrações → Webhooks (evento: Fatura Paga / Venda Aprovada)</p>
+              <h2 class="panel-title">Webhook Oficial da Hubla + Filmagem Clarity</h2>
+              <p class="panel-desc">Em Hubla → Integrações → Webhooks (Fatura Paga / Venda Aprovada)</p>
             </div>
           </div>
           <div class="code-strip">
-            <span id="hublaWebhookUrl">https://seu-dominio.vercel.app/api/hubla-webhook</span>
+            <span id="hublaWebhookUrl">https://segredo-nervo-vago.vercel.app/api/hubla-webhook</span>
             <button type="button" class="action-btn green" id="copyWebhookBtn" style="flex-shrink: 0;">Copiar Webhook</button>
           </div>
-          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px; line-height: 1.5;">
-            Quando o cliente paga na Hubla, o Webhook lê o código <strong>sck</strong> enviado pelo Quiz e marca automaticamente a <strong>Compra Paga + Valor R$</strong> na Campanha, Público, Criativo e nas respostas daquele cliente.
+          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px;">
+            <strong>Filmagem do Lead (Microsoft Clarity):</strong> O quiz já envia automaticamente a tag <code>quiz_etapa</code> (`Tela_01` a `Tela_28`) caso você adicione o script gratuito do <strong>clarity.microsoft.com</strong> — permitindo assistir às gravações filtradas pela tela exata de abandono.
           </p>
         </div>
       </section>
     </div>
-
-    <!-- Últimas Sessões Individuais (Com UTMs + Status Compra) -->
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">Jornada Individual dos Leads &amp; Compradores</h2>
-          <p class="panel-desc">Veja de qual campanha, público e criativo veio cada pessoa e o que ela respondeu</p>
-        </div>
-      </div>
-      <div style="overflow-x: auto;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Horário</th>
-              <th>Nome</th>
-              <th>Campanha</th>
-              <th>Público (Conjunto)</th>
-              <th>Criativo</th>
-              <th>Dor Principal</th>
-              <th>Status / Ação</th>
-            </tr>
-          </thead>
-          <tbody id="sessionsTableBody"></tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <script>
     (function () {
       const STORAGE_KEY = "snv_sessions_v1";
+      const PIN_STORAGE_KEY = "snv_admin_pin_v2";
 
-      const STEP_NAMES = {
-        1: "01 · Capa (Segredo do Nervo Vago)",
-        2: "02 · Faixa de Idade",
-        3: "03 · Cabeça ao Apagar a Luz (4 Fotos)",
-        4: "04 · Mapa do Nervo Vago (Multi)",
-        5: "05 · Validação Estatística Dinâmica",
-        6: "06 · Estudo Stanford Medicine",
-        7: "07 · Captura do Primeiro Nome",
-        8: "08 · Dor no Dia Seguinte",
-        9: "09 · Tentativas Anteriores",
-        10: "10 · Absolvição Biológica",
-        11: "11 · Barreiras e Objeções (Multi)",
-        12: "12 · Contraste R$ 350 vs. 5 Minutos",
-        13: "13 · O Que Quer Conquistar (Multi)",
-        14: "14 · Despertar 3h / Cansaço",
-        15: "15 · Como Age em 4 Passos",
-        16: "16 · Calculadora: Minutos na Cama",
-        17: "17 · Calculadora: Horas Dormidas",
-        18: "18 · Calculadora: Meta em Minutos",
-        19: "19 · Rotina Diária",
-        20: "20 · Últimos 30 Minutos na Cama",
-        21: "21 · Gráfico Animado (7 Noites)",
-        22: "22 · Pacto de 7 Noites",
-        23: "23 · Resultado Prioritário nº 1",
-        24: "24 · Loading: Analisando Perfil",
-        25: "25 · Laudo de Hiperativação Vagal",
-        26: "26 · Mural de Provas Reais",
-        27: "27 · Loading: Liberando Áudios",
-        28: "28 · Página de Oferta (R$ 47)"
-      };
+      /* Mapeamento completo das 28 telas + 16 perguntas oficiais */
+      const STEPS_META = [
+        { page: 1, isQuestion: false, isKeyMilestone: true, qNum: 0, code: "Capa", short: "Início", title: "Tela 01 · Capa (Gancho Inicial)", kind: "capa", answerKey: null, idealSec: [3, 18], hint: "Se a saída aqui passar de 30% (Taxa de Interação < 70%), ajuste a promessa da Capa para espelhar exatamente o criativo." },
+        { page: 2, isQuestion: true, qNum: 1, code: "P1", short: "Idade", title: "Pergunta 01 · Qual a sua faixa de idade?", kind: "single", answerKey: "age", idealSec: [1.8, 10], hint: "Pergunta leve de abertura. Queda acima de 5% aqui costuma ser carregamento lento no 4G ou clique acidental no anúncio." },
+        { page: 3, isQuestion: true, qNum: 2, code: "P2", short: "Cabeça", title: "Pergunta 02 · Como fica sua cabeça ao apagar a luz?", kind: "single", answerKey: "mindState", idealSec: [2.2, 12], hint: "Grid visual com 4 fotos. Ótimo termômetro de identificação imediata com a dor." },
+        { page: 4, isQuestion: true, qNum: 3, code: "P3", short: "Corpo", title: "Pergunta 03 · Mapa do Nervo Vago no corpo (Multi)", kind: "multi", answerKey: "bodyZones", idealSec: [3.5, 16], hint: "Tela de múltipla escolha + botão Continuar. Verifique se o botão Continuar fica visível sem rolagem em telas menores." },
+        { page: 5, isQuestion: false, qNum: null, code: "T05", short: "Estatística", title: "Tela 05 · Validação Estatística Dinâmica", kind: "info", answerKey: null, idealSec: [2.5, 12], hint: "Tela de empatia ('Você não está sozinho'). Tempo abaixo de 1,8s indica avanço sem leitura." },
+        { page: 6, isQuestion: false, qNum: null, code: "T06", short: "Stanford", title: "Tela 06 · Estudo Stanford (PubMed)", kind: "info", answerKey: null, idealSec: [3.5, 18], hint: "Prova científica PubMed. Bom sinal quando o lead permanece de 4s a 12s lendo o destaque amarelo." },
+        { page: 7, isQuestion: true, qNum: 4, code: "P4", short: "Nome", title: "Pergunta 04 · Como posso te chamar? (Nome)", kind: "input", answerKey: "name", idealSec: [4, 20], hint: "Digitar no teclado do celular sempre gera mais atrito que tocar em botões. Se perder > 8% aqui, torne o nome opcional ou mova para o final." },
+        { page: 8, isQuestion: true, qNum: 5, code: "P5", short: "Dor Dia", title: "Pergunta 05 · O que mais machuca no dia seguinte?", kind: "single", answerKey: "dayImpact", idealSec: [2.2, 12], hint: "Aprofunda a consequência diurna da insônia (foco, humor, ansiedade)." },
+        { page: 9, isQuestion: true, qNum: 6, code: "P6", short: "Tentativas", title: "Pergunta 06 · Já tentou destravar seu sono antes?", kind: "single", answerKey: "pastAttempts", idealSec: [2.2, 12], hint: "Qualifica frustração prévia com chás, meditação lenta ou melatonina." },
+        { page: 10, isQuestion: false, qNum: null, code: "T10", short: "Biologia", title: "Tela 10 · Absolvição Biológica (Modo Alerta)", kind: "info", answerKey: null, idealSec: [3, 14], hint: "Explica o efeito rebote de tentar forçar a mente a calar." },
+        { page: 11, isQuestion: true, qNum: 7, code: "P7", short: "Barreiras", title: "Pergunta 07 · O que impede de desligar rápido? (Multi)", kind: "multi", answerKey: "barriers", idealSec: [3.5, 16], hint: "Mapeia as objeções que a oferta mata na Tela 28." },
+        { page: 12, isQuestion: false, qNum: null, code: "T12", short: "Contraste", title: "Tela 12 · Contraste R$ 350/mês vs. 5 Minutos", kind: "info", answerKey: null, idealSec: [3, 14], hint: "Ancoragem financeira contra gominhas e remédios recorrentes." },
+        { page: 13, isQuestion: true, qNum: 8, code: "P8", short: "Desejos", title: "Pergunta 08 · O que quer conquistar nos próximos dias? (Multi)", kind: "multi", answerKey: "goals", idealSec: [3.5, 16], hint: "Ativa visualização de futuro antes de explicar o mecanismo." },
+        { page: 14, isQuestion: true, qNum: 9, code: "P9", short: "Madrugada", title: "Pergunta 09 · Acorda entre 2h e 4h da manhã?", kind: "single", answerKey: "wakeFrequency", idealSec: [2, 11], hint: "Prepara o terreno para valorizar o Áudio 04 (SOS 3h da Manhã)." },
+        { page: 15, isQuestion: false, qNum: null, code: "T15", short: "4 Passos", title: "Tela 15 · Como Age na Cama em 4 Passos", kind: "info", answerKey: null, idealSec: [4, 18], hint: "Mostra tangibilidade do produto (dar play no escuro, sem contar segundos)." },
+        { page: 16, isQuestion: true, qNum: 10, code: "P10", short: "Min. Cama", title: "Pergunta 10 · Calculadora: Minutos rolando na cama", kind: "stepper", answerKey: "latencyMin", idealSec: [3, 15], hint: "1º input interativo da calculadora personalizada." },
+        { page: 17, isQuestion: true, qNum: 11, code: "P11", short: "Horas Sono", title: "Pergunta 11 · Calculadora: Horas reais dormidas", kind: "stepper", answerKey: "hoursSlept", idealSec: [2.5, 13], hint: "2º input interativo da calculadora." },
+        { page: 18, isQuestion: true, qNum: 12, code: "P12", short: "Meta Min.", title: "Pergunta 12 · Calculadora: Meta em minutos p/ apagar", kind: "stepper", answerKey: "desiredLatencyMin", idealSec: [2.5, 14], hint: "Gera a pílula verde de minutos economizados por noite." },
+        { page: 19, isQuestion: true, qNum: 13, code: "P13", short: "Rotina", title: "Pergunta 13 · Como é sua rotina diária hoje?", kind: "single", answerKey: "routine", idealSec: [2, 11], hint: "Conecta a hiperestimulação do dia ao travamento noturno." },
+        { page: 20, isQuestion: true, qNum: 14, code: "P14", short: "Pré-Sono", title: "Pergunta 14 · Últimos 30 minutos na cama", kind: "single", answerKey: "preBedHabit", idealSec: [2, 11], hint: "Identifica hábito de tela ligada ou mente disparando no escuro." },
+        { page: 21, isQuestion: false, qNum: null, code: "T21", short: "Gráfico 7D", title: "Tela 21 · Gráfico Animado de 7 Noites", kind: "info", answerKey: null, idealSec: [3.5, 16], hint: "Recompensa visual da calculadora mostrando queda até a 7ª noite." },
+        { page: 22, isQuestion: true, qNum: 15, code: "P15", short: "Pacto 7D", title: "Pergunta 15 · Pacto de 7 noites seguidas", kind: "single", answerKey: "commitment", idealSec: [2.5, 12], hint: "Micro-compromisso clássico antes de liberar o diagnóstico." },
+        { page: 23, isQuestion: true, qNum: 16, code: "P16", short: "1º Result.", title: "Pergunta 16 · Qual resultado quer sentir primeiro?", kind: "single", answerKey: "firstResult", idealSec: [2, 12], hint: "Última pergunta do quiz — personaliza o 1º alerta vermelho do laudo." },
+        { page: 24, isQuestion: false, qNum: null, code: "T24", short: "Loading 1", title: "Tela 24 · Loading: Analisando Perfil (6s)", kind: "loading", answerKey: null, idealSec: [5.5, 8], hint: "Se a perda aqui passar de 6%, reduza o tempo do loading de 6,3s para ~4,2s." },
+        { page: 25, isQuestion: false, qNum: null, code: "T25", short: "Laudo", title: "Tela 25 · Diagnóstico de Freio Vagal Travado", kind: "info", answerKey: null, idealSec: [5, 25], hint: "Entrega do diagnóstico personalizado + veredito dinâmico." },
+        { page: 26, isQuestion: false, qNum: null, code: "T26", short: "Provas", title: "Tela 26 · Mural de Depoimentos Reais", kind: "info", answerKey: null, idealSec: [4, 22], hint: "Prints reais validando que funciona logo nas primeiras noites." },
+        { page: 27, isQuestion: false, qNum: null, code: "T27", short: "Loading 2", title: "Tela 27 · Loading: Liberando Sequência (8s)", kind: "loading", answerKey: null, idealSec: [7, 10], hint: "Atenção redobrada: loadings acima de 7s costumam perder leads ansiosos. Se perder > 5%, encurte para 4,5s." },
+        { page: 28, isQuestion: false, isKeyMilestone: true, qNum: 17, code: "Oferta", short: "PV R$ 47", title: "Tela 28 · Página de Oferta Final (R$ 47)", kind: "offer", answerKey: null, idealSec: [15, 90], hint: "Meta: pelo menos 15% dos leads passarem daqui para o Checkout da Hubla." }
+      ];
+
+      const STEP_BY_PAGE = {};
+      STEPS_META.forEach((m) => { STEP_BY_PAGE[m.page] = m; });
 
       const LABELS = {
-        dayImpact: {
-          foco: "Foco destruído / dia arrastado",
-          humor: "Irritação e falta de paciência",
-          saude: "Ansiedade e saúde cobrando a conta",
-          medo: "Medo e angústia na hora de deitar"
+        age: {
+          "18-29": "18 – 29 anos",
+          "30-39": "30 – 39 anos",
+          "40-54": "40 – 54 anos",
+          "55+": "55+ anos"
         },
         mindState: {
           "40abas": "40 abas abertas pensando no amanhã",
@@ -946,12 +1426,24 @@
           "3am": "Acorda às 3h da manhã e trava",
           demora: "Rola 30+ min até pegar no sono"
         },
-        goals: {
-          rapido: "Apagar em poucos minutos ao deitar",
-          direto: "Dormir direto sem acordar às 3h",
-          energia: "Acordar disposto(a) e mente limpa",
-          calma: "Desligar ansiedade e aperto no peito",
-          foco: "Render no trabalho sem viver de café"
+        bodyZones: {
+          pensamentos: "Pensamentos repetitivos na cama",
+          ombros: "Maxilar, nuca ou ombros tensos",
+          relogio: "Olho no relógio calculando horas",
+          peito: "Peito apertado / coração batendo forte",
+          pernas: "Pernas inquietas rolando no colchão"
+        },
+        dayImpact: {
+          foco: "Foco destruído / dia arrastado",
+          humor: "Irritação e falta de paciência",
+          saude: "Ansiedade e saúde cobrando a conta",
+          medo: "Medo e angústia na hora de deitar"
+        },
+        pastAttempts: {
+          tudo: "Já tentou de tudo (meditação/chuva) s/ efeito",
+          remedios: "Melatonina ou remédios (acorda pesado)",
+          chas: "Chás ou higiene do sono (perde efeito)",
+          primeira: "Buscando método fisiológico pela 1ª vez"
         },
         barriers: {
           meditacao: "Zero paciência p/ meditação lenta (20m)",
@@ -960,13 +1452,52 @@
           telas: "Cérebro hiperestimulado por telas/trabalho",
           rapido: "Precisa de algo rápido (5 min no escuro)"
         },
-        zones: {
-          pensamentos: "Pensamentos repetitivos na cama",
-          ombros: "Maxilar, nuca ou ombros tensos",
-          relogio: "Olho no relógio calculando horas",
-          peito: "Peito apertado / coração batendo forte",
-          pernas: "Pernas inquietas rolando no colchão"
+        goals: {
+          rapido: "Apagar em poucos minutos ao deitar",
+          direto: "Dormir direto sem acordar às 3h",
+          energia: "Acordar disposto(a) e mente limpa",
+          calma: "Desligar ansiedade e aperto no peito",
+          foco: "Render no trabalho sem viver de café"
+        },
+        wakeFrequency: {
+          sempre: "Quase toda noite acorda / levanta moído",
+          "as-vezes": "Às vezes (semanas estressantes)",
+          raramente: "Raramente (luta maior é pegar no sono)"
+        },
+        routine: {
+          fora: "Trabalho fora sob pressão e prazos",
+          home: "Home office / empreendedor (não desliga)",
+          familia: "Casa, família e mil pendências mentais",
+          corrida: "Rotina corrida e horários irregulares"
+        },
+        preBedHabit: {
+          celular: "Rola vídeos no celular até o olho arder",
+          tv: "TV ou vídeo ligado p/ distrair a mente",
+          escuro: "Apaga tudo, mas mente dispara no silêncio",
+          relogio: "Tenta relaxar olhando quantas horas faltam"
+        },
+        commitment: {
+          sim: "Sim, me comprometo pelas 7 noites",
+          hoje: "Quero dar play já hoje à noite",
+          duvidas: "Quero ver, ainda tenho dúvidas"
+        },
+        firstResult: {
+          apagar: "Apagar rápido sem pensar no amanhã",
+          "3am": "Dormir direto sem acordar às 3h",
+          energia: "Levantar com energia no 1º alarme",
+          paz: "Peito calmo e corpo leve ao deitar"
         }
+      };
+
+      const SHORT_LABELS = {
+        mindState: { "40abas": "40 abas abertas", exausto: "Exausto e ligado", "3am": "Despertar 3h", demora: "Demora 30+ min" },
+        dayImpact: { foco: "Foco destruído", humor: "Humor / irritação", saude: "Saúde / ansiedade", medo: "Medo de deitar" },
+        pastAttempts: { tudo: "Tentou tudo", remedios: "Melatonina/remédio", chas: "Chás/higiene", primeira: "1ª vez" },
+        wakeFrequency: { sempre: "Quase toda noite", "as-vezes": "Às vezes", raramente: "Raramente" },
+        routine: { fora: "Trabalho fora", home: "Home office", familia: "Casa e família", corrida: "Rotina corrida" },
+        preBedHabit: { celular: "Celular na cama", tv: "TV / vídeo", escuro: "Mente dispara escuro", relogio: "Conta horas" },
+        commitment: { sim: "Sim, 7 noites", hoje: "Hoje à noite", duvidas: "Com dúvidas" },
+        firstResult: { apagar: "Apagar rápido", "3am": "Sem acordar 3h", energia: "Energia manhã", paz: "Peito calmo" }
       };
 
       function buildDemoSessions() {
@@ -1006,23 +1537,23 @@
           ]
         };
         const creatives = [
-          ["anuncio_relogio_0247", 0.30, 0.25],
-          ["anuncio_40_abas", 0.27, 0.22],
-          ["anuncio_stanford_limpo", 0.20, 0.19],
-          ["anuncio_modo_aviao_01", 0.13, 0.14],
-          ["anuncio_notas_iphone", 0.10, 0.11]
+          ["nativo_01_stories_tarjas_pretas", 0.28, 0.25],
+          ["criativo_04_notas_40_abas", 0.25, 0.22],
+          ["criativo_02_stanford_5min", 0.20, 0.19],
+          ["nativo_03_postit_cabeceira", 0.15, 0.17],
+          ["nativo_05_maike_lanche_r47", 0.12, 0.15]
         ];
         const placements = [
-          ["Instagram_Reels", 0.54],
-          ["Instagram_Stories", 0.28],
-          ["Facebook_Reels_Feed", 0.18]
+          ["Instagram_Stories", 0.46],
+          ["Instagram_Reels", 0.38],
+          ["Facebook_Reels_Feed", 0.16]
         ];
 
         const stepPassProb = {
-          1: 0.78, 2: 0.95, 3: 0.96, 4: 0.93, 5: 0.96, 6: 0.95,
-          7: 0.84, 8: 0.96, 9: 0.96, 10: 0.97, 11: 0.94, 12: 0.97, 13: 0.95, 14: 0.97, 15: 0.96,
-          16: 0.95, 17: 0.97, 18: 0.97, 19: 0.96, 20: 0.96, 21: 0.97, 22: 0.95, 23: 0.97,
-          24: 0.91, 25: 0.95, 26: 0.94, 27: 0.89
+          1: 0.80, 2: 0.96, 3: 0.96, 4: 0.93, 5: 0.97, 6: 0.96,
+          7: 0.88, 8: 0.97, 9: 0.97, 10: 0.98, 11: 0.95, 12: 0.98, 13: 0.96, 14: 0.98, 15: 0.97,
+          16: 0.96, 17: 0.98, 18: 0.98, 19: 0.97, 20: 0.97, 21: 0.98, 22: 0.96, 23: 0.98,
+          24: 0.93, 25: 0.96, 26: 0.96, 27: 0.91
         };
 
         const list = [];
@@ -1034,18 +1565,18 @@
           const cr = pickWeighted(creatives.map(([c, w]) => [c, w]));
           const crBaseIc = creatives.find((x) => x[0] === cr)[2];
           const term = pickWeighted(placements);
-          const hour = pickWeighted([[23, 0.22], [1, 0.18], [2, 0.14], [21, 0.16], [15, 0.16], [9, 0.14]]);
+          const hour = pickWeighted([[23, 0.24], [1, 0.18], [2, 0.14], [21, 0.16], [15, 0.15], [9, 0.13]]);
           const isNightOwl = hour >= 22 || hour <= 4;
 
           let maxPage = 1;
           const visited = [1];
           const dwell = {};
           for (let p = 1; p < 28; p++) {
-            dwell[p] = p === 7 ? 9400 + Math.round(rand() * 5000)
-              : (p === 24 || p === 27) ? 6200 + Math.round(rand() * 1400)
-              : (p === 4 || p === 11 || p === 13) ? 6800 + Math.round(rand() * 3200)
-              : 3100 + Math.round(rand() * 2400);
-            const boost = isNightOwl ? 0.015 : 0;
+            dwell[p] = p === 7 ? 8800 + Math.round(rand() * 4800)
+              : (p === 24 || p === 27) ? 6300 + Math.round(rand() * 1600)
+              : (p === 4 || p === 11 || p === 13) ? 6200 + Math.round(rand() * 3000)
+              : 3200 + Math.round(rand() * 2600);
+            const boost = isNightOwl ? 0.012 : 0;
             if (rand() <= Math.min(0.99, stepPassProb[p] + boost)) {
               maxPage = p + 1;
               visited.push(maxPage);
@@ -1053,47 +1584,65 @@
               break;
             }
           }
-          if (maxPage === 28) dwell[28] = 28000 + Math.round(rand() * 34000);
+          if (maxPage !== 28) {
+            dwell[maxPage] = 2400 + Math.round(rand() * 3500);
+          } else {
+            dwell[28] = 26000 + Math.round(rand() * 36000);
+          }
 
-          const icBoost = (isNightOwl ? 1.25 : 0.85) * adsetMult;
-          const checkoutClicked = maxPage === 28 && rand() < Math.min(0.55, crBaseIc * 1.95 * icBoost);
-          const purchased = checkoutClicked && rand() < (isNightOwl ? 0.46 : 0.34);
-          const hasBump = purchased && rand() < 0.38;
+          const icBoost = (isNightOwl ? 1.22 : 0.88) * adsetMult;
+          const checkoutClicked = maxPage === 28 && rand() < Math.min(0.52, crBaseIc * 1.45 * icBoost);
+          const purchased = checkoutClicked && rand() < (isNightOwl ? 0.34 : 0.24);
+          const hasBump = purchased && rand() < 0.32;
           const purchaseValue = purchased ? (hasBump ? 66.90 : 47.00) : 0;
 
           const age = pickWeighted([["30-39", 0.36], ["40-54", 0.34], ["18-29", 0.18], ["55+", 0.12]]);
           const mindState = adset.includes("TDAH")
-            ? pickWeighted([["40abas", 0.62], ["exausto", 0.22], ["3am", 0.10], ["demora", 0.06]])
-            : pickWeighted([["40abas", 0.40], ["exausto", 0.28], ["3am", 0.22], ["demora", 0.10]]);
+            ? pickWeighted([["40abas", 0.60], ["exausto", 0.22], ["3am", 0.11], ["demora", 0.07]])
+            : pickWeighted([["40abas", 0.41], ["exausto", 0.27], ["3am", 0.21], ["demora", 0.11]]);
           const dayImpact = pickWeighted([["foco", 0.38], ["saude", 0.27], ["humor", 0.21], ["medo", 0.14]]);
           const pastAttempts = pickWeighted([["tudo", 0.41], ["remedios", 0.29], ["chas", 0.19], ["primeira", 0.11]]);
+          const wakeFrequency = pickWeighted([["sempre", 0.48], ["as-vezes", 0.36], ["raramente", 0.16]]);
+          const routine = pickWeighted([["home", 0.37], ["fora", 0.31], ["corrida", 0.18], ["familia", 0.14]]);
+          const preBedHabit = pickWeighted([["escuro", 0.39], ["celular", 0.33], ["relogio", 0.16], ["tv", 0.12]]);
+          const commitment = pickWeighted([["hoje", 0.49], ["sim", 0.41], ["duvidas", 0.10]]);
+          const firstResult = pickWeighted([["apagar", 0.44], ["3am", 0.24], ["energia", 0.19], ["paz", 0.13]]);
 
-          const bodyZones = ["pensamentos"];
-          if (rand() < 0.68) bodyZones.push("ombros");
-          if (rand() < 0.57) bodyZones.push("relogio");
-          if (rand() < 0.46) bodyZones.push("peito");
-          if (rand() < 0.29) bodyZones.push("pernas");
+          const bodyZones = [];
+          if (maxPage >= 4) {
+            bodyZones.push("pensamentos");
+            if (rand() < 0.66) bodyZones.push("ombros");
+            if (rand() < 0.54) bodyZones.push("relogio");
+            if (rand() < 0.44) bodyZones.push("peito");
+            if (rand() < 0.27) bodyZones.push("pernas");
+          }
 
           const barriers = [];
-          if (rand() < 0.72) barriers.push("meditacao");
-          if (rand() < 0.64) barriers.push("medo-remedio");
-          if (rand() < 0.58) barriers.push("rapido");
-          if (rand() < 0.49) barriers.push("telas");
-          if (rand() < 0.39) barriers.push("gominhas");
-          if (barriers.length === 0) barriers.push("rapido");
+          if (maxPage >= 11) {
+            if (rand() < 0.72) barriers.push("meditacao");
+            if (rand() < 0.63) barriers.push("medo-remedio");
+            if (rand() < 0.58) barriers.push("rapido");
+            if (rand() < 0.48) barriers.push("telas");
+            if (rand() < 0.38) barriers.push("gominhas");
+            if (!barriers.length) barriers.push("rapido");
+          }
 
           const goals = [];
-          if (rand() < 0.81) goals.push("rapido");
-          if (rand() < 0.63) goals.push("energia");
-          if (rand() < 0.56) goals.push("direto");
-          if (rand() < 0.48) goals.push("calma");
-          if (goals.length === 0) goals.push("rapido");
+          if (maxPage >= 13) {
+            if (rand() < 0.81) goals.push("rapido");
+            if (rand() < 0.63) goals.push("energia");
+            if (rand() < 0.55) goals.push("direto");
+            if (rand() < 0.47) goals.push("calma");
+            if (!goals.length) goals.push("rapido");
+          }
 
-          const latencyMin = purchased ? 72 + Math.round(rand() * 40) : 45 + Math.round(rand() * 40);
+          const latencyMin = purchased ? 75 + Math.round(rand() * 35) : 45 + Math.round(rand() * 40);
           const hoursSlept = Math.round((4.5 + rand() * 2.0) * 2) / 2;
+          const minsAgo = i * 37 + Math.round(rand() * 22);
 
           list.push({
             id: "demo-" + i,
+            startedAt: new Date(Date.now() - minsAgo * 60000).toISOString(),
             hour,
             utm_source: "meta",
             utm_campaign: camp,
@@ -1107,17 +1656,22 @@
             purchased,
             purchaseValue,
             answers: {
-              name: maxPage >= 8 ? names[i % names.length] : "",
-              age: maxPage >= 2 ? age : "",
-              mindState: maxPage >= 3 ? mindState : "",
-              bodyZones,
-              dayImpact: maxPage >= 8 ? dayImpact : "",
-              pastAttempts: maxPage >= 9 ? pastAttempts : "",
-              barriers: maxPage >= 11 ? barriers : [],
-              goals: maxPage >= 13 ? goals : [],
+              name: maxPage > 7 ? names[i % names.length] : "",
+              age: maxPage > 2 ? age : "",
+              mindState: maxPage > 3 ? mindState : "",
+              bodyZones: maxPage > 4 ? bodyZones : [],
+              dayImpact: maxPage > 8 ? dayImpact : "",
+              pastAttempts: maxPage > 9 ? pastAttempts : "",
+              barriers: maxPage > 11 ? barriers : [],
+              goals: maxPage > 13 ? goals : [],
+              wakeFrequency: maxPage > 14 ? wakeFrequency : "",
               latencyMin,
               hoursSlept,
-              desiredLatencyMin: 10
+              desiredLatencyMin: 10,
+              routine: maxPage > 19 ? routine : "",
+              preBedHabit: maxPage > 20 ? preBedHabit : "",
+              commitment: maxPage > 22 ? commitment : "",
+              firstResult: maxPage > 23 ? firstResult : ""
             }
           });
         }
@@ -1128,18 +1682,124 @@
       let cloudSessions = [];
       let cloudStatusMsg = "";
       let currentMode = "cloud"; // "cloud" | "demo" | "live"
-      let currentMainTab = "quiz"; // "quiz" | "utms"
-      let currentCohort = "all"; // "all" | "paid" | "buyers" | "offer_drop"
-      let currentUtmDim = "utm_campaign"; // "utm_campaign" | "utm_medium" | "utm_content" | "utm_term"
-      let drillFilter = null; // { key: "utm_campaign", value: "..." }
+      let currentMainTab = "quiz"; // "quiz" | "leads" | "utms"
+      let currentCohort = "all"; // "all" | "started" | "offer_drop" | "buyers" | "paid"
+      let stepViewMode = "questions"; // "questions" | "all"
+      let metricMode = "answered"; // "answered" | "reached"
+      let pctBaseMode = "visitors"; // "visitors" | "starters"
+      let selectedInspectorPage = 2; // Default: Pergunta 1 (Tela 02)
+      let expandedTablePages = {};
+      let leadSearchQuery = "";
+      let currentUtmDim = "utm_campaign";
+      let drillFilter = null;
 
       const whSpan = document.getElementById("hublaWebhookUrl");
       if (whSpan && window.location.origin.startsWith("http")) {
         whSpan.textContent = window.location.origin + "/api/hubla-webhook";
       }
 
-      const PIN_STORAGE_KEY = "snv_admin_pin_v2";
-      let cloudUnlocked = false;
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function pctStr(num, den) {
+        if (!den) return "0,0%";
+        return ((num / den) * 100).toFixed(1).replace(".", ",") + "%";
+      }
+
+      function moneyBRL(val) {
+        return "R$ " + Number(val || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      /* Verifica se o lead efetivamente respondeu/concluiu a etapa p */
+      function hasCompletedStep(session, page) {
+        const mp = session.maxPage || 1;
+        if (page === 28) return !!session.checkoutClicked;
+        if (mp > page) return true;
+        const a = session.answers || {};
+        switch (page) {
+          case 2: return !!a.age;
+          case 3: return !!a.mindState;
+          case 4: return Array.isArray(a.bodyZones) && a.bodyZones.length > 0 && mp > 4;
+          case 7: return !!(a.name && String(a.name).trim()) && mp > 7;
+          case 8: return !!a.dayImpact;
+          case 9: return !!a.pastAttempts;
+          case 11: return Array.isArray(a.barriers) && a.barriers.length > 0 && mp > 11;
+          case 13: return Array.isArray(a.goals) && a.goals.length > 0 && mp > 13;
+          case 14: return !!a.wakeFrequency;
+          case 19: return !!a.routine;
+          case 20: return !!a.preBedHabit;
+          case 22: return !!a.commitment;
+          case 23: return !!a.firstResult;
+          default: return false;
+        }
+      }
+
+      function hasReachedStep(session, page) {
+        return (session.maxPage || 1) >= page;
+      }
+
+      /* Extrai a distribuição de respostas de qualquer pergunta */
+      function getAnswerBreakdownForPage(sessions, page) {
+        const meta = STEP_BY_PAGE[page];
+        if (!meta || !meta.answerKey) return null;
+        const key = meta.answerKey;
+        const counts = {};
+        let respondents = 0;
+
+        sessions.forEach((s) => {
+          if (!hasReachedStep(s, page)) return;
+          const a = s.answers || {};
+          const val = a[key];
+
+          if (meta.kind === "multi") {
+            if (Array.isArray(val) && val.length > 0) {
+              respondents++;
+              val.forEach((item) => { counts[item] = (counts[item] || 0) + 1; });
+            }
+          } else if (meta.kind === "input") {
+            if (val && String(val).trim()) {
+              respondents++;
+              counts["Preencheu o nome"] = (counts["Preencheu o nome"] || 0) + 1;
+            }
+          } else if (meta.kind === "stepper") {
+            if (hasCompletedStep(s, page) && val !== undefined && val !== "") {
+              respondents++;
+              let bucket = String(val);
+              if (key === "latencyMin") {
+                const n = Number(val);
+                bucket = n <= 30 ? "Até 30 min na cama" : n <= 60 ? "35 a 60 min na cama" : n <= 90 ? "65 a 90 min na cama" : "Mais de 90 min na cama";
+              } else if (key === "hoursSlept") {
+                const n = Number(val);
+                bucket = n <= 4.5 ? "Até 4,5h por noite" : n <= 6.0 ? "5h a 6h por noite" : "6,5h+ por noite";
+              } else if (key === "desiredLatencyMin") {
+                const n = Number(val);
+                bucket = n <= 10 ? "Meta: apagar em 5–10 min" : n <= 15 ? "Meta: apagar em 11–15 min" : "Meta: 16+ min";
+              }
+              counts[bucket] = (counts[bucket] || 0) + 1;
+            }
+          } else if (val) {
+            respondents++;
+            counts[val] = (counts[val] || 0) + 1;
+          }
+        });
+
+        const dict = LABELS[key] || {};
+        const items = Object.entries(counts)
+          .map(([k, c]) => ({
+            key: k,
+            label: dict[k] || k,
+            count: c,
+            pct: respondents > 0 ? (c / respondents) * 100 : 0
+          }))
+          .sort((a, b) => b.count - a.count);
+
+        return { respondents, items };
+      }
 
       async function loadCloudData(explicitPin) {
         const pinBox = document.getElementById("pinAuthBox");
@@ -1147,7 +1807,6 @@
         const savedPin = explicitPin !== undefined ? explicitPin : (localStorage.getItem(PIN_STORAGE_KEY) || "");
 
         if (!savedPin) {
-          cloudUnlocked = false;
           pinBox.style.display = "block";
           renderAll();
           return;
@@ -1160,15 +1819,13 @@
           });
           if (r.status === 401) {
             localStorage.removeItem(PIN_STORAGE_KEY);
-            cloudUnlocked = false;
             pinBox.style.display = "block";
-            pinMsg.innerHTML = `<span style="color: #ffd84a; font-weight: 700;">Senha incorreta!</span> Confira o valor exato que você colocou em <strong>ADMIN_PIN</strong> nas Environment Variables da Vercel.`;
+            pinMsg.innerHTML = `<span style="color: #ffd84a; font-weight: 700;">Senha incorreta!</span> Confira o valor configurado em <strong>ADMIN_PIN</strong> nas variáveis da Vercel.`;
             renderAll();
             return;
           }
-          if (!r.ok) throw new Error("API indisponível localmente");
+          if (!r.ok) throw new Error("API indisponível neste ambiente");
           localStorage.setItem(PIN_STORAGE_KEY, savedPin);
-          cloudUnlocked = true;
           pinBox.style.display = "none";
           const data = await r.json();
           cloudSessions = Array.isArray(data.sessions) ? data.sessions : [];
@@ -1216,19 +1873,11 @@
         if (drillFilter) {
           raw = raw.filter((s) => (s[drillFilter.key] || "direto") === drillFilter.value);
         }
+        if (currentCohort === "started") return raw.filter((s) => (s.maxPage || 1) >= 2);
         if (currentCohort === "paid") return raw.filter((s) => s.purchased);
         if (currentCohort === "buyers") return raw.filter((s) => s.checkoutClicked);
-        if (currentCohort === "offer_drop") return raw.filter((s) => s.maxPage >= 28 && !s.checkoutClicked);
+        if (currentCohort === "offer_drop") return raw.filter((s) => (s.maxPage || 1) >= 28 && !s.checkoutClicked);
         return raw;
-      }
-
-      function pctStr(num, den) {
-        if (!den) return "0,0%";
-        return ((num / den) * 100).toFixed(1).replace(".", ",") + "%";
-      }
-
-      function moneyBRL(val) {
-        return "R$ " + Number(val || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       function renderRankList(containerId, countsMap, labelDict, totalBase, barClass) {
@@ -1237,8 +1886,8 @@
           .filter(([, c]) => c > 0)
           .sort((a, b) => b[1] - a[1]);
 
-        if (entries.length === 0) {
-          el.innerHTML = `<p style="font-size: 13px; color: var(--ink-muted);">Ainda sem respostas registradas neste recorte.</p>`;
+        if (!entries.length) {
+          el.innerHTML = `<p style="font-size: 13px; color: var(--ink-muted);">Sem respostas registradas neste filtro ainda.</p>`;
           return entries;
         }
 
@@ -1249,7 +1898,7 @@
           return `
             <div class="rank-item">
               <div class="rank-top">
-                <span>${title}</span>
+                <span>${escapeHtml(title)}</span>
                 <span class="rank-pct num">${pct.toFixed(1).replace(".", ",")}% (${count})</span>
               </div>
               <div class="rank-track">
@@ -1269,13 +1918,105 @@
         });
         const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
         if (!sorted.length) return "—";
-        const shortMap = {
-          "40abas": "40 abas abertas",
-          exausto: "Exausto e ligado",
-          "3am": "Despertar das 3h",
-          demora: "Demora 30+ min"
-        };
-        return shortMap[sorted[0][0]] || sorted[0][0];
+        return SHORT_LABELS.mindState[sorted[0][0]] || sorted[0][0];
+      }
+
+      function classifyDwell(avgSec, idealRange) {
+        if (!avgSec || avgSec <= 0) return { label: "—", cls: "neutral" };
+        const [minS, maxS] = idealRange || [2, 15];
+        if (avgSec < minS) return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Passou rápido`, cls: "warn" };
+        if (avgSec > maxS) return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Lento/Atrito`, cls: "warn" };
+        return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Boa leitura`, cls: "ok" };
+      }
+
+      function renderStepInspector(sessions, totalVisitors, totalStarters, allStepStats) {
+        const box = document.getElementById("stepInspectorBox");
+        const st = allStepStats.find((x) => x.page === selectedInspectorPage) || allStepStats[1] || allStepStats[0];
+        if (!st || totalVisitors === 0) {
+          box.innerHTML = `
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 15.5px; font-weight: 800;">Raio-X da Pergunta</h3>
+              <p style="font-size: 13.5px; color: var(--ink-muted); margin-top: 4px;">Assim que os primeiros visitantes entrarem neste recorte, clique em qualquer coluna acima para ver quantas pessoas responderam, quantas saíram e as respostas mais clicadas.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const meta = st.meta;
+        const breakdown = getAnswerBreakdownForPage(sessions, st.page);
+        const dropStatus = st.lossPct > 5
+          ? `<span class="bench-tag bad">Perda de -${st.lossPct.toFixed(1).replace(".", ",")}% (Acima do teto de 5%)</span>`
+          : `<span class="bench-tag ok">Perda controlada de -${st.lossPct.toFixed(1).replace(".", ",")}% (Dentro da meta &le; 5%)</span>`;
+
+        let rightColHtml = "";
+        if (breakdown && breakdown.items.length > 0) {
+          rightColHtml = `
+            <div>
+              <div style="font-family: var(--font-display); font-size: 14px; font-weight: 800; margin-bottom: 10px;">
+                Distribuição das Respostas (${breakdown.respondents} responderam)
+              </div>
+              <div class="rank-list">
+                ${breakdown.items.map((it) => `
+                  <div class="rank-item">
+                    <div class="rank-top">
+                      <span>${escapeHtml(it.label)}</span>
+                      <span class="rank-pct num">${it.pct.toFixed(1).replace(".", ",")}% (${it.count})</span>
+                    </div>
+                    <div class="rank-track">
+                      <div class="rank-bar" style="width: ${Math.min(100, it.pct).toFixed(1)}%;"></div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else {
+          rightColHtml = `
+            <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;">
+              <div style="font-family: var(--font-display); font-size: 14px; font-weight: 800; margin-bottom: 6px;">
+                Diagnóstico de Comportamento Nesta Tela
+              </div>
+              <p style="font-size: 13px; color: var(--ink-secondary); line-height: 1.5;">
+                Esta é uma tela de transição/construção de valor (sem alternativa de múltipla escolha). Verifique o <strong>tempo médio de leitura (${st.avgSec > 0 ? st.avgSec.toFixed(1).replace(".", ",") + "s" : "—"})</strong>: se o lead avança em menos de 2s, ele não está lendo o argumento; se a perda passar de 5%, enxugue o texto da tela.
+              </p>
+            </div>
+          `;
+        }
+
+        box.innerHTML = `
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+              <span class="bench-tag neutral num">Tela ${String(st.page).padStart(2, "0")}/28</span>
+              ${dropStatus}
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 16.5px; font-weight: 800; color: var(--ink);">
+              ${escapeHtml(meta.title)}
+            </h3>
+            <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 5px; line-height: 1.48;">
+              ${escapeHtml(meta.hint)}
+            </p>
+
+            <div class="inspector-stats">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Chegaram na Tela</div>
+                <div class="mini-stat-val num">${st.reached} <span style="font-size: 12.5px; color: var(--ink-muted);">(${pctStr(st.reached, totalVisitors)})</span></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">${st.page === 28 ? "Clicaram Checkout" : "Responderam / Avançaram"}</div>
+                <div class="mini-stat-val num" style="color: var(--brand);">${st.completed} <span style="font-size: 12.5px; color: var(--ink-muted);">(${pctStr(st.completed, totalVisitors)})</span></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">${st.page === 28 ? "Saíram s/ Clicar IC" : "Saíram Nesta Etapa"}</div>
+                <div class="mini-stat-val num" style="color: ${st.exitedHere > 0 ? "var(--pain)" : "var(--go)"};">-${st.exitedHere}</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Tempo Médio</div>
+                <div class="mini-stat-val num">${st.avgSec > 0 ? st.avgSec.toFixed(1).replace(".", ",") + "s" : "—"}</div>
+              </div>
+            </div>
+          </div>
+          ${rightColHtml}
+        `;
       }
 
       function renderAll() {
@@ -1285,119 +2026,428 @@
 
         const allInMode = getBaseSessions();
         const sessions = getFilteredSessions();
-        const modeLabel = currentMode === "cloud" ? "Produção (Supabase)" + cloudStatusMsg : currentMode === "demo" ? "Simulação de Escala" : "Testes Neste Navegador";
+        const modeLabel = currentMode === "cloud" ? "Produção (Supabase)" + cloudStatusMsg : currentMode === "demo" ? "Simulação de Escala (340 leads)" : "Testes Neste Navegador";
 
         document.getElementById("activeFilterSummary").textContent =
           `Exibindo ${sessions.length} de ${allInMode.length} sessões · ${modeLabel}`;
 
-        const total = sessions.length;
-        const started = sessions.filter((s) => s.maxPage >= 2).length;
-        const reachedOffer = sessions.filter((s) => s.maxPage >= 28).length;
+        /* Métricas Oficiais Padrão Inlead */
+        const totalVisitors = sessions.length;
+        const leadsAcquired = sessions.filter((s) => (s.maxPage || 1) >= 2).length;
+        const interactionRate = totalVisitors > 0 ? (leadsAcquired / totalVisitors) * 100 : 0;
+        const qualifiedLeads = sessions.filter((s) => (s.maxPage || 1) >= 14).length; // +50% das 28 etapas
+        const fullFlowsOffer = sessions.filter((s) => (s.maxPage || 1) >= 28).length; // Chegaram na última fase (T28)
+        const retentionFromLeads = leadsAcquired > 0 ? (fullFlowsOffer / leadsAcquired) * 100 : 0;
+        const retentionFromTop = totalVisitors > 0 ? (fullFlowsOffer / totalVisitors) * 100 : 0;
         const clickedIc = sessions.filter((s) => s.checkoutClicked).length;
+        const passCheckoutFromOffer = fullFlowsOffer > 0 ? (clickedIc / fullFlowsOffer) * 100 : 0;
+        const passCheckoutFromTop = totalVisitors > 0 ? (clickedIc / totalVisitors) * 100 : 0;
         const paidCount = sessions.filter((s) => s.purchased).length;
+        const checkoutConvRate = clickedIc > 0 ? (paidCount / clickedIc) * 100 : 0;
         const totalRevenue = sessions.reduce((acc, s) => acc + (s.purchaseValue || 0), 0);
-        const avgTicket = paidCount > 0 ? totalRevenue / paidCount : 0;
 
-        /* KPI Strip */
+        /* 7-Card Scoreboard com Semáforo Automático das Metas */
+        const interBadge = totalVisitors === 0
+          ? `<span class="bench-tag neutral">Meta: &ge; 70%</span>`
+          : interactionRate >= 70
+            ? `<span class="bench-tag ok">Acima de 70% (OK)</span>`
+            : `<span class="bench-tag bad">Abaixo de 70% (Alerta)</span>`;
+
+        const retBadge = leadsAcquired === 0
+          ? `<span class="bench-tag neutral">Meta: &ge; 60%</span>`
+          : retentionFromLeads >= 60
+            ? `<span class="bench-tag ok">Meta &ge; 60% batida</span>`
+            : `<span class="bench-tag bad">Abaixo de 60%</span>`;
+
+        const icBadge = fullFlowsOffer === 0
+          ? `<span class="bench-tag neutral">Meta: &ge; 15%</span>`
+          : passCheckoutFromOffer >= 15
+            ? `<span class="bench-tag ok">Meta &ge; 15% batida</span>`
+            : `<span class="bench-tag bad">Abaixo de 15%</span>`;
+
+        const saleBadge = clickedIc === 0
+          ? `<span class="bench-tag neutral">Meta: &ge; 15%</span>`
+          : checkoutConvRate >= 30
+            ? `<span class="bench-tag ok">Oferta Top (&ge; 30%)</span>`
+            : checkoutConvRate >= 15
+              ? `<span class="bench-tag ok">Dentro da Meta (&ge; 15%)</span>`
+              : `<span class="bench-tag warn">Abaixo de 15%</span>`;
+
         document.getElementById("kpiLedger").innerHTML = `
           <div class="ledger-cell">
-            <span class="ledger-label">Visitas no Quiz (T01)</span>
-            <span class="ledger-val num">${total}</span>
-            <span class="ledger-sub num">${pctStr(started, total)} iniciaram</span>
+            <div class="ledger-head"><span>Visitantes</span></div>
+            <div class="ledger-val num">${totalVisitors}</div>
+            <div class="ledger-sub">Acessaram a Tela 01</div>
+            <span class="bench-tag neutral num">100% do tráfego</span>
           </div>
+
           <div class="ledger-cell">
-            <span class="ledger-label">Chegaram na Oferta (T28)</span>
-            <span class="ledger-val num">${reachedOffer}</span>
-            <span class="ledger-sub num">${pctStr(reachedOffer, total)} de retenção</span>
+            <div class="ledger-head"><span>Leads Adquiridos</span></div>
+            <div class="ledger-val num">${leadsAcquired}</div>
+            <div class="ledger-sub">Iniciaram na Pergunta 1</div>
+            <span class="bench-tag neutral num">Saíram na Capa: ${Math.max(0, totalVisitors - leadsAcquired)}</span>
           </div>
+
           <div class="ledger-cell">
-            <span class="ledger-label">Cliques Checkout (IC)</span>
-            <span class="ledger-val num">${clickedIc}</span>
-            <span class="ledger-sub num">${pctStr(clickedIc, reachedOffer)} da oferta</span>
+            <div class="ledger-head"><span>Taxa de Interação</span></div>
+            <div class="ledger-val num" style="color: ${totalVisitors && interactionRate < 70 ? "var(--pain)" : "var(--ink)"};">${pctStr(leadsAcquired, totalVisitors)}</div>
+            <div class="ledger-sub">Visitantes que interagiram</div>
+            ${interBadge}
           </div>
+
           <div class="ledger-cell">
-            <span class="ledger-label">Compras Pagas (Hubla)</span>
-            <span class="ledger-val num" style="color: var(--go);">${paidCount}</span>
-            <span class="ledger-sub num">${pctStr(paidCount, clickedIc)} de conversão IC→Pago</span>
+            <div class="ledger-head"><span>Leads Qualificados</span></div>
+            <div class="ledger-val num">${qualifiedLeads}</div>
+            <div class="ledger-sub num">+50% do quiz (${pctStr(qualifiedLeads, totalVisitors)})</div>
+            <span class="bench-tag neutral num">${pctStr(qualifiedLeads, leadsAcquired)} dos iniciados</span>
           </div>
+
           <div class="ledger-cell">
-            <span class="ledger-label">Faturamento Rastreado</span>
-            <span class="ledger-val num" style="color: var(--go);">${moneyBRL(totalRevenue)}</span>
-            <span class="ledger-sub num">Ticket médio: ${moneyBRL(avgTicket)}</span>
+            <div class="ledger-head"><span>Fluxos Completos (PV)</span></div>
+            <div class="ledger-val num">${fullFlowsOffer}</div>
+            <div class="ledger-sub num">Retenção: <strong>${pctStr(fullFlowsOffer, leadsAcquired)}</strong> (${pctStr(fullFlowsOffer, totalVisitors)} total)</div>
+            ${retBadge}
           </div>
+
           <div class="ledger-cell">
-            <span class="ledger-label">Tempo Médio na Cama</span>
-            <span class="ledger-val num">${total ? Math.round(sessions.reduce((a, s) => a + (s.answers?.latencyMin || 60), 0) / total) : 0} min</span>
-            <span class="ledger-sub">Dor declarada na calculadora</span>
+            <div class="ledger-head"><span>Passam p/ Checkout</span></div>
+            <div class="ledger-val num" style="color: var(--brand);">${clickedIc}</div>
+            <div class="ledger-sub num"><strong>${pctStr(clickedIc, fullFlowsOffer)}</strong> da PV · ${pctStr(clickedIc, totalVisitors)} do topo</div>
+            ${icBadge}
+          </div>
+
+          <div class="ledger-cell">
+            <div class="ledger-head"><span>Conversão Checkout</span></div>
+            <div class="ledger-val num" style="color: var(--go);">${paidCount} <span style="font-size: 14px;">(${pctStr(paidCount, clickedIc)})</span></div>
+            <div class="ledger-sub num" style="font-weight: 700; color: var(--go);">${moneyBRL(totalRevenue)}</div>
+            ${saleBadge}
           </div>
         `;
 
-        /* Toggle Main Views */
+        /* Alternar Abas Principais */
         document.getElementById("tabQuizView").style.display = currentMainTab === "quiz" ? "flex" : "none";
+        document.getElementById("tabLeadsView").style.display = currentMainTab === "leads" ? "flex" : "none";
         document.getElementById("tabUtmsView").style.display = currentMainTab === "utms" ? "flex" : "none";
 
-        /* Render Quiz Funnel & VoC */
-        const stepStats = [];
-        for (let p = 1; p <= 28; p++) {
-          const count = sessions.filter((s) => (s.maxPage || 1) >= p).length;
-          const prevCount = p === 1 ? total : stepStats[p - 2].count;
-          const dropCount = Math.max(0, prevCount - count);
-          const dropPct = p === 1 ? 0 : (prevCount > 0 ? (dropCount / prevCount) * 100 : 0);
+        /* Calcular Estatísticas Completas das 28 Telas */
+        const allStepStats = STEPS_META.map((meta) => {
+          const p = meta.page;
+          const reached = sessions.filter((s) => hasReachedStep(s, p)).length;
+          const completed = sessions.filter((s) => hasCompletedStep(s, p)).length;
+          const exitedHere = Math.max(0, reached - completed);
+          const lossPct = reached > 0 ? (exitedHere / reached) * 100 : 0;
           const dwellers = sessions.filter((s) => s.dwellByPage && s.dwellByPage[p] > 0);
           const avgSec = dwellers.length ? dwellers.reduce((a, s) => a + s.dwellByPage[p], 0) / dwellers.length / 1000 : 0;
-          stepStats.push({ page: p, name: STEP_NAMES[p], count, dropPct, avgSec });
-        }
+          return {
+            page: p,
+            meta,
+            reached,
+            completed,
+            exitedHere,
+            lossPct,
+            avgSec
+          };
+        });
 
-        const worstPages = [...stepStats].filter((x) => x.page > 1 && x.dropPct > 0).sort((a, b) => b.dropPct - a.dropPct).slice(0, 3).map((x) => x.page);
-        const tbody = document.getElementById("funnelBody");
-        if (total === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--ink-muted);">Nenhuma sessão neste filtro.</td></tr>`;
+        /* Lista filtrada conforme modo: Por Pergunta (Capa + P1..P16 + Oferta) vs Todas as 28 Telas */
+        const visibleSteps = stepViewMode === "questions"
+          ? allStepStats.filter((st) => st.meta.isQuestion || st.meta.isKeyMilestone)
+          : allStepStats;
+
+        const baseDenom = pctBaseMode === "starters" ? Math.max(1, leadsAcquired) : Math.max(1, totalVisitors);
+
+        /* ==========================================
+           1. RENDERIZAR GRÁFICO VISUAL DE COLUNAS
+        =========================================== */
+        const chartEl = document.getElementById("visualStepChart");
+        if (totalVisitors === 0) {
+          chartEl.innerHTML = `<div style="width: 100%; text-align: center; padding: 60px 20px; color: var(--ink-muted); font-weight: 600;">Nenhum visitante registrado neste período/filtro ainda.</div>`;
         } else {
-          const rowsHtml = stepStats.map((st) => {
-            const topPct = total > 0 ? (st.count / total) * 100 : 0;
-            const isWorst = worstPages.includes(st.page);
-            return `
-              <tr class="${isWorst ? "worst-drop" : ""}">
-                <td style="font-weight: 700;">${st.name}</td>
-                <td><div class="bar-wrap"><div class="bar-fill ${st.page === 28 ? "offer" : ""}" style="width: ${topPct.toFixed(1)}%;"></div></div></td>
-                <td class="num" style="font-weight: 700;">${st.count}</td>
-                <td class="num">${topPct.toFixed(1).replace(".", ",")}%</td>
-                <td class="num">${st.page === 1 ? "—" : `<span class="drop-pill ${isWorst ? "high" : "ok"}">-${st.dropPct.toFixed(1).replace(".", ",")}%</span>`}</td>
-                <td class="num" style="color: var(--ink-secondary);">${st.avgSec > 0 ? st.avgSec.toFixed(1).replace(".", ",") + "s" : "—"}</td>
-              </tr>
-            `;
+          const colsHtml = [];
+
+          visibleSteps.forEach((st, idx) => {
+            /* No modo 'Por Pergunta', a queda entre colunas consecutivas mostra exatamente onde perdemos gente */
+            let countVal;
+            if (st.page === 1) {
+              countVal = metricMode === "answered" ? st.completed : st.reached;
+              if (stepViewMode === "questions" && metricMode === "reached") countVal = st.reached;
+            } else if (st.page === 28) {
+              countVal = st.reached; // Chegaram na Oferta
+            } else {
+              countVal = metricMode === "answered" ? st.completed : st.reached;
+            }
+
+            const prevVal = idx === 0
+              ? totalVisitors
+              : (visibleSteps[idx - 1].page === 28 ? visibleSteps[idx - 1].reached : (metricMode === "answered" ? visibleSteps[idx - 1].completed : visibleSteps[idx - 1].reached));
+
+            const stepLossPct = idx === 0
+              ? (st.page === 1 && metricMode === "answered" ? st.lossPct : 0)
+              : (prevVal > 0 ? Math.max(0, ((prevVal - countVal) / prevVal) * 100) : 0);
+
+            const pctRaw = totalVisitors > 0 ? Math.min(100, (countVal / baseDenom) * 100) : 0;
+            const barColorClass = st.page === 28
+              ? "goal"
+              : stepLossPct > 9
+                ? "leak"
+                : stepLossPct > 5
+                  ? "warn"
+                  : "healthy";
+
+            const dropTagHtml = (idx === 0 && metricMode === "reached")
+              ? `<span class="vcol-drop-flag ok">Topo</span>`
+              : `<span class="vcol-drop-flag ${stepLossPct > 5 ? "alert" : "ok"} num">-${stepLossPct.toFixed(1).replace(".", ",")}%</span>`;
+
+            colsHtml.push(`
+              <button type="button" class="vcol ${selectedInspectorPage === st.page ? "selected" : ""}" data-inspage="${st.page}" title="${escapeHtml(st.meta.title)}">
+                ${dropTagHtml}
+                <span class="vcol-pct num">${pctRaw.toFixed(0)}%</span>
+                <span class="vcol-count num">${countVal}</span>
+                <div class="vcol-track">
+                  <div class="vcol-fill ${barColorClass}" style="height: ${Math.max(3, pctRaw).toFixed(1)}%;"></div>
+                </div>
+                <span class="vcol-code">${st.meta.code}</span>
+                <span class="vcol-short">${escapeHtml(st.meta.short)}</span>
+              </button>
+            `);
           });
 
-          const icTopPct = total > 0 ? (clickedIc / total) * 100 : 0;
-          const paidTopPct = total > 0 ? (paidCount / total) * 100 : 0;
-          rowsHtml.push(`
-            <tr style="background: #f2f8fd;">
-              <td style="font-weight: 800; color: var(--brand);">Checkout · Clique p/ Hubla (IC)</td>
-              <td><div class="bar-wrap"><div class="bar-fill" style="width: ${icTopPct.toFixed(1)}%;"></div></div></td>
-              <td class="num" style="font-weight: 800;">${clickedIc}</td>
-              <td class="num" style="font-weight: 800;">${icTopPct.toFixed(1).replace(".", ",")}%</td>
-              <td class="num">—</td>
-              <td class="num">—</td>
-            </tr>
-            <tr style="background: var(--go-tint);">
-              <td style="font-weight: 800; color: var(--go);">Venda Aprovada (Webhook Hubla)</td>
-              <td><div class="bar-wrap"><div class="bar-fill offer" style="width: ${paidTopPct.toFixed(1)}%;"></div></div></td>
-              <td class="num" style="font-weight: 800; color: var(--go);">${paidCount}</td>
-              <td class="num" style="font-weight: 800; color: var(--go);">${paidTopPct.toFixed(1).replace(".", ",")}%</td>
-              <td class="num"><span class="drop-pill ok">${moneyBRL(totalRevenue)}</span></td>
-              <td class="num">—</td>
-            </tr>
+          /* Colunas finais de Checkout (IC) e Venda Paga */
+          const icPct = Math.min(100, (clickedIc / baseDenom) * 100);
+          const icDropFromOffer = fullFlowsOffer > 0 ? Math.max(0, ((fullFlowsOffer - clickedIc) / fullFlowsOffer) * 100) : 0;
+          colsHtml.push(`
+            <button type="button" class="vcol ${selectedInspectorPage === 28 ? "selected" : ""}" data-inspage="28" title="Cliques no Botão de Checkout (Hubla)">
+              <span class="vcol-drop-flag ${passCheckoutFromOffer < 15 ? "alert" : "ok"} num">PV→IC ${pctStr(clickedIc, fullFlowsOffer)}</span>
+              <span class="vcol-pct num" style="color: var(--go);">${icPct.toFixed(1).replace(".", ",")}%</span>
+              <span class="vcol-count num">${clickedIc}</span>
+              <div class="vcol-track">
+                <div class="vcol-fill goal" style="height: ${Math.max(3, icPct).toFixed(1)}%;"></div>
+              </div>
+              <span class="vcol-code" style="color: var(--go);">Checkout</span>
+              <span class="vcol-short">Hubla IC</span>
+            </button>
           `);
-          tbody.innerHTML = rowsHtml.join("");
+
+          const paidPct = Math.min(100, (paidCount / baseDenom) * 100);
+          colsHtml.push(`
+            <button type="button" class="vcol" data-inspage="28" title="Compras Pagas na Hubla">
+              <span class="vcol-drop-flag ok num">Conv. ${pctStr(paidCount, clickedIc)}</span>
+              <span class="vcol-pct num" style="color: var(--go);">${paidPct.toFixed(1).replace(".", ",")}%</span>
+              <span class="vcol-count num">${paidCount}</span>
+              <div class="vcol-track">
+                <div class="vcol-fill goal" style="height: ${Math.max(3, paidPct).toFixed(1)}%;"></div>
+              </div>
+              <span class="vcol-code" style="color: var(--go);">Vendas</span>
+              <span class="vcol-short">Pagas</span>
+            </button>
+          `);
+
+          chartEl.innerHTML = colsHtml.join("");
+          chartEl.querySelectorAll(".vcol").forEach((btn) => {
+            btn.onclick = () => {
+              selectedInspectorPage = parseInt(btn.dataset.inspage, 10) || 2;
+              renderAll();
+            };
+          });
         }
 
-        /* VoC Counts */
+        renderStepInspector(sessions, totalVisitors, leadsAcquired, allStepStats);
+
+        /* ==========================================
+           2. AUDITORIA AUTOMÁTICA DAS 5 REGRAS DA AULA
+        =========================================== */
+        const midStepsOver5 = allStepStats.filter((s) => s.page >= 2 && s.page <= 27 && s.reached >= 3 && s.lossPct > 5.0);
+        const fastSkips = allStepStats.filter((s) => s.page >= 2 && s.page <= 26 && s.avgSec > 0 && s.avgSec < 1.8);
+
+        const rulesRows = [
+          {
+            name: "1. Taxa de Interação (Capa → P1)",
+            val: pctStr(leadsAcquired, totalVisitors) + ` (${leadsAcquired}/${totalVisitors})`,
+            target: "Acima de 70%",
+            status: totalVisitors === 0 ? ["Aguardando dados", "neutral"] : interactionRate >= 70 ? ["APROVADO", "ok"] : ["ATENÇÃO (< 70%)", "bad"],
+            advice: interactionRate >= 70 || totalVisitors === 0
+              ? "Boa conexão entre os criativos e a Capa! Mais de 70% de quem clica no anúncio entra no quiz."
+              : "Abaixo de 70%: ou a Capa não está conectada com a promessa do criativo, ou precisa quebrar mais o padrão. Lembrete: subidas/duplicações bruscas de campanha na Meta podem jogar bots nas primeiras horas."
+          },
+          {
+            name: "2. Perda Entre Etapas (P1 → T27)",
+            val: midStepsOver5.length === 0 ? "Nenhuma > 5%" : `${midStepsOver5.length} etapa(s) > 5%`,
+            target: "No máximo 5% / etapa",
+            status: totalVisitors === 0 ? ["Aguardando dados", "neutral"] : midStepsOver5.length === 0 ? ["APROVADO", "ok"] : [`CORRIGIR (${midStepsOver5.length})`, "bad"],
+            advice: midStepsOver5.length === 0
+              ? "Excelente fluidez! Nenhuma pergunta intermediária está perdendo mais de 5% dos leads."
+              : "Etapas perdendo mais de 5% agora: " + midStepsOver5.sort((a, b) => b.lossPct - a.lossPct).slice(0, 4).map((x) => `<strong>${x.meta.code} · ${x.meta.short} (-${x.lossPct.toFixed(1).replace(".", ",")}%)</strong>`).join(", ") + ". Simplifique ou encurte essas telas."
+          },
+          {
+            name: "3. Retenção até a Última Fase (T28)",
+            val: `${pctStr(fullFlowsOffer, leadsAcquired)} dos leads (${pctStr(fullFlowsOffer, totalVisitors)} total)`,
+            target: "Acima de 60%",
+            status: leadsAcquired === 0 ? ["Aguardando dados", "neutral"] : retentionFromLeads >= 60 ? ["APROVADO", "ok"] : ["BAIXA (< 60%)", "bad"],
+            advice: retentionFromLeads >= 60 || leadsAcquired === 0
+              ? "Retenção forte até a Oferta! Lembrete importante: retenção alta sozinha só vale dinheiro quando combinada com Passagem ao Checkout acima de 15%."
+              : "Você está perdendo gente demais no meio do caminho antes de verem o preço de R$ 47. Ataque as etapas vermelhas da tabela abaixo."
+          },
+          {
+            name: "4. Passam para o Checkout (IC)",
+            val: `${pctStr(clickedIc, fullFlowsOffer)} da PV (${pctStr(clickedIc, leadsAcquired)} dos leads)`,
+            target: "Acima de 15%",
+            status: fullFlowsOffer === 0 ? ["Aguardando dados", "neutral"] : passCheckoutFromOffer >= 15 ? ["APROVADO", "ok"] : ["ABAIXO DE 15%", "bad"],
+            advice: passCheckoutFromOffer >= 15 || fullFlowsOffer === 0
+              ? (passCheckoutFromOffer > 45 && paidCount === 0
+                  ? "Passagem muito alta sem venda proporcional pode indicar clique por curiosidade — confira se o preço R$ 47 está claro antes do botão."
+                  : "Boa passagem da Página de Oferta (Tela 28) para o Checkout da Hubla!")
+              : "Menos de 15% dos que leem a Tela 28 clicam em comprar: reforce a ancoragem de valor, os prints reais ou analise a rolagem da Tela 28 no Microsoft Clarity."
+          },
+          {
+            name: "5. Conversão do Checkout & Leitura",
+            val: `${pctStr(paidCount, clickedIc)} (${paidCount} vendas)`,
+            target: "Mín. 15% · Top 30%+",
+            status: clickedIc === 0 ? ["Aguardando cliques", "neutral"] : checkoutConvRate >= 30 ? ["OFERTA TOP (30%+)", "ok"] : checkoutConvRate >= 15 ? ["DENTRO DA META", "ok"] : ["REVISAR CHECKOUT", "warn"],
+            advice: (clickedIc > 0 && checkoutConvRate < 15)
+              ? "Conversão do checkout abaixo de 15%: revise o visual/confiança do checkout na Hubla, destaque do Pix imediato e eventuais vendas ainda não marcadas pelo Webhook."
+              : fastSkips.length > 0
+                ? `Conversão saudável. Atenção ao tempo de tela: leads estão passando em menos de 1,8s por ${fastSkips.map((f) => f.meta.code).join(", ")}.`
+                : "Ritmo de leitura engajado nas perguntas e conversão saudável para ticket de R$ 47."
+          }
+        ];
+
+        document.getElementById("auditRulesBody").innerHTML = rulesRows.map((r) => `
+          <tr>
+            <td style="font-weight: 800; color: var(--ink);">${r.name}</td>
+            <td class="num" style="font-weight: 800;">${r.val}</td>
+            <td class="num" style="color: var(--ink-secondary); font-weight: 600;">${r.target}</td>
+            <td><span class="bench-tag ${r.status[1]}">${r.status[0]}</span></td>
+            <td style="font-size: 13px; color: var(--ink-secondary); line-height: 1.45;">${r.advice}</td>
+          </tr>
+        `).join("");
+
+        /* ==========================================
+           3. TABELA AUTOMÁTICA ETAPA POR ETAPA (EXPANSÍVEL)
+        =========================================== */
+        const tbody = document.getElementById("funnelBody");
+        if (totalVisitors === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--ink-muted);">Nenhuma sessão registrada neste filtro.</td></tr>`;
+        } else {
+          const tableRows = [];
+
+          visibleSteps.forEach((st) => {
+            const pctVal = (metricMode === "answered" && st.page !== 28 ? st.completed : st.reached) / baseDenom * 100;
+            const pctClamped = Math.min(100, Math.max(0, pctVal));
+            const isOver5 = st.lossPct > 5.0 && st.page !== 28;
+            const isOfferLow = st.page === 28 && st.reached > 0 && passCheckoutFromOffer < 15;
+            const highlightLeak = isOver5 || isOfferLow;
+            const dwellInfo = classifyDwell(st.avgSec, st.meta.idealSec);
+            const canExpand = !!st.meta.answerKey;
+            const isExpanded = !!expandedTablePages[st.page];
+
+            const lossBadge = st.page === 28
+              ? `<span class="drop-pill ${passCheckoutFromOffer >= 15 ? "ok" : "high"} num">${pctStr(clickedIc, st.reached)} vão p/ IC</span>`
+              : `<span class="drop-pill ${st.lossPct > 5 ? "high" : st.lossPct > 3 ? "mid" : "ok"} num">-${st.lossPct.toFixed(1).replace(".", ",")}% ${st.lossPct > 5 ? "· ALERTA" : "· OK"}</span>`;
+
+            tableRows.push(`
+              <tr class="${highlightLeak ? "leak-row" : ""} ${canExpand ? "clickable-row" : ""}" data-expandpage="${canExpand ? st.page : ""}">
+                <td style="font-weight: 700;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <span>${escapeHtml(st.meta.title)}</span>
+                    ${canExpand ? `<span style="font-size: 12px; color: var(--brand); font-weight: 800; white-space: nowrap;">${isExpanded ? "Ocultar ▴" : "Respostas ▾"}</span>` : ""}
+                  </div>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div class="bar-wrap"><div class="bar-fill ${st.page === 28 ? "offer" : highlightLeak ? "leak" : ""}" style="width: ${pctClamped.toFixed(1)}%;"></div></div>
+                    <span class="num" style="font-weight: 800; font-size: 12.5px; min-width: 44px;">${pctClamped.toFixed(1).replace(".", ",")}%</span>
+                  </div>
+                </td>
+                <td class="num" style="font-weight: 700;">${st.reached} <span style="color: var(--ink-muted); font-weight: 500; font-size: 12px;">(${pctStr(st.reached, totalVisitors)})</span></td>
+                <td class="num" style="font-weight: 800; color: var(--brand);">${st.completed} <span style="color: var(--ink-muted); font-weight: 500; font-size: 12px;">(${pctStr(st.completed, totalVisitors)})</span></td>
+                <td class="num" style="font-weight: 700; color: ${st.exitedHere > 0 ? "var(--pain)" : "var(--ink-muted)"};">${st.exitedHere > 0 ? "-" + st.exitedHere : "0"}</td>
+                <td>${lossBadge}</td>
+                <td class="num" style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${dwellInfo.label}</td>
+              </tr>
+            `);
+
+            if (canExpand && isExpanded) {
+              const bd = getAnswerBreakdownForPage(sessions, st.page);
+              const inner = bd && bd.items.length
+                ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;">
+                    ${bd.items.map((it) => `
+                      <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;">
+                        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700;">
+                          <span>${escapeHtml(it.label)}</span>
+                          <span class="num" style="color: var(--brand);">${it.pct.toFixed(1).replace(".", ",")}% (${it.count})</span>
+                        </div>
+                        <div class="rank-track" style="margin-top: 6px;">
+                          <div class="rank-bar" style="width: ${Math.min(100, it.pct).toFixed(1)}%;"></div>
+                        </div>
+                      </div>
+                    `).join("")}
+                   </div>`
+                : `<span style="font-size: 13px; color: var(--ink-muted);">Ainda sem respostas gravadas para esta pergunta.</span>`;
+
+              tableRows.push(`
+                <tr class="expand-row">
+                  <td colspan="7">${inner}</td>
+                </tr>
+              `);
+            }
+          });
+
+          /* Linhas Finais de Checkout e Compra */
+          const icPctTop = Math.min(100, (clickedIc / baseDenom) * 100);
+          const paidPctTop = Math.min(100, (paidCount / baseDenom) * 100);
+          tableRows.push(`
+            <tr style="background: #f1f7fe;">
+              <td style="font-weight: 800; color: var(--brand);">Checkout · Passaram para a Hubla (IC)</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div class="bar-wrap"><div class="bar-fill" style="width: ${icPctTop.toFixed(1)}%;"></div></div>
+                  <span class="num" style="font-weight: 800; font-size: 12.5px; min-width: 44px;">${icPctTop.toFixed(1).replace(".", ",")}%</span>
+                </div>
+              </td>
+              <td class="num" style="font-weight: 800;">${clickedIc}</td>
+              <td class="num" style="font-weight: 800; color: var(--go);">${paidCount} pagaram</td>
+              <td class="num" style="color: var(--pain); font-weight: 700;">-${Math.max(0, clickedIc - paidCount)} no checkout</td>
+              <td><span class="drop-pill ${passCheckoutFromOffer >= 15 ? "ok" : "high"} num">${pctStr(clickedIc, fullFlowsOffer)} da Oferta</span></td>
+              <td class="num" style="font-size: 12.5px; color: var(--ink-muted);">Meta: &ge; 15%</td>
+            </tr>
+            <tr style="background: var(--go-tint);">
+              <td style="font-weight: 800; color: var(--go);">Venda Aprovada (Hubla R$ 47)</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div class="bar-wrap"><div class="bar-fill offer" style="width: ${paidPctTop.toFixed(1)}%;"></div></div>
+                  <span class="num" style="font-weight: 800; font-size: 12.5px; min-width: 44px; color: var(--go);">${paidPctTop.toFixed(1).replace(".", ",")}%</span>
+                </div>
+              </td>
+              <td class="num" style="font-weight: 800; color: var(--go);">${paidCount}</td>
+              <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(totalRevenue)}</td>
+              <td class="num">—</td>
+              <td><span class="drop-pill ${checkoutConvRate >= 15 ? "ok" : "mid"} num">Conv. IC: ${pctStr(paidCount, clickedIc)}</span></td>
+              <td class="num" style="font-size: 12.5px; color: var(--go); font-weight: 700;">Meta: &ge; 15% a 30%</td>
+            </tr>
+          `);
+
+          tbody.innerHTML = tableRows.join("");
+          tbody.querySelectorAll("tr[data-expandpage]").forEach((tr) => {
+            const p = parseInt(tr.dataset.expandpage, 10);
+            if (!p) return;
+            tr.onclick = () => {
+              expandedTablePages[p] = !expandedTablePages[p];
+              selectedInspectorPage = p;
+              renderAll();
+            };
+          });
+        }
+
+        /* ==========================================
+           4. VOZ DO CLIENTE + HORÁRIOS
+        =========================================== */
         const painCounts = {}, desireCounts = {}, barrierCounts = {}, zoneCounts = {};
         let ansPain = 0, ansGoals = 0, ansBar = 0, ansZone = 0;
         sessions.forEach((s) => {
           const a = s.answers || {};
-          if (a.dayImpact) { ansPain++; painCounts["imp_" + a.dayImpact] = (painCounts["imp_" + a.dayImpact] || 0) + 1; }
-          if (a.mindState) { painCounts["mind_" + a.mindState] = (painCounts["mind_" + a.mindState] || 0) + 1; }
+          if (a.dayImpact || a.mindState) ansPain++;
+          if (a.dayImpact) painCounts["imp_" + a.dayImpact] = (painCounts["imp_" + a.dayImpact] || 0) + 1;
+          if (a.mindState) painCounts["mind_" + a.mindState] = (painCounts["mind_" + a.mindState] || 0) + 1;
           if (Array.isArray(a.goals) && a.goals.length) { ansGoals++; a.goals.forEach((g) => { desireCounts[g] = (desireCounts[g] || 0) + 1; }); }
           if (Array.isArray(a.barriers) && a.barriers.length) { ansBar++; a.barriers.forEach((b) => { barrierCounts[b] = (barrierCounts[b] || 0) + 1; }); }
           if (Array.isArray(a.bodyZones) && a.bodyZones.length) { ansZone++; a.bodyZones.forEach((z) => { zoneCounts[z] = (zoneCounts[z] || 0) + 1; }); }
@@ -1407,61 +2457,162 @@
         Object.entries(LABELS.dayImpact).forEach(([k, v]) => { mergedPainLabels["imp_" + k] = v; });
         Object.entries(LABELS.mindState).forEach(([k, v]) => { mergedPainLabels["mind_" + k] = v; });
 
-        const topPains = renderRankList("painRank", painCounts, mergedPainLabels, Math.max(ansPain, 1), "pain");
-        const topDesires = renderRankList("desireRank", desireCounts, LABELS.goals, Math.max(ansGoals, 1), "green");
-        const topBarriers = renderRankList("barrierRank", barrierCounts, LABELS.barriers, Math.max(ansBar, 1), "");
-        renderRankList("zoneRank", zoneCounts, LABELS.zones, Math.max(ansZone, 1), "");
+        renderRankList("painRank", painCounts, mergedPainLabels, Math.max(ansPain, 1), "pain");
+        renderRankList("desireRank", desireCounts, LABELS.goals, Math.max(ansGoals, 1), "green");
+        renderRankList("barrierRank", barrierCounts, LABELS.barriers, Math.max(ansBar, 1), "");
+        renderRankList("zoneRank", zoneCounts, LABELS.bodyZones, Math.max(ansZone, 1), "");
 
-        const biggestDropObj = [...stepStats].filter((x) => x.page > 1).sort((a, b) => b.dropPct - a.dropPct)[0];
-        const topPainName = topPains[0] ? (mergedPainLabels[topPains[0][0]] || "") : "40 abas abertas";
-        const topDesireName = topDesires[0] ? (LABELS.goals[topDesires[0][0]] || "") : "Apagar rápido";
-        const topBarrierName = topBarriers[0] ? (LABELS.barriers[topBarriers[0][0]] || "") : "Zero paciência p/ meditação";
-
-        document.getElementById("copilotSection").innerHTML = `
-          <div class="diag-box bottleneck">
-            <h2>Diagnóstico Automático de Gargalo</h2>
-            <p>
-              ${biggestDropObj && total > 0
-                ? `A maior perda proporcional está em <strong>${biggestDropObj.name}</strong> (<strong class="num">-${biggestDropObj.dropPct.toFixed(1).replace(".", ",")}%</strong>, tempo médio <strong class="num">${biggestDropObj.avgSec.toFixed(1).replace(".", ",")}s</strong>).`
-                : `Sem sessões suficientes para apontar gargalo ainda.`}
-            </p>
-          </div>
-          <div class="diag-box creative">
-            <h2>Tese Campeã dos Compradores</h2>
-            <p>
-              Quem mais avança marca <strong>"${topPainName}"</strong> + objeção <strong>"${topBarrierName}"</strong> buscando <strong>"${topDesireName}"</strong>.
-            </p>
-          </div>
-        `;
-
-        /* Hourly Table */
         const buckets = [
-          { label: "Madrugada (00h às 05h)", match: (h) => h >= 0 && h < 5, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 },
-          { label: "Noite na Cama (21h às 23h59)", match: (h) => h >= 21 && h <= 23, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 },
-          { label: "Tarde (12h às 20h59)", match: (h) => h >= 12 && h < 21, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 },
-          { label: "Manhã Pós-Insônia (05h às 11h59)", match: (h) => h >= 5 && h < 12, v: 0, latSum: 0, ic: 0, paid: 0, rev: 0 }
+          { label: "Madrugada (00h às 05h)", match: (h) => h >= 0 && h < 5, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 },
+          { label: "Noite na Cama (21h às 23h59)", match: (h) => h >= 21 && h <= 23, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 },
+          { label: "Tarde (12h às 20h59)", match: (h) => h >= 12 && h < 21, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 },
+          { label: "Manhã Pós-Insônia (05h às 11h59)", match: (h) => h >= 5 && h < 12, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 }
         ];
         sessions.forEach((s) => {
           const h = typeof s.hour === "number" ? s.hour : 22;
           const b = buckets.find((x) => x.match(h)) || buckets[1];
           b.v++;
-          b.latSum += (s.answers?.latencyMin || 60);
+          if ((s.maxPage || 1) >= 2) b.st++;
+          if ((s.maxPage || 1) >= 28) b.of++;
           if (s.checkoutClicked) b.ic++;
           if (s.purchased) { b.paid++; b.rev += (s.purchaseValue || 47); }
         });
         document.getElementById("hourTableBody").innerHTML = buckets.map((b) => `
           <tr>
             <td style="font-weight: 700;">${b.label}</td>
-            <td class="num">${b.v}</td>
-            <td class="num">${b.v ? Math.round(b.latSum / b.v) + " min" : "—"}</td>
-            <td class="num">${pctStr(b.ic, b.v)} (${b.ic})</td>
-            <td class="num" style="font-weight: 800; color: var(--go);">${b.paid} (${pctStr(b.paid, b.v)})</td>
+            <td class="num" style="font-weight: 700;">${b.v}</td>
+            <td class="num">${pctStr(b.st, b.v)}</td>
+            <td class="num">${pctStr(b.of, b.st)} (${b.of})</td>
+            <td class="num">${b.ic} (${pctStr(b.ic, b.of)})</td>
+            <td class="num" style="font-weight: 800; color: var(--go);">${b.paid}</td>
             <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(b.rev)}</td>
           </tr>
         `).join("");
 
         /* ==========================================
-           RENDER ABA 2: UTM ATTRIBUTION EXPLORER
+           5. ABA 2: PLANILHA DE LEADS ETAPA A ETAPA (INLEAD)
+        =========================================== */
+        const q = leadSearchQuery.trim().toLowerCase();
+        const searchedLeads = q
+          ? sessions.filter((s) => {
+              const a = s.answers || {};
+              const hay = [
+                a.name, a.age, a.mindState, a.dayImpact,
+                s.utm_campaign, s.utm_medium, s.utm_content, s.id
+              ].join(" ").toLowerCase();
+              return hay.includes(q);
+            })
+          : sessions;
+
+        const matrixSlice = searchedLeads.slice(0, 120);
+        document.getElementById("leadsMatrixCount").textContent =
+          `Mostrando ${matrixSlice.length} de ${searchedLeads.length} leads`;
+
+        function stepCell(s, page, valText) {
+          const mp = s.maxPage || 1;
+          const dw = s.dwellByPage && s.dwellByPage[page] ? (s.dwellByPage[page] / 1000).toFixed(0) + "s" : "";
+          if (mp < page) return `<td class="cell-empty">—</td>`;
+          if (mp === page && page < 28) {
+            return `<td class="cell-exit" title="Abandonou na Tela ${page}">Saiu aqui ${dw ? "(" + dw + ")" : ""}</td>`;
+          }
+          return `<td class="cell-ans" title="${escapeHtml(valText || "Concluído")}">${escapeHtml(valText || "Clicou")}</td>`;
+        }
+
+        const matrixBody = document.getElementById("leadsMatrixBody");
+        if (!matrixSlice.length) {
+          matrixBody.innerHTML = `<tr><td colspan="19" style="text-align: center; padding: 26px; color: var(--ink-muted);">Nenhum lead encontrado para este filtro.</td></tr>`;
+        } else {
+          matrixBody.innerHTML = matrixSlice.map((s) => {
+            const a = s.answers || {};
+            const mp = s.maxPage || 1;
+            const dtStr = s.startedAt
+              ? new Date(s.startedAt).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+              : (typeof s.hour === "number" ? `${String(s.hour).padStart(2, "0")}h` : "—");
+
+            const statusBadge = s.purchased
+              ? `<span class="status-tag paid">PAGO ${moneyBRL(s.purchaseValue || 47)}</span>`
+              : s.checkoutClicked
+                ? `<span class="status-tag ic">Checkout</span>`
+                : mp >= 28
+                  ? `<span class="status-tag offer">Viu Oferta</span>`
+                  : `<span class="status-tag mid">Saiu T${String(mp).padStart(2, "0")}</span>`;
+
+            const markBtn = currentMode === "cloud" && !s.purchased
+              ? `<button type="button" class="mark-paid-btn" data-sid="${escapeHtml(s.id)}" style="margin-left: 6px; border: 1px solid var(--go-border); background: var(--go-tint); color: var(--go); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer;">+ Venda</button>`
+              : "";
+
+            const zonesTxt = Array.isArray(a.bodyZones) && a.bodyZones.length ? `${a.bodyZones.length} sinal(is)` : "";
+            const barTxt = Array.isArray(a.barriers) && a.barriers.length ? `${a.barriers.length} barreira(s)` : "";
+            const goalTxt = Array.isArray(a.goals) && a.goals.length ? `${a.goals.length} meta(s)` : "";
+            const calcTxt = mp > 18 ? `${a.latencyMin || 60}m→${a.desiredLatencyMin || 10}m (${a.hoursSlept || 5.5}h)` : "";
+            const offerDw = s.dwellByPage && s.dwellByPage[28] ? `${Math.round(s.dwellByPage[28] / 1000)}s na PV` : "Viu PV";
+
+            const offerTd = mp < 28
+              ? `<td class="cell-empty">—</td>`
+              : (!s.checkoutClicked ? `<td class="cell-exit">Leu e saiu (${offerDw})</td>` : `<td class="cell-pass">${offerDw}</td>`);
+
+            const icTd = s.purchased
+              ? `<td class="cell-pass">COMPROU (${moneyBRL(s.purchaseValue || 47)})</td>`
+              : s.checkoutClicked
+                ? `<td class="cell-ans" style="color: var(--brand); font-weight: 800;">Clicou Checkout</td>`
+                : `<td class="cell-empty">—</td>`;
+
+            return `
+              <tr>
+                <td class="sticky-lead">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                    <div>
+                      <div style="font-weight: 800; color: var(--ink);">${escapeHtml(a.name || "Visitante s/ nome")}</div>
+                      <div class="num" style="font-size: 12px; color: var(--ink-muted);">${dtStr}</div>
+                    </div>
+                    <div>${statusBadge}${markBtn}</div>
+                  </div>
+                </td>
+                ${mp === 1 ? `<td class="cell-exit">Saiu na Capa</td>` : `<td class="cell-pass">Iniciou</td>`}
+                ${stepCell(s, 2, a.age)}
+                ${stepCell(s, 3, SHORT_LABELS.mindState[a.mindState] || a.mindState)}
+                ${stepCell(s, 4, zonesTxt)}
+                ${stepCell(s, 7, a.name)}
+                ${stepCell(s, 8, SHORT_LABELS.dayImpact[a.dayImpact] || a.dayImpact)}
+                ${stepCell(s, 9, SHORT_LABELS.pastAttempts[a.pastAttempts] || a.pastAttempts)}
+                ${stepCell(s, 11, barTxt)}
+                ${stepCell(s, 13, goalTxt)}
+                ${stepCell(s, 14, SHORT_LABELS.wakeFrequency[a.wakeFrequency] || a.wakeFrequency)}
+                ${mp < 16 ? `<td class="cell-empty">—</td>` : (mp >= 16 && mp <= 18 ? `<td class="cell-exit">Saiu T${mp}</td>` : `<td class="cell-ans num">${escapeHtml(calcTxt)}</td>`)}
+                ${stepCell(s, 19, SHORT_LABELS.routine[a.routine] || a.routine)}
+                ${stepCell(s, 20, SHORT_LABELS.preBedHabit[a.preBedHabit] || a.preBedHabit)}
+                ${stepCell(s, 22, SHORT_LABELS.commitment[a.commitment] || a.commitment)}
+                ${stepCell(s, 23, SHORT_LABELS.firstResult[a.firstResult] || a.firstResult)}
+                ${offerTd}
+                ${icTd}
+                <td style="font-size: 12px; color: var(--ink-secondary);" title="${escapeHtml((s.utm_campaign || "direto") + " / " + (s.utm_medium || "") + " / " + (s.utm_content || ""))}">
+                  <strong>${escapeHtml(s.utm_content || "direto")}</strong> · ${escapeHtml(s.utm_campaign || "direto")}
+                </td>
+              </tr>
+            `;
+          }).join("");
+
+          matrixBody.querySelectorAll(".mark-paid-btn").forEach((btn) => {
+            btn.onclick = async () => {
+              const sid = btn.dataset.sid;
+              const valStr = window.prompt("Valor da venda aprovada na Hubla (R$):", "47");
+              if (!valStr) return;
+              const val = parseFloat(valStr.replace(",", ".")) || 47;
+              const pin = localStorage.getItem(PIN_STORAGE_KEY) || "";
+              btn.textContent = "...";
+              const resp = await fetch("/api/mark-sale", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "x-admin-pin": pin },
+                body: JSON.stringify({ sessionId: sid, purchased: true, value: val })
+              });
+              if (resp.ok) loadCloudData();
+              else alert("Não foi possível registrar a venda.");
+            };
+          });
+        }
+
+        /* ==========================================
+           6. ABA 3: EXPLORADOR DE UTMs & COMPRAS
         =========================================== */
         const dimHeaders = {
           utm_campaign: "Nome da Campanha (utm_campaign)",
@@ -1475,7 +2626,7 @@
         if (drillFilter) {
           drillBar.innerHTML = `
             <span class="drill-chip">
-              Filtrado por: ${drillFilter.value}
+              Filtrado por: ${escapeHtml(drillFilter.value)}
               <button type="button" id="clearDrillBtn" aria-label="Remover filtro">×</button>
             </span>
           `;
@@ -1494,8 +2645,8 @@
           const g = groups[key];
           g.rows.push(s);
           g.visits++;
-          if (s.maxPage >= 2) g.started++;
-          if (s.maxPage >= 28) g.offer++;
+          if ((s.maxPage || 1) >= 2) g.started++;
+          if ((s.maxPage || 1) >= 28) g.offer++;
           if (s.checkoutClicked) g.ic++;
           if (s.purchased) {
             g.paid++;
@@ -1505,20 +2656,25 @@
 
         const sortedUtms = Object.entries(groups).sort((a, b) => b[1].rev - a[1].rev || b[1].ic - a[1].ic || b[1].visits - a[1].visits);
         document.getElementById("utmExplorerBody").innerHTML = sortedUtms.length
-          ? sortedUtms.map(([name, g]) => `
-              <tr class="clickable-row" data-drillval="${name}">
-                <td style="font-weight: 800; color: var(--brand);">${name}</td>
-                <td class="num" style="font-weight: 700;">${g.visits}</td>
-                <td class="num">${pctStr(g.started, g.visits)}</td>
-                <td class="num">${pctStr(g.offer, g.visits)} (${g.offer})</td>
-                <td class="num" style="font-weight: 700;">${g.ic} (${pctStr(g.ic, g.visits)})</td>
-                <td class="num" style="font-weight: 800; color: var(--go);">${g.paid}</td>
-                <td class="num" style="font-weight: 700;">${pctStr(g.paid, g.visits)}</td>
-                <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(g.rev)}</td>
-                <td style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${getTopPainForGroup(g.rows)}</td>
-              </tr>
-            `).join("")
-          : `<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--ink-muted);">Nenhuma UTM registrada neste filtro.</td></tr>`;
+          ? sortedUtms.map(([name, g]) => {
+              const interPct = g.visits > 0 ? (g.started / g.visits) * 100 : 0;
+              return `
+                <tr class="clickable-row" data-drillval="${escapeHtml(name)}">
+                  <td style="font-weight: 800; color: var(--brand);">${escapeHtml(name)}</td>
+                  <td class="num" style="font-weight: 700;">${g.visits}</td>
+                  <td class="num">
+                    <span class="drop-pill ${interPct >= 70 ? "ok" : "high"}">${pctStr(g.started, g.visits)}</span>
+                  </td>
+                  <td class="num">${pctStr(g.offer, g.started)} (${g.offer})</td>
+                  <td class="num" style="font-weight: 700;">${g.ic} (${pctStr(g.ic, g.offer)})</td>
+                  <td class="num" style="font-weight: 800; color: var(--go);">${g.paid}</td>
+                  <td class="num" style="font-weight: 700;">${pctStr(g.paid, g.ic)}</td>
+                  <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(g.rev)}</td>
+                  <td style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${escapeHtml(getTopPainForGroup(g.rows))}</td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="9" style="text-align: center; padding: 22px; color: var(--ink-muted);">Nenhuma UTM encontrada neste filtro.</td></tr>`;
 
         document.querySelectorAll("#utmExplorerBody .clickable-row").forEach((tr) => {
           tr.onclick = () => {
@@ -1538,59 +2694,9 @@
             renderAll();
           };
         });
-
-        /* Individual Sessions Table */
-        const recent = sessions.slice(0, 50);
-        document.getElementById("sessionsTableBody").innerHTML = recent.length
-          ? recent.map((s) => {
-              const a = s.answers || {};
-              const dtStr = s.startedAt
-                ? new Date(s.startedAt).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
-                : (typeof s.hour === "number" ? `${String(s.hour).padStart(2, "0")}h` : "—");
-              const statusHtml = s.purchased
-                ? `<span class="status-tag paid">COMPROU · ${moneyBRL(s.purchaseValue || 47)}</span>`
-                : s.checkoutClicked
-                  ? `<span class="status-tag ic">Clicou Checkout</span>`
-                  : s.maxPage >= 28
-                    ? `<span class="status-tag offer">Viu Oferta (T28)</span>`
-                    : `<span class="status-tag mid">Parou na Tela ${String(s.maxPage).padStart(2, "0")}</span>`;
-              const markBtn = currentMode === "cloud" && !s.purchased
-                ? `<button type="button" class="mark-paid-btn" data-sid="${s.id}" style="margin-left: 8px; border: 1px solid var(--go-border); background: var(--go-tint); color: var(--go); font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; cursor: pointer;">+ Marcar Venda</button>`
-                : "";
-              return `
-                <tr>
-                  <td class="num" style="font-size: 12px; color: var(--ink-muted); white-space: nowrap;">${dtStr}</td>
-                  <td style="font-weight: 700;">${a.name || "Visitante s/ nome"}</td>
-                  <td style="font-size: 12.5px;">${s.utm_campaign || "direto"}</td>
-                  <td style="font-size: 12.5px;">${s.utm_medium || "—"}</td>
-                  <td style="font-weight: 600; font-size: 12.5px;">${s.utm_content || "direto"}</td>
-                  <td style="font-size: 12.5px;">${LABELS.dayImpact[a.dayImpact] || LABELS.mindState[a.mindState] || "—"}</td>
-                  <td style="white-space: nowrap;">${statusHtml}${markBtn}</td>
-                </tr>
-              `;
-            }).join("")
-          : `<tr><td colspan="7" style="color: var(--ink-muted);">Nenhuma sessão registrada neste modo (desbloqueie com seu PIN acima se estiver em Produção).</td></tr>`;
-
-        document.querySelectorAll(".mark-paid-btn").forEach((btn) => {
-          btn.onclick = async () => {
-            const sid = btn.dataset.sid;
-            const valStr = window.prompt("Valor da venda aprovada na Hubla (R$):", "47");
-            if (!valStr) return;
-            const val = parseFloat(valStr.replace(",", ".")) || 47;
-            const pin = localStorage.getItem(PIN_STORAGE_KEY) || "";
-            btn.textContent = "Salvando...";
-            const resp = await fetch("/api/mark-sale", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "x-admin-pin": pin },
-              body: JSON.stringify({ sessionId: sid, purchased: true, value: val })
-            });
-            if (resp.ok) loadCloudData();
-            else alert("Erro ao salvar venda.");
-          };
-        });
       }
 
-      /* Navigation & Controls */
+      /* Listeners de Navegação e Filtros */
       document.querySelectorAll(".main-tab-btn").forEach((btn) => {
         btn.onclick = () => {
           currentMainTab = btn.dataset.maintab;
@@ -1598,6 +2704,38 @@
           btn.classList.add("active");
           renderAll();
         };
+      });
+
+      document.querySelectorAll("[data-stepview]").forEach((btn) => {
+        btn.onclick = () => {
+          stepViewMode = btn.dataset.stepview;
+          document.querySelectorAll("[data-stepview]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll("[data-metricmode]").forEach((btn) => {
+        btn.onclick = () => {
+          metricMode = btn.dataset.metricmode;
+          document.querySelectorAll("[data-metricmode]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll("[data-pctbase]").forEach((btn) => {
+        btn.onclick = () => {
+          pctBaseMode = btn.dataset.pctbase;
+          document.querySelectorAll("[data-pctbase]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAll();
+        };
+      });
+
+      document.getElementById("leadSearchInput").addEventListener("input", (ev) => {
+        leadSearchQuery = ev.target.value || "";
+        renderAll();
       });
 
       document.querySelectorAll(".subtab-btn").forEach((btn) => {
@@ -1671,29 +2809,43 @@
 
       document.getElementById("exportCsvBtn").onclick = () => {
         const rows = getFilteredSessions();
-        const header = ["id", "nome", "idade", "utm_campaign", "utm_medium", "utm_content", "utm_term", "hora", "tela_maxima", "checkout_ic", "comprou_hubla", "valor_pago", "minutos_cama", "dor_dia", "mente_cama", "barreiras", "desejos"];
+        const header = [
+          "id", "data_hora", "nome", "tela_maxima", "clicou_checkout", "comprou_hubla", "valor_pago",
+          "p1_idade", "p2_cabeca", "p3_corpo", "p5_dor_dia", "p6_tentativas", "p7_barreiras", "p8_desejos",
+          "p9_madrugada", "p10_min_cama", "p11_horas_sono", "p12_meta_min", "p13_rotina", "p14_pre_sono",
+          "p15_pacto", "p16_primeiro_resultado", "utm_campaign", "utm_medium", "utm_content", "utm_term"
+        ];
         const csv = [
           header.join(","),
           ...rows.map((s) => {
             const a = s.answers || {};
             return [
               s.id,
+              `"${s.startedAt || ""}"`,
               `"${(a.name || "").replace(/"/g, '""')}"`,
-              a.age || "",
-              `"${s.utm_campaign || "direto"}"`,
-              `"${s.utm_medium || ""}"`,
-              `"${s.utm_content || "direto"}"`,
-              `"${s.utm_term || ""}"`,
-              s.hour ?? "",
               s.maxPage || 1,
               s.checkoutClicked ? "SIM" : "NAO",
               s.purchased ? "SIM" : "NAO",
               s.purchaseValue || 0,
-              a.latencyMin || "",
-              a.dayImpact || "",
+              a.age || "",
               a.mindState || "",
+              `"${(a.bodyZones || []).join(";")}"`,
+              a.dayImpact || "",
+              a.pastAttempts || "",
               `"${(a.barriers || []).join(";")}"`,
-              `"${(a.goals || []).join(";")}"`
+              `"${(a.goals || []).join(";")}"`,
+              a.wakeFrequency || "",
+              a.latencyMin ?? "",
+              a.hoursSlept ?? "",
+              a.desiredLatencyMin ?? "",
+              a.routine || "",
+              a.preBedHabit || "",
+              a.commitment || "",
+              a.firstResult || "",
+              `"${s.utm_campaign || "direto"}"`,
+              `"${s.utm_medium || ""}"`,
+              `"${s.utm_content || "direto"}"`,
+              `"${s.utm_term || ""}"`
             ].join(",");
           })
         ].join("\n");
@@ -1702,7 +2854,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `nervo-vago-utms-vendas-${currentMode}.csv`;
+        link.download = `analytics-nervo-vago-${currentMode}.csv`;
         link.click();
         URL.revokeObjectURL(url);
       };

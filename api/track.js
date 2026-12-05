@@ -12,7 +12,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    const rawBody = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : req.body;
+    const body = typeof rawBody === "string" ? JSON.parse(rawBody || "{}") : rawBody || {};
     if (!body.id) {
       return res.status(400).json({ error: "Missing session id" });
     }

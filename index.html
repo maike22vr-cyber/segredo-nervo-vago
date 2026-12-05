@@ -1156,7 +1156,7 @@
       let lastPageEnterTs = Date.now();
       let checkoutClicked = false;
 
-      function syncTelemetry(forceCheckout) {
+      function syncTelemetry(forceCheckout, useBeacon) {
         try {
           if (forceCheckout) checkoutClicked = true;
           const now = Date.now();
@@ -1211,7 +1211,7 @@
 
           /* Envia para /api/track (Vercel -> Supabase) sem bloquear a tela */
           const bodyStr = JSON.stringify({ ...payload, fbclid: sessionUtms.fbclid });
-          if (forceCheckout && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+          if ((forceCheckout || useBeacon) && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
             const blob = new Blob([bodyStr], { type: "application/json" });
             navigator.sendBeacon("/api/track", blob);
           } else {
@@ -1224,7 +1224,10 @@
           }
         } catch (e) {}
       }
-      window.addEventListener("beforeunload", () => syncTelemetry(false));
+      window.addEventListener("pagehide", () => syncTelemetry(false, true));
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") syncTelemetry(false, true);
+      });
 
       function buildCheckoutUrl() {
         try {
@@ -1278,7 +1281,7 @@
 
       function selectSingle(key, val) {
         state[key] = val;
-        render();
+        render(true);
         const t = setTimeout(goNext, 260);
         activeTimers.push(t);
       }
@@ -1288,7 +1291,7 @@
         const idx = arr.indexOf(val);
         if (idx >= 0) arr.splice(idx, 1);
         else arr.push(val);
-        render();
+        render(true);
       }
 
       const ZONE_LABELS = {
@@ -1337,7 +1340,7 @@
         return "Latência elevada por hiperatividade mental ao deitar";
       }
 
-      function render() {
+      function render(skipSync) {
         clearTimers();
         const header = document.getElementById("quizHeader");
         const stage = document.getElementById("stage");
@@ -1352,12 +1355,15 @@
           counter.textContent = (state.page - 1) + "/26";
         }
         stage.scrollTop = 0;
-        syncTelemetry(false);
+        if (!skipSync) syncTelemetry(false, false);
 
         try {
           if (typeof window.fbq === "function") {
-            if (state.page === 2) window.fbq("trackCustom", "QuizStart");
-            if (state.page === 28) window.fbq("track", "ViewContent", { content_name: "Oferta Segredo Nervo Vago" });
+            if (state.page === 2 && !skipSync) window.fbq("trackCustom", "QuizStart");
+            if (state.page === 28 && !skipSync) window.fbq("track", "ViewContent", { content_name: "Oferta Segredo Nervo Vago" });
+          }
+          if (typeof window.clarity === "function" && !skipSync) {
+            window.clarity("set", "quiz_etapa", "Tela_" + String(state.page).padStart(2, "0"));
           }
         } catch (e) {}
 
