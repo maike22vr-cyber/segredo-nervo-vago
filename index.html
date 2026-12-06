@@ -1081,7 +1081,7 @@
           </span>
           <span id="headerBrandTitle">Diagnóstico do Sono</span>
         </div>
-        <span class="step-counter" id="stepCounter">1/15</span>
+        <span style="width: 36px; display: inline-block;" aria-hidden="true"></span>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
@@ -2731,7 +2731,6 @@
         const header = document.getElementById("quizHeader");
         const stage = document.getElementById("stage");
         const fill = document.getElementById("progressFill");
-        const counter = document.getElementById("stepCounter");
 
         const isOfferScreen = state.page === TOTAL_PAGES;
         const showHeader = vMeta.hasCover
@@ -2743,10 +2742,10 @@
 
         if (showHeader) {
           const stepIdx = vMeta.hasCover ? state.page - 1 : state.page;
-          const stepTotal = vMeta.hasCover ? TOTAL_PAGES - 2 : TOTAL_PAGES - 1;
-          const pct = Math.min(98, Math.max(10, Math.round((stepIdx / Math.max(1, stepTotal)) * 100)));
+          const stepTotal = Math.max(1, vMeta.hasCover ? TOTAL_PAGES - 2 : TOTAL_PAGES - 1);
+          const ratio = Math.min(1, Math.max(0, stepIdx / stepTotal));
+          const pct = Math.min(96, Math.max(20, Math.round(16 + Math.pow(ratio, 0.68) * 80)));
           fill.style.width = pct + "%";
-          counter.textContent = stepIdx + "/" + stepTotal;
         }
 
         stage.scrollTop = 0;
