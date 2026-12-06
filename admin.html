@@ -1051,7 +1051,7 @@
         <div class="cohort-pills">
           <span style="font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-right: 4px;">Isolar Versão:</span>
           <button type="button" class="cohort-pill active-var" data-varfilter="ALL">Todas as Versões</button>
-          <button type="button" class="cohort-pill" data-varfilter="A">A · Nervo Vago</button>
+          <button type="button" class="cohort-pill" data-varfilter="A">A · Original 28 Telas</button>
           <button type="button" class="cohort-pill" data-varfilter="B">B · Segredo do Cortisol</button>
           <button type="button" class="cohort-pill" data-varfilter="C">C · Zero Capa SPIN</button>
           <button type="button" class="cohort-pill" data-varfilter="D">D · Experimento Prático</button>
@@ -1129,10 +1129,10 @@
 
         <!-- Presets Rápidos de Isolamento Científico -->
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-          <button type="button" class="action-btn light preset-ab-btn" data-preset="50,50,0,0,0">Duelo 1: Nervo Vago (50%) vs. Cortisol (50%)</button>
-          <button type="button" class="action-btn light preset-ab-btn" data-preset="0,50,50,0,0">Duelo 2: Cortisol Capa (50%) vs. Zero Capa SPIN (50%)</button>
-          <button type="button" class="action-btn light preset-ab-btn" data-preset="0,50,0,50,0">Duelo 3: Cortisol (50%) vs. Experimento Prático (50%)</button>
-          <button type="button" class="action-btn light preset-ab-btn" data-preset="25,25,25,25,0">Arena 4 Vias (25% A / B / C / D)</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="70,30,0,0,0">Duelo Atual: Original 28 Telas (70%) vs. Cortisol (30%)</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="50,50,0,0,0">50% Original 28T vs. 50% Cortisol</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="0,50,50,0,0">Cortisol Capa (50%) vs. Zero Capa SPIN (50%)</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="0,50,0,50,0">Cortisol (50%) vs. Experimento Prático (50%)</button>
           <button type="button" class="action-btn light preset-ab-btn" data-preset="0,100,0,0,0">100% no Segredo do Cortisol (B)</button>
         </div>
 
@@ -1390,17 +1390,17 @@
       const VARIANT_CATALOG = {
         A: {
           id: "A",
-          name: "Quiz A · Segredo do Nervo Vago",
-          short: "A · Nervo Vago",
-          thesis: "Capa Clara + 16 telas (Controle: Mecanismo Nervo Vago)",
+          name: "Quiz A · Original Completo (28 Telas + Nova Capa)",
+          short: "A · Original 28T",
+          thesis: "Versão completa de 28 telas do Segredo do Nervo Vago com a nova Capa Clara (70% do tráfego)",
           path: "/nervo-vago",
-          totalSteps: 16
+          totalSteps: 28
         },
         B: {
           id: "B",
           name: "Quiz B · Segredo do Cortisol",
           short: "B · Segredo Cortisol",
-          thesis: "Capa Clara + 16 telas espelhadas (Isola palavra 'Cortisol Noturno')",
+          thesis: "Capa Clara + 16 telas sem contador (30% do tráfego — testa narrativa 'Cortisol Noturno')",
           path: "/cortisol",
           totalSteps: 16
         },
@@ -1408,7 +1408,7 @@
           id: "C",
           name: "Quiz C · Zero Capa + SPIN Rápido",
           short: "C · Zero Capa SPIN",
-          thesis: "Sem Capa (Pergunta 1 na lata) + Cortisol SPIN em 11 telas (45s)",
+          thesis: "Sem Capa (Pergunta 1 na lata) + Cortisol SPIN em 11 telas (Inativo — 0%)",
           path: "/sem-capa",
           totalSteps: 11
         },
@@ -1416,7 +1416,7 @@
           id: "D",
           name: "Quiz D · Experimento Prático Ao Vivo",
           short: "D · Experimento 60s",
-          thesis: "Modelo Teacher Poli: Elefante Rosa + Suspiro 14s + Armadilha Contagem (12 telas)",
+          thesis: "Modelo Teacher Poli: Elefante Rosa + Suspiro 14s + Armadilha Contagem (Inativo — 0%)",
           path: "/experimento",
           totalSteps: 12
         },
@@ -1424,13 +1424,44 @@
           id: "E",
           name: "Quiz E · Passarela Express (15s)",
           short: "E · Express R$ 47",
-          thesis: "3 cliques ultrarrápidos p/ criativos que já mostram o preço R$ 47 (5 telas)",
+          thesis: "3 cliques ultrarrápidos p/ criativos que já mostram o preço R$ 47 (Inativo — 0%)",
           path: "/express",
           totalSteps: 5
         }
       };
 
       /* Mapa de Etapas por Variante para o Gráfico de Colunas */
+      const STEPS_ORIGINAL_28 = [
+        { page: 1, isQuestion: false, isKeyMilestone: true, code: "Capa", short: "Nova Capa", title: "Tela 01 · Nova Capa Clara (Segredo do Nervo Vago)", kind: "capa", answerKey: null, idealSec: [2.5, 16], hint: "Meta: mais de 70% clicarem para iniciar a Pergunta 1." },
+        { page: 2, isQuestion: true, code: "P1", short: "Idade", title: "Pergunta 01 · Faixa de Idade", kind: "single", answerKey: "age", idealSec: [1.8, 10], hint: "Pergunta rápida de 1 toque." },
+        { page: 3, isQuestion: true, code: "P2", short: "Cabeça", title: "Pergunta 02 · Cabeça ao apagar a luz (4 fotos)", kind: "single", answerKey: "mindState", idealSec: [2, 12], hint: "Identificação visual imediata com a cena da cama." },
+        { page: 4, isQuestion: true, code: "P3", short: "Corpo", title: "Pergunta 03 · Sinais físicos no corpo (Multi)", kind: "multi", answerKey: "bodyZones", idealSec: [3, 16], hint: "Múltipla escolha com ilustração lateral." },
+        { page: 5, isQuestion: false, code: "T05", short: "Estatística", title: "Tela 05 · Estatística por Faixa Etária", kind: "info", answerKey: null, idealSec: [2.5, 12], hint: "Normaliza o sintoma na faixa etária do lead." },
+        { page: 6, isQuestion: false, code: "T06", short: "Stanford", title: "Tela 06 · Estudo Stanford (PubMed)", kind: "info", answerKey: null, idealSec: [3, 18], hint: "Validação científica do mecanismo de 5 minutos." },
+        { page: 7, isQuestion: true, code: "P4", short: "Nome", title: "Pergunta 04 · Primeiro Nome (c/ botão Pular)", kind: "input", answerKey: "name", idealSec: [2.5, 16], hint: "Personaliza o diagnóstico sem pedir e-mail/telefone." },
+        { page: 8, isQuestion: true, code: "P5", short: "Dor Dia", title: "Pergunta 05 · Onde cobra o preço no dia seguinte?", kind: "single", answerKey: "dayImpact", idealSec: [2, 12], hint: "Implicação diurna (foco, irritação, ansiedade)." },
+        { page: 9, isQuestion: true, code: "P6", short: "Tentou", title: "Pergunta 06 · O que já tentou usar antes?", kind: "single", answerKey: "pastAttempts", idealSec: [2, 12], hint: "Desqualifica melatonina, chás e meditação lenta." },
+        { page: 10, isQuestion: false, code: "T10", short: "Biologia", title: "Tela 10 · Biologia vs. Força de Vontade", kind: "info", answerKey: null, idealSec: [2.5, 14], hint: "Tira a culpa do lead e explica a trava fisiológica." },
+        { page: 11, isQuestion: true, code: "P7", short: "Barreiras", title: "Pergunta 07 · O que impede de desligar hoje? (Multi)", kind: "multi", answerKey: "barriers", idealSec: [3, 16], hint: "Mapeia objeções reais do lead." },
+        { page: 12, isQuestion: false, code: "T12", short: "R$ 350/mês", title: "Tela 12 · Contraste Gominhas R$ 350 vs. Freio Vagal", kind: "info", answerKey: null, idealSec: [2.5, 14], hint: "Ancoragem de economia financeira antes da oferta." },
+        { page: 13, isQuestion: true, code: "P8", short: "Conquistas", title: "Pergunta 08 · O que mais quer conquistar? (Multi)", kind: "multi", answerKey: "goals", idealSec: [3, 15], hint: "Desejos futuros do lead ao acordar descansado." },
+        { page: 14, isQuestion: true, code: "P9", short: "3h Manhã", title: "Pergunta 09 · Acorda entre 2h e 4h da manhã?", kind: "single", answerKey: "wakeFrequency", idealSec: [2, 11], hint: "Ancora o valor do Bônus SOS 3h da Manhã." },
+        { page: 15, isQuestion: false, code: "T15", short: "4 Passos", title: "Tela 15 · Como age na cama em 4 passos", kind: "info", answerKey: null, idealSec: [3, 16], hint: "Mostra simplicidade de dar play no escuro." },
+        { page: 16, isQuestion: true, code: "P10", short: "Min. Cama", title: "Pergunta 10 · Minutos rolando na cama", kind: "stepper", answerKey: "latencyMin", idealSec: [2.5, 14], hint: "Input interativo de minutos perdidos por noite." },
+        { page: 17, isQuestion: true, code: "P11", short: "Horas Sono", title: "Pergunta 11 · Horas dormidas por noite", kind: "stepper", answerKey: "hoursSlept", idealSec: [2, 12], hint: "Calcula déficit semanal de sono." },
+        { page: 18, isQuestion: true, code: "P12", short: "Meta Min.", title: "Pergunta 12 · Em quantos minutos gostaria de apagar?", kind: "stepper", answerKey: "desiredLatencyMin", idealSec: [2, 12], hint: "Define meta personalizada de desligamento." },
+        { page: 19, isQuestion: true, code: "P13", short: "Rotina", title: "Pergunta 13 · Como é sua rotina durante o dia?", kind: "single", answerKey: "routine", idealSec: [2, 12], hint: "Contextualiza o nível de estímulo diário." },
+        { page: 20, isQuestion: true, code: "P14", short: "30m Antes", title: "Pergunta 14 · Últimos 30 minutos antes de dormir", kind: "single", answerKey: "preBedHabit", idealSec: [2, 12], hint: "Identifica hábito pré-cama." },
+        { page: 21, isQuestion: false, code: "T21", short: "Gráfico 7D", title: "Tela 21 · Curva de Queda em 7 Noites", kind: "info", answerKey: null, idealSec: [3, 15], hint: "Projeção visual personalizada." },
+        { page: 22, isQuestion: true, code: "P15", short: "Pacto 7D", title: "Pergunta 15 · Compromisso de 7 noites", kind: "single", answerKey: "commitment", idealSec: [2, 11], hint: "Micro-compromisso antes do diagnóstico." },
+        { page: 23, isQuestion: true, code: "P16", short: "1º Ganho", title: "Pergunta 16 · Primeiro resultado esperado amanhã", kind: "single", answerKey: "firstResult", idealSec: [2, 11], hint: "Última pergunta antes da análise." },
+        { page: 24, isQuestion: false, code: "T24", short: "Loading 1", title: "Tela 24 · Analisando Perfil Noturno", kind: "loading", answerKey: null, idealSec: [3.5, 6], hint: "Primeira tela de consolidação." },
+        { page: 25, isQuestion: false, code: "T25", short: "Laudo", title: "Tela 25 · Resultado do Índice de Alerta Noturno", kind: "info", answerKey: null, idealSec: [4, 22], hint: "Entrega nota de alerta e recomendação inicial." },
+        { page: 26, isQuestion: false, code: "T26", short: "Provas", title: "Tela 26 · Mural de Relatos Reais", kind: "info", answerKey: null, idealSec: [3, 18], hint: "Prova social antes de calibrar áudios." },
+        { page: 27, isQuestion: false, code: "T27", short: "Loading 2", title: "Tela 27 · Calibrando Sequência de 4 Áudios", kind: "loading", answerKey: null, idealSec: [3.5, 6], hint: "Prepara liberação da oferta personalizada." },
+        { page: 28, isQuestion: false, isKeyMilestone: true, code: "Oferta", short: "PV R$ 47", title: "Tela 28 · Oferta Completa Personalizada R$ 47", kind: "offer", answerKey: null, idealSec: [12, 95], hint: "Meta: acima de 15% clicarem no Checkout da Hubla." }
+      ];
+
       function buildStepsAB(isCortisol) {
         const m = isCortisol ? "Cortisol" : "Nervo Vago";
         return [
@@ -1454,7 +1485,7 @@
       }
 
       const VARIANT_STEPS = {
-        A: buildStepsAB(false),
+        A: STEPS_ORIGINAL_28,
         B: buildStepsAB(true),
         C: [
           { page: 1, isQuestion: true, isKeyMilestone: true, code: "P1", short: "Cabeça (1ª)", title: "Pergunta 01 (Sem Capa) · Cabeça não cala a boca?", kind: "single", answerKey: "mindState", idealSec: [2, 14], hint: "Abertura direta na Pergunta 1 para puxar Taxa de Interação acima de 70%." },
@@ -1549,6 +1580,24 @@
         countingTrap: {
           acordado: "Contar segundos mantém acordado",
           perco: "Se perde na conta e volta a pensar"
+        },
+        goals: {
+          rapido: "Apagar em poucos minutos",
+          direto: "Dormir a noite inteira sem acordar",
+          energia: "Acordar renovado e produtivo",
+          natural: "Dormir sem depender de remédios"
+        },
+        preBedHabit: {
+          celular: "Celular / vídeos até o olho arder",
+          tv: "TV / streaming ligado no quarto",
+          trabalho: "Trabalho ou estudos até deitar",
+          direto: "Apaga tudo, mas a mente dispara"
+        },
+        firstResult: {
+          apagar: "Apagar rápido sem pensar no amanhã",
+          "3am": "Voltar a dormir rápido às 3h",
+          acordar: "Acordar leve e sem névoa mental",
+          natural: "Sentir sono natural sem química"
         }
       };
 
@@ -1568,11 +1617,11 @@
         const pick = (arr) => arr[Math.floor(rand() * arr.length)];
         const names = ["Mariana", "Carlos", "Fernanda", "Rafael", "Juliana", "Rodrigo", "Patrícia", "Lucas", "Camila", "Bruno", "Aline", "Thiago"];
         const variantProfiles = [
-          { v: "A", count: 90, total: 16, startRate: 0.64, midRet: 0.72, icRate: 0.21, convRate: 0.24, camp: "01_CBO_TESTE_TESES", cr: "criativo_04_notas_40_abas" },
-          { v: "B", count: 95, total: 16, startRate: 0.78, midRet: 0.77, icRate: 0.26, convRate: 0.29, camp: "01_CBO_TESTE_TESES", cr: "criativo_cortisol_3h" },
-          { v: "C", count: 75, total: 11, startRate: 0.84, midRet: 0.81, icRate: 0.24, convRate: 0.27, camp: "02_ABO_CORTISOL_SPIN", cr: "nativo_02_texto_puro_quando" },
-          { v: "D", count: 65, total: 12, startRate: 0.81, midRet: 0.74, icRate: 0.33, convRate: 0.35, camp: "02_ABO_EXPERIMENTO", cr: "criativo_02_stanford_5min" },
-          { v: "E", count: 35, total: 5, startRate: 0.88, midRet: 0.90, icRate: 0.31, convRate: 0.28, camp: "03_CRIATIVOS_PRECO_R47", cr: "nativo_01_stories_tarjas_pretas" }
+          { v: "A", count: 140, total: 28, startRate: 0.71, midRet: 0.66, icRate: 0.22, convRate: 0.25, camp: "01_CBO_ORIGINAL_VS_CORTISOL", cr: "criativo_04_notas_40_abas" },
+          { v: "B", count: 60, total: 16, startRate: 0.78, midRet: 0.77, icRate: 0.26, convRate: 0.29, camp: "01_CBO_ORIGINAL_VS_CORTISOL", cr: "criativo_cortisol_3h" },
+          { v: "C", count: 0, total: 11, startRate: 0.84, midRet: 0.81, icRate: 0.24, convRate: 0.27, camp: "02_ABO_CORTISOL_SPIN", cr: "nativo_02_texto_puro_quando" },
+          { v: "D", count: 0, total: 12, startRate: 0.81, midRet: 0.74, icRate: 0.33, convRate: 0.35, camp: "02_ABO_EXPERIMENTO", cr: "criativo_02_stanford_5min" },
+          { v: "E", count: 0, total: 5, startRate: 0.88, midRet: 0.90, icRate: 0.31, convRate: 0.28, camp: "03_CRIATIVOS_PRECO_R47", cr: "nativo_01_stories_tarjas_pretas" }
         ];
 
         const out = [];
@@ -1650,7 +1699,7 @@
       let leadSearchQuery = "";
       let currentUtmDim = "utm_campaign";
       let drillFilter = null;
-      let liveWeights = { A: 50, B: 50, C: 0, D: 0, E: 0 };
+      let liveWeights = { A: 70, B: 30, C: 0, D: 0, E: 0 };
 
       const whSpan = document.getElementById("hublaWebhookUrl");
       if (whSpan && window.location.origin.startsWith("http")) {
@@ -1920,7 +1969,14 @@
             if ((s.maxPage || 1) > meta.page && val !== undefined) {
               respondents++;
               const n = Number(val);
-              const b = n <= 35 ? "Até 35 min na cama" : n <= 65 ? "40 a 65 min na cama" : "Mais de 70 min na cama";
+              let b = "";
+              if (key === "hoursSlept") {
+                b = n <= 5 ? "Até 5h por noite" : n <= 6.5 ? "5,5h a 6,5h por noite" : "7h ou mais por noite";
+              } else if (key === "desiredLatencyMin") {
+                b = n <= 10 ? "Meta até 10 min" : n <= 20 ? "Meta 15 a 20 min" : "Meta acima de 20 min";
+              } else {
+                b = n <= 35 ? "Até 35 min na cama" : n <= 65 ? "40 a 65 min na cama" : "Mais de 70 min na cama";
+              }
               counts[b] = (counts[b] || 0) + 1;
             }
           } else if (val) {

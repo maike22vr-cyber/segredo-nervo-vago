@@ -1,7 +1,7 @@
 import { getSupabaseConfig, getExpectedAdminPin } from "./_supabase.js";
 
-const CONFIG_SESSION_ID = "__ab_router_config__";
-const DEFAULT_WEIGHTS = { A: 50, B: 50, C: 0, D: 0, E: 0 };
+const CONFIG_SESSION_ID = "__ab_router_config_v3__";
+const DEFAULT_WEIGHTS = { A: 70, B: 30, C: 0, D: 0, E: 0 };
 
 function normalizeWeights(raw) {
   const keys = ["A", "B", "C", "D", "E"];
