@@ -1,11 +1,11 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/nervo-vago", "destination": "/index.html?v=A" },
-    { "source": "/cortisol", "destination": "/index.html?v=B" },
-    { "source": "/sem-capa", "destination": "/index.html?v=C" },
-    { "source": "/experimento", "destination": "/index.html?v=D" },
-    { "source": "/express", "destination": "/index.html?v=E" },
+    { "source": "/nervo-vago", "destination": "/index.html" },
+    { "source": "/cortisol", "destination": "/index.html" },
+    { "source": "/sem-capa", "destination": "/index.html" },
+    { "source": "/experimento", "destination": "/index.html" },
+    { "source": "/express", "destination": "/index.html" },
     { "source": "/quiz", "destination": "/index.html" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/admin-vago", "destination": "/admin.html" }
