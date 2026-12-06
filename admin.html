@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analytics de Quiz &amp; UTMs — Segredo do Nervo Vago</title>
+  <title>Analytics &amp; Arena A/B/C/D — Protocolo Sono Perfeito</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -77,7 +77,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Sticky Topbar */
     .topbar {
       background: var(--night);
       color: #ffffff;
@@ -118,7 +117,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .toolbar-controls {
@@ -131,7 +129,7 @@
     .seg-group {
       display: inline-flex;
       background: var(--night-2);
-      padding: 3px;
+      padding: 4px;
       border-radius: 10px;
       border: 1px solid rgba(213, 222, 237, 0.18);
     }
@@ -142,7 +140,7 @@
       color: #cdd8f0;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
@@ -182,6 +180,18 @@
       background: #136325;
     }
 
+    .action-btn.light {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .action-btn.light:hover {
+      background: var(--brand-tint);
+      border-color: var(--brand-border);
+      color: var(--brand);
+    }
+
     /* Main Navigation Tabs */
     .main-tabs {
       max-width: 1380px;
@@ -219,7 +229,6 @@
       border-bottom-color: #ffd84a;
     }
 
-    /* Main Container */
     .wrap {
       max-width: 1380px;
       margin: 0 auto;
@@ -229,18 +238,24 @@
       gap: 20px;
     }
 
-    /* Filter Bar */
+    /* Dual Filter Bar (Variant + Cohort) */
     .filter-strip {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: var(--shadow);
+      gap: 10px;
     }
 
     .cohort-pills {
@@ -266,6 +281,12 @@
       background: var(--brand);
       border-color: var(--brand);
       color: #ffffff;
+    }
+
+    .cohort-pill.active-var {
+      background: var(--night);
+      border-color: var(--night);
+      color: #ffd84a;
     }
 
     .cohort-pill.active-paid {
@@ -388,7 +409,7 @@
       font-size: 13px;
       color: var(--ink-muted);
       margin-top: 3px;
-      max-width: 72ch;
+      max-width: 74ch;
     }
 
     .inline-switch-row {
@@ -401,7 +422,7 @@
     .ui-switch {
       display: inline-flex;
       background: var(--surface-subtle);
-      padding: 3px;
+      padding: 4px;
       border-radius: 10px;
       border: 1px solid var(--border);
     }
@@ -415,7 +436,6 @@
       padding: 6px 11px;
       border-radius: 7px;
       cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
     }
 
     .ui-switch button.active {
@@ -423,7 +443,44 @@
       color: #ffffff;
     }
 
-    /* Visual Step-by-Step Column Chart */
+    /* A/B/C/D/E Router Control Grid */
+    .ab-weights-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .ab-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ab-card.active-split {
+      background: var(--brand-tint);
+      border-color: var(--brand-border);
+    }
+
+    .weight-input {
+      width: 78px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    /* Visual Step Chart */
     .chart-legend {
       display: flex;
       flex-wrap: wrap;
@@ -482,7 +539,6 @@
       padding: 6px 4px;
       border-radius: 10px;
       transition: background-color 0.14s ease;
-      position: relative;
     }
 
     .vcol:hover,
@@ -544,21 +600,10 @@
       transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .vcol-fill.healthy {
-      background: var(--brand);
-    }
-
-    .vcol-fill.warn {
-      background: #c56a00;
-    }
-
-    .vcol-fill.leak {
-      background: var(--pain);
-    }
-
-    .vcol-fill.goal {
-      background: var(--go);
-    }
+    .vcol-fill.healthy { background: var(--brand); }
+    .vcol-fill.warn { background: #c56a00; }
+    .vcol-fill.leak { background: var(--pain); }
+    .vcol-fill.goal { background: var(--go); }
 
     .vcol-code {
       font-family: var(--font-display);
@@ -575,12 +620,11 @@
       color: var(--ink-secondary);
       text-align: center;
       line-height: 1.25;
-      max-width: 76px;
+      max-width: 82px;
       min-height: 30px;
       overflow: hidden;
     }
 
-    /* Selected Question / Step Inspector Box */
     .step-inspector {
       margin-top: 16px;
       background: var(--surface-muted);
@@ -622,7 +666,7 @@
       margin-top: 2px;
     }
 
-    /* Automatic Funnel Rules Audit Table */
+    /* Tables */
     .audit-table,
     .funnel-table,
     .data-table,
@@ -688,13 +732,8 @@
       background: var(--brand);
     }
 
-    .bar-fill.leak {
-      background: var(--pain);
-    }
-
-    .bar-fill.offer {
-      background: var(--go);
-    }
+    .bar-fill.leak { background: var(--pain); }
+    .bar-fill.offer { background: var(--go); }
 
     .drop-pill {
       display: inline-flex;
@@ -725,7 +764,6 @@
       border: 1px solid var(--go-border);
     }
 
-    /* VoC Rankings */
     .voc-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -772,15 +810,10 @@
       background: var(--brand);
     }
 
-    .rank-bar.green {
-      background: var(--go);
-    }
+    .rank-bar.green { background: var(--go); }
+    .rank-bar.pain { background: var(--pain); }
 
-    .rank-bar.pain {
-      background: var(--pain);
-    }
-
-    /* Inlead-Style Lead-by-Lead Horizontal Matrix */
+    /* Leads Matrix */
     .leads-search-bar {
       display: flex;
       align-items: center;
@@ -821,7 +854,7 @@
       background: var(--surface);
       z-index: 4;
       box-shadow: 2px 0 6px rgba(15, 23, 42, 0.05);
-      max-width: 230px;
+      max-width: 255px;
     }
 
     .leads-matrix th.sticky-lead {
@@ -835,21 +868,11 @@
       font-weight: 700;
     }
 
-    .cell-ans {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .cell-ans { color: var(--ink); font-weight: 600; }
+    .cell-pass { color: var(--go); font-weight: 700; }
+    .cell-empty { color: #9aa6bf; }
 
-    .cell-pass {
-      color: var(--go);
-      font-weight: 700;
-    }
-
-    .cell-empty {
-      color: #9aa6bf;
-    }
-
-    /* UTM Sub-tabs & Code Strips */
+    /* UTM Subtabs */
     .utm-subtabs {
       display: flex;
       flex-wrap: wrap;
@@ -923,60 +946,25 @@
       white-space: nowrap;
     }
 
-    .status-tag.paid {
-      background: var(--go);
-      color: #ffffff;
-    }
-
-    .status-tag.ic {
-      background: var(--go-tint);
-      color: var(--go);
-      border: 1px solid var(--go-border);
-    }
-
-    .status-tag.offer {
-      background: var(--warn-tint);
-      color: var(--warn);
-      border: 1px solid var(--warn-border);
-    }
-
-    .status-tag.mid {
-      background: var(--surface-subtle);
-      color: var(--ink-secondary);
-    }
+    .status-tag.paid { background: var(--go); color: #ffffff; }
+    .status-tag.ic { background: var(--go-tint); color: var(--go); border: 1px solid var(--go-border); }
+    .status-tag.offer { background: var(--warn-tint); color: var(--warn); border: 1px solid var(--warn-border); }
+    .status-tag.mid { background: var(--surface-subtle); color: var(--ink-secondary); }
 
     @media (max-width: 1180px) {
-      .ledger-strip {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-      .ledger-cell {
-        border-bottom: 1px solid var(--border);
-      }
-      .step-inspector {
-        grid-template-columns: 1fr;
-      }
+      .ledger-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .ledger-cell { border-bottom: 1px solid var(--border); }
+      .ab-weights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .step-inspector { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 820px) {
-      .ledger-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .voc-grid {
-        grid-template-columns: 1fr;
-      }
-      .wrap {
-        padding: 14px;
-      }
-      .panel {
-        padding: 16px;
-      }
-      .search-input {
-        min-width: 100%;
-      }
-      .code-strip {
-        flex-direction: column;
-        align-items: stretch;
-      }
+      .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ab-weights-grid, .voc-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 14px; }
+      .panel { padding: 16px; }
+      .search-input { min-width: 100%; }
+      .code-strip { flex-direction: column; align-items: stretch; }
     }
   </style>
 </head>
@@ -987,13 +975,13 @@
         <span class="brand-badge">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-7 4 14 3-7h7"/></svg>
         </span>
-        <span>Analytics do Funil — Segredo do Nervo Vago</span>
+        <span>Arena A/B/C/D &amp; Analytics — Protocolo Sono Perfeito</span>
       </div>
 
       <div class="toolbar-controls">
         <div class="seg-group" role="tablist" aria-label="Fonte de dados">
           <button type="button" class="seg-btn active" id="modeCloudBtn">Produção (Banco Real)</button>
-          <button type="button" class="seg-btn" id="modeDemoBtn">Simulação (340)</button>
+          <button type="button" class="seg-btn" id="modeDemoBtn">Simulação (360)</button>
           <button type="button" class="seg-btn" id="modeLiveBtn">Local (<span id="liveCountBadge" class="num">0</span>)</button>
         </div>
 
@@ -1007,28 +995,32 @@
         <button type="button" class="action-btn" id="refreshCloudBtn">Atualizar</button>
         <button type="button" class="action-btn" id="exportCsvBtn">Exportar CSV</button>
         <button type="button" class="action-btn" id="clearLiveBtn" style="display: none;">Limpar Local</button>
-        <a href="/?utm_source=meta&utm_campaign=CBO_TESTE_MAIKE&utm_medium=Publico_Aberto_TDAH&utm_content=anuncio_0247&utm_term=Instagram_Reels" target="_blank" rel="noopener" class="action-btn green">Abrir Quiz</a>
+        <a href="/cortisol?utm_source=meta&utm_campaign=TESTE_CORTISOL&utm_medium=Aberto&utm_content=preview_admin" target="_blank" rel="noopener" class="action-btn green">Testar Quiz Cortisol</a>
       </div>
     </div>
 
     <nav class="main-tabs" aria-label="Visões do painel">
-      <button type="button" class="main-tab-btn active" data-maintab="quiz">
+      <button type="button" class="main-tab-btn active" data-maintab="arena">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>1. Arena de Testes A/B/C/D/E</span>
+      </button>
+      <button type="button" class="main-tab-btn" data-maintab="quiz">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg>
-        <span>1. Gráfico por Pergunta &amp; Gargalos</span>
+        <span>2. Gráfico por Pergunta &amp; Gargalos</span>
       </button>
       <button type="button" class="main-tab-btn" data-maintab="leads">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>2. Planilha de Leads Etapa a Etapa (Estilo Inlead)</span>
+        <span>3. Planilha de Leads (Estilo Inlead)</span>
       </button>
       <button type="button" class="main-tab-btn" data-maintab="utms">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        <span>3. UTMs, Criativos &amp; Origem das Compras</span>
+        <span>4. UTMs, Criativos &amp; Compras</span>
       </button>
     </nav>
   </header>
 
   <main class="wrap">
-    <!-- Login PIN Banco Real -->
+    <!-- Desbloqueio PIN -->
     <section class="panel" id="pinAuthBox" style="display: none; background: var(--night); color: #ffffff; border-color: #2c3d6b;">
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
         <div>
@@ -1036,7 +1028,7 @@
             Desbloquear Banco de Dados Real (Supabase)
           </h2>
           <p style="font-size: 13.5px; color: #c8d4ee; margin-top: 3px;" id="pinStatusText">
-            Digite a senha salva em <strong>ADMIN_PIN</strong> na Vercel para carregar seus visitantes, respostas e vendas reais.
+            Digite sua senha <strong>ADMIN_PIN</strong> configurada na Vercel para ver os dados reais e controlar o sorteio A/B/C/D.
           </p>
         </div>
         <form id="pinForm" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -1053,46 +1045,123 @@
       </div>
     </section>
 
-    <!-- Filtro Global de Coorte -->
+    <!-- Filtros Globais: Versão do Quiz (A/B/C/D/E) + Coorte -->
     <section class="filter-strip">
-      <div class="cohort-pills">
-        <span style="font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-right: 4px;">Filtrar Público:</span>
-        <button type="button" class="cohort-pill active" data-cohort="all">Todos os Visitantes</button>
-        <button type="button" class="cohort-pill" data-cohort="started">Iniciaram o Quiz (Leads)</button>
-        <button type="button" class="cohort-pill" data-cohort="offer_drop">Viram Oferta e Não Compraram</button>
-        <button type="button" class="cohort-pill" data-cohort="buyers">Clicaram no Checkout (IC)</button>
-        <button type="button" class="cohort-pill" data-cohort="paid">Compras Pagas na Hubla</button>
+      <div class="filter-row">
+        <div class="cohort-pills">
+          <span style="font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-right: 4px;">Isolar Versão:</span>
+          <button type="button" class="cohort-pill active-var" data-varfilter="ALL">Todas as Versões</button>
+          <button type="button" class="cohort-pill" data-varfilter="A">A · Nervo Vago</button>
+          <button type="button" class="cohort-pill" data-varfilter="B">B · Segredo do Cortisol</button>
+          <button type="button" class="cohort-pill" data-varfilter="C">C · Zero Capa SPIN</button>
+          <button type="button" class="cohort-pill" data-varfilter="D">D · Experimento Prático</button>
+          <button type="button" class="cohort-pill" data-varfilter="E">E · Express 15s</button>
+        </div>
+        <div style="font-size: 12.5px; font-weight: 600; color: var(--ink-muted);" id="activeFilterSummary"></div>
       </div>
-      <div style="font-size: 12.5px; font-weight: 600; color: var(--ink-muted);" id="activeFilterSummary"></div>
+
+      <div class="filter-row" style="border-top: 1px solid var(--border-soft); padding-top: 9px;">
+        <div class="cohort-pills">
+          <span style="font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-right: 4px;">Filtrar Etapa:</span>
+          <button type="button" class="cohort-pill active" data-cohort="all">Todos os Visitantes</button>
+          <button type="button" class="cohort-pill" data-cohort="started">Iniciaram o Quiz (Leads)</button>
+          <button type="button" class="cohort-pill" data-cohort="offer_drop">Viram Oferta e Não Compraram</button>
+          <button type="button" class="cohort-pill" data-cohort="buyers">Clicaram no Checkout (IC)</button>
+          <button type="button" class="cohort-pill" data-cohort="paid">Compras Pagas na Hubla</button>
+        </div>
+      </div>
     </section>
 
-    <!-- Placar Oficial de 7 Métricas (Padrão Inlead + Metas de Escala) -->
+    <!-- Placar Oficial de 7 Métricas -->
     <section class="ledger-strip" id="kpiLedger"></section>
 
     <!-- ==========================================================
-         ABA 1: GRÁFICO VISUAL POR PERGUNTA, AUDITORIA & TABELA
+         ABA 1: ARENA DE TESTES A/B/C/D/E (COMPARADOR + ROTEADOR AO VIVO)
     =========================================================== -->
-    <div id="tabQuizView" style="display: flex; flex-direction: column; gap: 20px;">
-
-      <!-- GRÁFICO VISUAL DE COLUNAS PERGUNTA A PERGUNTA -->
+    <div id="tabArenaView" style="display: flex; flex-direction: column; gap: 20px;">
+      <!-- Tabela Comparativa de Performance entre os Quizzes -->
       <section class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Gráfico Visual de Retenção e Saída por Pergunta</h2>
+            <h2 class="panel-title">Placar Comparativo dos Quizzes (Teste Isolado A / B / C / D / E)</h2>
             <p class="panel-desc">
-              Veja exatamente quantos % dos visitantes estão em cada pergunta e onde ocorrem quedas acima do limite de 5% entre etapas. Clique em qualquer barra para abrir o raio-x das respostas daquela pergunta.
+              Compare qual narrativa e abertura gera maior Taxa de Interação (&ge; 70%), maior Retenção até a Oferta (&ge; 60%), maior Passagem pro Checkout (&ge; 15%) e maior R$ por visitante. Clique em "Ver Gráfico" para abrir o funil detalhado daquela versão.
+            </p>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Versão / Tese Testada</th>
+                <th>Visitantes</th>
+                <th>Taxa Interação</th>
+                <th>Retenção Oferta</th>
+                <th>Passam Checkout</th>
+                <th>Compras</th>
+                <th>Faturamento</th>
+                <th>R$ / Visita</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="arenaCompareBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Controle Ao Vivo do Sorteio de Tráfego + Links Diretos Isolados -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Controle Ao Vivo do Sorteio de Tráfego (Link Principal) + Links Isolados</h2>
+            <p class="panel-desc">
+              Para testar de forma 100% científica (1 contra 1 isolado), use os atalhos abaixo ou defina os pesos de cada versão no link principal (<code>segredo-nervo-vago.vercel.app</code>). Você também pode copiar o link direto exclusivo de cada versão para usar em conjuntos separados no Meta Ads.
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span id="abSaveStatus" style="font-size: 12.5px; font-weight: 700; color: var(--go);"></span>
+            <button type="button" class="action-btn green" id="saveAbWeightsBtn" style="padding: 9px 16px; font-size: 13px;">
+              Salvar Sorteio em Produção
+            </button>
+          </div>
+        </div>
+
+        <!-- Presets Rápidos de Isolamento Científico -->
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="50,50,0,0,0">Duelo 1: Nervo Vago (50%) vs. Cortisol (50%)</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="0,50,50,0,0">Duelo 2: Cortisol Capa (50%) vs. Zero Capa SPIN (50%)</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="0,50,0,50,0">Duelo 3: Cortisol (50%) vs. Experimento Prático (50%)</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="25,25,25,25,0">Arena 4 Vias (25% A / B / C / D)</button>
+          <button type="button" class="action-btn light preset-ab-btn" data-preset="0,100,0,0,0">100% no Segredo do Cortisol (B)</button>
+        </div>
+
+        <div class="ab-weights-grid" id="abWeightsCards"></div>
+      </section>
+    </div>
+
+    <!-- ==========================================================
+         ABA 2: GRÁFICO VISUAL POR PERGUNTA, AUDITORIA & TABELA
+    =========================================================== -->
+    <div id="tabQuizView" style="display: none; flex-direction: column; gap: 20px;">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="chartSectionTitle">Gráfico Visual de Retenção e Saída por Pergunta</h2>
+            <p class="panel-desc">
+              Barras em vermelho ou âmbar mostram perguntas que perdem mais de 5% em relação à anterior. Clique em qualquer barra para abrir o raio-x e as respostas daquela etapa.
             </p>
           </div>
 
           <div class="inline-switch-row">
             <div class="ui-switch" role="group" aria-label="Modo de etapas">
-              <button type="button" class="active" data-stepview="questions">Por Pergunta (P1 a P16)</button>
-              <button type="button" data-stepview="all">Todas as 28 Telas</button>
+              <button type="button" class="active" data-stepview="questions">Só Perguntas</button>
+              <button type="button" data-stepview="all">Todas as Telas</button>
             </div>
 
             <div class="ui-switch" role="group" aria-label="Critério de contagem">
-              <button type="button" class="active" data-metricmode="answered">Responderam a Pergunta</button>
-              <button type="button" data-metricmode="reached">Chegaram na Tela</button>
+              <button type="button" class="active" data-metricmode="answered">Responderam</button>
+              <button type="button" data-metricmode="reached">Chegaram</button>
             </div>
 
             <div class="ui-switch" role="group" aria-label="Base de porcentagem">
@@ -1113,17 +1182,16 @@
           <div class="vchart-stage" id="visualStepChart"></div>
         </div>
 
-        <!-- Raio-X Interativo da Pergunta Clicada -->
         <div class="step-inspector" id="stepInspectorBox"></div>
       </section>
 
-      <!-- AUDITORIA AUTOMÁTICA DAS 5 REGRAS DE OURO (COMO ANALISAR UM FUNIL DE QUIZ) -->
+      <!-- Auditoria Automática das 5 Regras -->
       <section class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Diagnóstico Automático de Saúde do Funil</h2>
+            <h2 class="panel-title">Diagnóstico Automático de Saúde Desta Versão</h2>
             <p class="panel-desc">
-              Cálculo automático das metas de validação de funil (Taxa de Interação &ge; 70%, Perda máxima de 5% por etapa, Retenção &ge; 60%, Passagem ao Checkout &ge; 15% e Conversão de Checkout &ge; 15%).
+              Avaliação automática das 5 metas (Interação &ge; 70%, Perda &le; 5% por etapa, Retenção &ge; 60%, Passagem ao Checkout &ge; 15% e Conversão Checkout &ge; 15%).
             </p>
           </div>
         </div>
@@ -1132,9 +1200,9 @@
             <thead>
               <tr>
                 <th style="width: 220px;">Métrica Analisada</th>
-                <th style="width: 120px;">Seu Número</th>
+                <th style="width: 135px;">Seu Número</th>
                 <th style="width: 135px;">Meta Ideal</th>
-                <th style="width: 130px;">Status</th>
+                <th style="width: 135px;">Status</th>
                 <th>Leitura Prática &amp; Onde Ajustar</th>
               </tr>
             </thead>
@@ -1143,13 +1211,13 @@
         </div>
       </section>
 
-      <!-- TABELA QUE CALCULA TUDO AUTOMATICAMENTE (ETAPA POR ETAPA) -->
+      <!-- Tabela Etapa por Etapa -->
       <section class="panel">
         <div class="panel-head">
           <div>
             <h2 class="panel-title">Tabela Completa de Queda e Tempo por Pergunta</h2>
             <p class="panel-desc">
-              Toda etapa com perda superior a 5% fica destacada em vermelho. Clique em uma pergunta para expandir a porcentagem escolhida em cada alternativa.
+              Clique em uma pergunta para expandir as porcentagens escolhidas em cada alternativa.
             </p>
           </div>
         </div>
@@ -1157,7 +1225,7 @@
           <table class="funnel-table">
             <thead>
               <tr>
-                <th style="width: 265px;">Pergunta / Etapa</th>
+                <th style="width: 270px;">Pergunta / Etapa</th>
                 <th style="min-width: 140px;">Gráfico (%)</th>
                 <th style="width: 120px;">Chegaram</th>
                 <th style="width: 130px;">Responderam</th>
@@ -1171,13 +1239,13 @@
         </div>
       </section>
 
-      <!-- VOZ DO CLIENTE (4 RANKINGS) + MAPA POR HORÁRIO -->
+      <!-- Voz do Cliente + Horários -->
       <section class="voc-grid">
         <div class="panel">
           <div class="panel-head">
             <div>
               <h2 class="panel-title">Qual a DOR que mais se repete</h2>
-              <p class="panel-desc">Pergunta 2 (Cabeça na Cama) + Pergunta 5 (Impacto no Dia)</p>
+              <p class="panel-desc">Cabeça ao apagar a luz + Impacto no dia seguinte</p>
             </div>
           </div>
           <div class="rank-list" id="painRank"></div>
@@ -1186,62 +1254,17 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Qual o DESEJO nº 1 dos leads</h2>
-              <p class="panel-desc">Pergunta 8 (Conquistas) + Pergunta 16 (Resultado Imediato)</p>
-            </div>
-          </div>
-          <div class="rank-list" id="desireRank"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
               <h2 class="panel-title">Maiores Objeções e Barreiras</h2>
-              <p class="panel-desc">Pergunta 7 (O que mais impede de desligar hoje)</p>
+              <p class="panel-desc">O que os leads relatam que já falhou ou impede de desligar</p>
             </div>
           </div>
           <div class="rank-list" id="barrierRank"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2 class="panel-title">Sinais Físicos no Corpo</h2>
-              <p class="panel-desc">Pergunta 3 (Mapa do Nervo Vago)</p>
-            </div>
-          </div>
-          <div class="rank-list" id="zoneRank"></div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <div>
-            <h2 class="panel-title">Conversão por Faixa de Horário</h2>
-            <p class="panel-desc">Horário em que o visitante entrou no funil x passagem para o checkout e compras aprovadas</p>
-          </div>
-        </div>
-        <div style="overflow-x: auto;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Janela de Horário</th>
-                <th>Visitantes</th>
-                <th>Taxa Interação</th>
-                <th>Chegaram Oferta</th>
-                <th>Checkout (IC)</th>
-                <th>Compras Pagas</th>
-                <th>Faturamento</th>
-              </tr>
-            </thead>
-            <tbody id="hourTableBody"></tbody>
-          </table>
         </div>
       </section>
     </div>
 
     <!-- ==========================================================
-         ABA 2: PLANILHA DE LEADS ETAPA A ETAPA (ESTILO INLEAD)
+         ABA 3: PLANILHA DE LEADS ETAPA A ETAPA (ESTILO INLEAD)
     =========================================================== -->
     <div id="tabLeadsView" style="display: none; flex-direction: column; gap: 20px;">
       <section class="panel">
@@ -1249,7 +1272,7 @@
           <div>
             <h2 class="panel-title">Planilha Individual de Leads Etapa por Etapa</h2>
             <p class="panel-desc">
-              Acompanhe exatamente o que cada visitante clicou da Capa até o Checkout. A célula vermelha mostra a pergunta exata em que a pessoa abandonou o funil.
+              Veja qual versão do Quiz (A/B/C/D/E) cada visitante recebeu, o que respondeu e em qual etapa saiu.
             </p>
           </div>
         </div>
@@ -1259,7 +1282,7 @@
             type="search"
             id="leadSearchInput"
             class="search-input"
-            placeholder="Pesquisar por nome, campanha, criativo, idade ou resposta..."
+            placeholder="Pesquisar por nome, versão (A/B/C/D), campanha, criativo ou resposta..."
           />
           <span class="num" style="font-size: 13px; font-weight: 700; color: var(--ink-muted);" id="leadsMatrixCount"></span>
         </div>
@@ -1268,23 +1291,15 @@
           <table class="leads-matrix">
             <thead>
               <tr>
-                <th class="sticky-lead">Lead / Entrada / Status</th>
-                <th>Capa (T01)</th>
-                <th>P1 · Idade</th>
-                <th>P2 · Cabeça</th>
-                <th>P3 · Corpo</th>
-                <th>P4 · Nome</th>
-                <th>P5 · Dor Dia</th>
-                <th>P6 · Tentou</th>
-                <th>P7 · Barreiras</th>
-                <th>P8 · Desejos</th>
-                <th>P9 · 3h Manhã</th>
-                <th>P10–12 · Calc</th>
-                <th>P13 · Rotina</th>
-                <th>P14 · 30m Cama</th>
-                <th>P15 · Pacto</th>
-                <th>P16 · 1º Result.</th>
-                <th>Oferta (T28)</th>
+                <th class="sticky-lead">Lead / Versão / Status</th>
+                <th>Entrada</th>
+                <th>Cabeça na Cama</th>
+                <th>Idade</th>
+                <th>Dor Dia Seguinte</th>
+                <th>Barreiras / Tentou</th>
+                <th>Madrugada (3h)</th>
+                <th>Minutos na Cama</th>
+                <th>Oferta Final</th>
                 <th>Checkout / Venda</th>
                 <th>Tracking (Campanha / Criativo)</th>
               </tr>
@@ -1296,7 +1311,7 @@
     </div>
 
     <!-- ==========================================================
-         ABA 3: UTMs, PÚBLICOS, COMPRAS & MICROSOFT CLARITY
+         ABA 4: UTMs, PÚBLICOS, COMPRAS & CLARITY
     =========================================================== -->
     <div id="tabUtmsView" style="display: none; flex-direction: column; gap: 20px;">
       <section class="panel">
@@ -1304,7 +1319,7 @@
           <div>
             <h2 class="panel-title">Desempenho por Campanha, Público e Criativo</h2>
             <p class="panel-desc">
-              Compare qual criativo tem Taxa de Interação acima de 70%, maior retenção até a Oferta e mais compras pagas na Hubla. Clique em qualquer linha para filtrar o nível seguinte.
+              Clique em uma Campanha ou Público para descer até o Criativo específico.
             </p>
           </div>
           <div id="drilldownBar"></div>
@@ -1349,25 +1364,19 @@
             <span id="metaUtmString">utm_source=meta&amp;utm_campaign={{campaign.name}}&amp;utm_medium={{adset.name}}&amp;utm_content={{ad.name}}&amp;utm_term={{placement}}</span>
             <button type="button" class="action-btn green" id="copyUtmBtn" style="flex-shrink: 0;">Copiar Código</button>
           </div>
-          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px;">
-            O funil salva esses parâmetros logo na Capa e envia automaticamente junto com o identificador da sessão (<strong>sck</strong>) para o checkout da Hubla.
-          </p>
         </div>
 
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Webhook Oficial da Hubla + Filmagem Clarity</h2>
-              <p class="panel-desc">Em Hubla → Integrações → Webhooks (Fatura Paga / Venda Aprovada)</p>
+              <h2 class="panel-title">Webhook Oficial da Hubla</h2>
+              <p class="panel-desc">Hubla → Integrações → Webhooks (Fatura Paga / Venda Aprovada)</p>
             </div>
           </div>
           <div class="code-strip">
             <span id="hublaWebhookUrl">https://segredo-nervo-vago.vercel.app/api/hubla-webhook</span>
             <button type="button" class="action-btn green" id="copyWebhookBtn" style="flex-shrink: 0;">Copiar Webhook</button>
           </div>
-          <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 12px;">
-            <strong>Filmagem do Lead (Microsoft Clarity):</strong> O quiz já envia automaticamente a tag <code>quiz_etapa</code> (`Tela_01` a `Tela_28`) caso você adicione o script gratuito do <strong>clarity.microsoft.com</strong> — permitindo assistir às gravações filtradas pela tela exata de abandono.
-          </p>
         </div>
       </section>
     </div>
@@ -1378,320 +1387,270 @@
       const STORAGE_KEY = "snv_sessions_v1";
       const PIN_STORAGE_KEY = "snv_admin_pin_v2";
 
-      /* Mapeamento completo das 28 telas + 16 perguntas oficiais */
-      const STEPS_META = [
-        { page: 1, isQuestion: false, isKeyMilestone: true, qNum: 0, code: "Capa", short: "Início", title: "Tela 01 · Capa (Gancho Inicial)", kind: "capa", answerKey: null, idealSec: [3, 18], hint: "Se a saída aqui passar de 30% (Taxa de Interação < 70%), ajuste a promessa da Capa para espelhar exatamente o criativo." },
-        { page: 2, isQuestion: true, qNum: 1, code: "P1", short: "Idade", title: "Pergunta 01 · Qual a sua faixa de idade?", kind: "single", answerKey: "age", idealSec: [1.8, 10], hint: "Pergunta leve de abertura. Queda acima de 5% aqui costuma ser carregamento lento no 4G ou clique acidental no anúncio." },
-        { page: 3, isQuestion: true, qNum: 2, code: "P2", short: "Cabeça", title: "Pergunta 02 · Como fica sua cabeça ao apagar a luz?", kind: "single", answerKey: "mindState", idealSec: [2.2, 12], hint: "Grid visual com 4 fotos. Ótimo termômetro de identificação imediata com a dor." },
-        { page: 4, isQuestion: true, qNum: 3, code: "P3", short: "Corpo", title: "Pergunta 03 · Mapa do Nervo Vago no corpo (Multi)", kind: "multi", answerKey: "bodyZones", idealSec: [3.5, 16], hint: "Tela de múltipla escolha + botão Continuar. Verifique se o botão Continuar fica visível sem rolagem em telas menores." },
-        { page: 5, isQuestion: false, qNum: null, code: "T05", short: "Estatística", title: "Tela 05 · Validação Estatística Dinâmica", kind: "info", answerKey: null, idealSec: [2.5, 12], hint: "Tela de empatia ('Você não está sozinho'). Tempo abaixo de 1,8s indica avanço sem leitura." },
-        { page: 6, isQuestion: false, qNum: null, code: "T06", short: "Stanford", title: "Tela 06 · Estudo Stanford (PubMed)", kind: "info", answerKey: null, idealSec: [3.5, 18], hint: "Prova científica PubMed. Bom sinal quando o lead permanece de 4s a 12s lendo o destaque amarelo." },
-        { page: 7, isQuestion: true, qNum: 4, code: "P4", short: "Nome", title: "Pergunta 04 · Como posso te chamar? (Nome)", kind: "input", answerKey: "name", idealSec: [4, 20], hint: "Digitar no teclado do celular sempre gera mais atrito que tocar em botões. Se perder > 8% aqui, torne o nome opcional ou mova para o final." },
-        { page: 8, isQuestion: true, qNum: 5, code: "P5", short: "Dor Dia", title: "Pergunta 05 · O que mais machuca no dia seguinte?", kind: "single", answerKey: "dayImpact", idealSec: [2.2, 12], hint: "Aprofunda a consequência diurna da insônia (foco, humor, ansiedade)." },
-        { page: 9, isQuestion: true, qNum: 6, code: "P6", short: "Tentativas", title: "Pergunta 06 · Já tentou destravar seu sono antes?", kind: "single", answerKey: "pastAttempts", idealSec: [2.2, 12], hint: "Qualifica frustração prévia com chás, meditação lenta ou melatonina." },
-        { page: 10, isQuestion: false, qNum: null, code: "T10", short: "Biologia", title: "Tela 10 · Absolvição Biológica (Modo Alerta)", kind: "info", answerKey: null, idealSec: [3, 14], hint: "Explica o efeito rebote de tentar forçar a mente a calar." },
-        { page: 11, isQuestion: true, qNum: 7, code: "P7", short: "Barreiras", title: "Pergunta 07 · O que impede de desligar rápido? (Multi)", kind: "multi", answerKey: "barriers", idealSec: [3.5, 16], hint: "Mapeia as objeções que a oferta mata na Tela 28." },
-        { page: 12, isQuestion: false, qNum: null, code: "T12", short: "Contraste", title: "Tela 12 · Contraste R$ 350/mês vs. 5 Minutos", kind: "info", answerKey: null, idealSec: [3, 14], hint: "Ancoragem financeira contra gominhas e remédios recorrentes." },
-        { page: 13, isQuestion: true, qNum: 8, code: "P8", short: "Desejos", title: "Pergunta 08 · O que quer conquistar nos próximos dias? (Multi)", kind: "multi", answerKey: "goals", idealSec: [3.5, 16], hint: "Ativa visualização de futuro antes de explicar o mecanismo." },
-        { page: 14, isQuestion: true, qNum: 9, code: "P9", short: "Madrugada", title: "Pergunta 09 · Acorda entre 2h e 4h da manhã?", kind: "single", answerKey: "wakeFrequency", idealSec: [2, 11], hint: "Prepara o terreno para valorizar o Áudio 04 (SOS 3h da Manhã)." },
-        { page: 15, isQuestion: false, qNum: null, code: "T15", short: "4 Passos", title: "Tela 15 · Como Age na Cama em 4 Passos", kind: "info", answerKey: null, idealSec: [4, 18], hint: "Mostra tangibilidade do produto (dar play no escuro, sem contar segundos)." },
-        { page: 16, isQuestion: true, qNum: 10, code: "P10", short: "Min. Cama", title: "Pergunta 10 · Calculadora: Minutos rolando na cama", kind: "stepper", answerKey: "latencyMin", idealSec: [3, 15], hint: "1º input interativo da calculadora personalizada." },
-        { page: 17, isQuestion: true, qNum: 11, code: "P11", short: "Horas Sono", title: "Pergunta 11 · Calculadora: Horas reais dormidas", kind: "stepper", answerKey: "hoursSlept", idealSec: [2.5, 13], hint: "2º input interativo da calculadora." },
-        { page: 18, isQuestion: true, qNum: 12, code: "P12", short: "Meta Min.", title: "Pergunta 12 · Calculadora: Meta em minutos p/ apagar", kind: "stepper", answerKey: "desiredLatencyMin", idealSec: [2.5, 14], hint: "Gera a pílula verde de minutos economizados por noite." },
-        { page: 19, isQuestion: true, qNum: 13, code: "P13", short: "Rotina", title: "Pergunta 13 · Como é sua rotina diária hoje?", kind: "single", answerKey: "routine", idealSec: [2, 11], hint: "Conecta a hiperestimulação do dia ao travamento noturno." },
-        { page: 20, isQuestion: true, qNum: 14, code: "P14", short: "Pré-Sono", title: "Pergunta 14 · Últimos 30 minutos na cama", kind: "single", answerKey: "preBedHabit", idealSec: [2, 11], hint: "Identifica hábito de tela ligada ou mente disparando no escuro." },
-        { page: 21, isQuestion: false, qNum: null, code: "T21", short: "Gráfico 7D", title: "Tela 21 · Gráfico Animado de 7 Noites", kind: "info", answerKey: null, idealSec: [3.5, 16], hint: "Recompensa visual da calculadora mostrando queda até a 7ª noite." },
-        { page: 22, isQuestion: true, qNum: 15, code: "P15", short: "Pacto 7D", title: "Pergunta 15 · Pacto de 7 noites seguidas", kind: "single", answerKey: "commitment", idealSec: [2.5, 12], hint: "Micro-compromisso clássico antes de liberar o diagnóstico." },
-        { page: 23, isQuestion: true, qNum: 16, code: "P16", short: "1º Result.", title: "Pergunta 16 · Qual resultado quer sentir primeiro?", kind: "single", answerKey: "firstResult", idealSec: [2, 12], hint: "Última pergunta do quiz — personaliza o 1º alerta vermelho do laudo." },
-        { page: 24, isQuestion: false, qNum: null, code: "T24", short: "Loading 1", title: "Tela 24 · Loading: Analisando Perfil (6s)", kind: "loading", answerKey: null, idealSec: [5.5, 8], hint: "Se a perda aqui passar de 6%, reduza o tempo do loading de 6,3s para ~4,2s." },
-        { page: 25, isQuestion: false, qNum: null, code: "T25", short: "Laudo", title: "Tela 25 · Diagnóstico de Freio Vagal Travado", kind: "info", answerKey: null, idealSec: [5, 25], hint: "Entrega do diagnóstico personalizado + veredito dinâmico." },
-        { page: 26, isQuestion: false, qNum: null, code: "T26", short: "Provas", title: "Tela 26 · Mural de Depoimentos Reais", kind: "info", answerKey: null, idealSec: [4, 22], hint: "Prints reais validando que funciona logo nas primeiras noites." },
-        { page: 27, isQuestion: false, qNum: null, code: "T27", short: "Loading 2", title: "Tela 27 · Loading: Liberando Sequência (8s)", kind: "loading", answerKey: null, idealSec: [7, 10], hint: "Atenção redobrada: loadings acima de 7s costumam perder leads ansiosos. Se perder > 5%, encurte para 4,5s." },
-        { page: 28, isQuestion: false, isKeyMilestone: true, qNum: 17, code: "Oferta", short: "PV R$ 47", title: "Tela 28 · Página de Oferta Final (R$ 47)", kind: "offer", answerKey: null, idealSec: [15, 90], hint: "Meta: pelo menos 15% dos leads passarem daqui para o Checkout da Hubla." }
-      ];
+      const VARIANT_CATALOG = {
+        A: {
+          id: "A",
+          name: "Quiz A · Segredo do Nervo Vago",
+          short: "A · Nervo Vago",
+          thesis: "Capa Clara + 16 telas (Controle: Mecanismo Nervo Vago)",
+          path: "/nervo-vago",
+          totalSteps: 16
+        },
+        B: {
+          id: "B",
+          name: "Quiz B · Segredo do Cortisol",
+          short: "B · Segredo Cortisol",
+          thesis: "Capa Clara + 16 telas espelhadas (Isola palavra 'Cortisol Noturno')",
+          path: "/cortisol",
+          totalSteps: 16
+        },
+        C: {
+          id: "C",
+          name: "Quiz C · Zero Capa + SPIN Rápido",
+          short: "C · Zero Capa SPIN",
+          thesis: "Sem Capa (Pergunta 1 na lata) + Cortisol SPIN em 11 telas (45s)",
+          path: "/sem-capa",
+          totalSteps: 11
+        },
+        D: {
+          id: "D",
+          name: "Quiz D · Experimento Prático Ao Vivo",
+          short: "D · Experimento 60s",
+          thesis: "Modelo Teacher Poli: Elefante Rosa + Suspiro 14s + Armadilha Contagem (12 telas)",
+          path: "/experimento",
+          totalSteps: 12
+        },
+        E: {
+          id: "E",
+          name: "Quiz E · Passarela Express (15s)",
+          short: "E · Express R$ 47",
+          thesis: "3 cliques ultrarrápidos p/ criativos que já mostram o preço R$ 47 (5 telas)",
+          path: "/express",
+          totalSteps: 5
+        }
+      };
 
-      const STEP_BY_PAGE = {};
-      STEPS_META.forEach((m) => { STEP_BY_PAGE[m.page] = m; });
+      /* Mapa de Etapas por Variante para o Gráfico de Colunas */
+      function buildStepsAB(isCortisol) {
+        const m = isCortisol ? "Cortisol" : "Nervo Vago";
+        return [
+          { page: 1, isQuestion: false, isKeyMilestone: true, code: "Capa", short: "Capa " + m, title: "Tela 01 · Capa Clara (" + m + ")", kind: "capa", answerKey: null, idealSec: [2.5, 16], hint: "Meta: mais de 70% clicarem para iniciar a Pergunta 1." },
+          { page: 2, isQuestion: true, code: "P1", short: "Idade", title: "Pergunta 01 · Faixa de Idade", kind: "single", answerKey: "age", idealSec: [1.8, 10], hint: "Pergunta rápida de 1 toque." },
+          { page: 3, isQuestion: true, code: "P2", short: "Cabeça", title: "Pergunta 02 · Cabeça ao apagar a luz (4 fotos)", kind: "single", answerKey: "mindState", idealSec: [2, 12], hint: "Identificação visual imediata com a cena da cama." },
+          { page: 4, isQuestion: true, code: "P3", short: "Corpo", title: "Pergunta 03 · Sinais físicos no corpo (Multi)", kind: "multi", answerKey: "bodyZones", idealSec: [3, 16], hint: "Múltipla escolha com ilustração lateral." },
+          { page: 5, isQuestion: false, code: "T05", short: "Stanford", title: "Tela 05 · Estudo Stanford (PubMed)", kind: "info", answerKey: null, idealSec: [3, 18], hint: "Validação científica do mecanismo de 5 minutos." },
+          { page: 6, isQuestion: true, code: "P4", short: "Dor Dia", title: "Pergunta 04 · Onde cobra o preço no dia seguinte?", kind: "single", answerKey: "dayImpact", idealSec: [2, 12], hint: "Implicação diurna (foco, irritação, ansiedade)." },
+          { page: 7, isQuestion: true, code: "P5", short: "Tentou", title: "Pergunta 05 · O que já tentou usar antes?", kind: "single", answerKey: "pastAttempts", idealSec: [2, 12], hint: "Desqualifica melatonina, chás e meditação lenta." },
+          { page: 8, isQuestion: true, code: "P6", short: "Barreiras", title: "Pergunta 06 · O que impede de desligar hoje? (Multi)", kind: "multi", answerKey: "barriers", idealSec: [3, 16], hint: "Mapeia objeções reais do lead." },
+          { page: 9, isQuestion: false, code: "T09", short: "4 Passos", title: "Tela 09 · Como age na cama em 4 passos", kind: "info", answerKey: null, idealSec: [3, 16], hint: "Mostra simplicidade de dar play no escuro." },
+          { page: 10, isQuestion: true, code: "P7", short: "Min. Cama", title: "Pergunta 07 · Calculadora: Minutos rolando na cama", kind: "stepper", answerKey: "latencyMin", idealSec: [2.5, 14], hint: "Input interativo de minutos perdidos por noite." },
+          { page: 11, isQuestion: true, code: "P8", short: "3h Manhã", title: "Pergunta 08 · Acorda entre 2h e 4h da manhã?", kind: "single", answerKey: "wakeFrequency", idealSec: [2, 11], hint: "Ancora o valor do Bônus SOS 3h da Manhã." },
+          { page: 12, isQuestion: false, code: "T12", short: "Gráfico 7D", title: "Tela 12 · Curva de Queda em 7 Noites", kind: "info", answerKey: null, idealSec: [3, 15], hint: "Projeção visual personalizada." },
+          { page: 13, isQuestion: true, code: "P9", short: "Pacto 7D", title: "Pergunta 09 · Compromisso de 7 noites", kind: "single", answerKey: "commitment", idealSec: [2, 11], hint: "Micro-compromisso antes da oferta." },
+          { page: 14, isQuestion: true, code: "P10", short: "Nome", title: "Pergunta 10 · Nome Opcional (c/ botão Pular)", kind: "input", answerKey: "name", idealSec: [2.5, 16], hint: "Botão Pular evita perda por preguiça de digitar." },
+          { page: 15, isQuestion: false, code: "T15", short: "Loading", title: "Tela 15 · Loading Ágil (3,9s)", kind: "loading", answerKey: null, idealSec: [3.5, 6], hint: "Animação curta de consolidação." },
+          { page: 16, isQuestion: false, isKeyMilestone: true, code: "Oferta", short: "PV R$ 47", title: "Tela 16 · Diagnóstico + Oferta R$ 47", kind: "offer", answerKey: null, idealSec: [12, 90], hint: "Meta: acima de 15% clicarem no Checkout da Hubla." }
+        ];
+      }
+
+      const VARIANT_STEPS = {
+        A: buildStepsAB(false),
+        B: buildStepsAB(true),
+        C: [
+          { page: 1, isQuestion: true, isKeyMilestone: true, code: "P1", short: "Cabeça (1ª)", title: "Pergunta 01 (Sem Capa) · Cabeça não cala a boca?", kind: "single", answerKey: "mindState", idealSec: [2, 14], hint: "Abertura direta na Pergunta 1 para puxar Taxa de Interação acima de 70%." },
+          { page: 2, isQuestion: true, code: "P2", short: "Idade", title: "Pergunta 02 · Faixa de Idade", kind: "single", answerKey: "age", idealSec: [1.8, 10], hint: "Qualificação rápida." },
+          { page: 3, isQuestion: true, code: "P3", short: "Relógio", title: "Pergunta 03 · Tempo perdido na cama", kind: "stepper", answerKey: "latencyMin", idealSec: [2, 11], hint: "Quantifica a dor da madrugada." },
+          { page: 4, isQuestion: true, code: "P4", short: "Dor Dia", title: "Pergunta 04 · Preço pago no dia seguinte", kind: "single", answerKey: "dayImpact", idealSec: [2, 12], hint: "Implicação emocional SPIN." },
+          { page: 5, isQuestion: false, code: "T05", short: "Cortisol", title: "Tela 05 · Alerta Parcial: Cortisol Invertido", kind: "info", answerKey: null, idealSec: [3, 14], hint: "Tira a culpa ('não é frescura') e nomeia o vilão." },
+          { page: 6, isQuestion: true, code: "P5", short: "Tentou", title: "Pergunta 05 · O que já tentou usar? (Multi)", kind: "multi", answerKey: "barriers", idealSec: [3, 15], hint: "Lista tentativas frustradas." },
+          { page: 7, isQuestion: true, code: "P6", short: "Rotina 27h", title: "Pergunta 06 · Realidade da noite (Mito 27h)", kind: "single", answerKey: "routine", idealSec: [2, 12], hint: "Valida quem não pode largar telas 3h antes." },
+          { page: 8, isQuestion: false, code: "T08", short: "Stanford", title: "Tela 08 · Prova Clínica Stanford (PubMed)", kind: "info", answerKey: null, idealSec: [3, 16], hint: "Credibilidade científica em 5 minutos." },
+          { page: 9, isQuestion: true, code: "P7", short: "Desejo", title: "Pergunta 07 · Como mudaria seu amanhã?", kind: "single", answerKey: "commitment", idealSec: [2, 11], hint: "Pergunta sem ponto de fuga ('Regra do Rato')." },
+          { page: 10, isQuestion: false, code: "T10", short: "Loading", title: "Tela 10 · Loading Rápido (3,6s)", kind: "loading", answerKey: null, idealSec: [3, 5], hint: "Transição para diagnóstico e oferta." },
+          { page: 11, isQuestion: false, isKeyMilestone: true, code: "Oferta", short: "PV R$ 47", title: "Tela 11 · Prescrição + Oferta R$ 47", kind: "offer", answerKey: null, idealSec: [12, 90], hint: "Meta: pelo menos 15% irem ao Checkout." }
+        ],
+        D: [
+          { page: 1, isQuestion: true, isKeyMilestone: true, code: "P1", short: "Desafio 60s", title: "Pergunta 01 · Desafio Prático: Maior luta hoje", kind: "single", answerKey: "mindState", idealSec: [2, 14], hint: "Abertura de Aposta Invertida com 4 cards imediatos." },
+          { page: 2, isQuestion: true, code: "P2", short: "Idade", title: "Pergunta 02 · Faixa de Idade", kind: "single", answerKey: "age", idealSec: [1.8, 10], hint: "Qualificação inicial." },
+          { page: 3, isQuestion: true, code: "Exp 1", short: "Elefante 5s", title: "Experimento #1 · Teste do Elefante Rosa (5s)", kind: "single", answerKey: "commitment", idealSec: [6, 18], hint: "Faz o cérebro provar na prática o efeito rebote de mandar parar de pensar." },
+          { page: 4, isQuestion: false, code: "Chave 1", short: "Sem Culpa", title: "Tela 04 · Chave 1/3 Destravada (Absolvição)", kind: "info", answerKey: null, idealSec: [3, 14], hint: "Consolida a Chave 1 da tríade." },
+          { page: 5, isQuestion: true, code: "P3", short: "Farol/Carro", title: "Pergunta Socrática · Analogia Farol vs. Acelerador", kind: "single", answerKey: "pastAttempts", idealSec: [3, 14], hint: "Prova por que melatonina não desliga cortisol alto." },
+          { page: 6, isQuestion: false, code: "Exp 2", short: "Suspiro 14s", title: "Experimento #2 · Círculo Respiratório Stanford (14s)", kind: "info", answerKey: null, idealSec: [14, 24], hint: "Demonstração física ao vivo no corpo do lead." },
+          { page: 7, isQuestion: true, code: "Chave 2", short: "Sentiu?", title: "Pergunta 04 · Cobrança da Aposta ('Funcionou?')", kind: "single", answerKey: "betWon", idealSec: [2, 11], hint: "Gera micro-compromisso de eficácia comprovada." },
+          { page: 8, isQuestion: true, code: "Chave 3", short: "Contar 2h", title: "Pergunta 05 · Armadilha de Contar Segundos no Escuro", kind: "single", answerKey: "countingTrap", idealSec: [3, 15], hint: "Prova lógica de por que precisa dos áudios guiados." },
+          { page: 9, isQuestion: true, code: "P6", short: "3h Manhã", title: "Pergunta 06 · Acorda entre 2h e 4h?", kind: "single", answerKey: "wakeFrequency", idealSec: [2, 11], hint: "Define inclusão do SOS 3h no destaque." },
+          { page: 10, isQuestion: true, code: "P7", short: "Nome", title: "Pergunta 07 · Nome Opcional (c/ Pular)", kind: "input", answerKey: "name", idealSec: [2, 15], hint: "Personalização sem travar quem não quer digitar." },
+          { page: 11, isQuestion: false, code: "T11", short: "Loading", title: "Tela 11 · Consolidando Laudo De → Para (3,6s)", kind: "loading", answerKey: null, idealSec: [3, 5], hint: "Prepara entrega do laudo." },
+          { page: 12, isQuestion: false, isKeyMilestone: true, code: "Oferta", short: "PV R$ 47", title: "Tela 12 · Laudo De → Para + Oferta R$ 47", kind: "offer", answerKey: null, idealSec: [14, 95], hint: "Fechamento após prova física no corpo." }
+        ],
+        E: [
+          { page: 1, isQuestion: true, isKeyMilestone: true, code: "P1", short: "Situação", title: "Pergunta 01 · Qual situação trava sua noite?", kind: "single", answerKey: "mindState", idealSec: [2, 10], hint: "1º clique rápido para leads de anúncio R$ 47." },
+          { page: 2, isQuestion: true, code: "P2", short: "Tempo Cama", title: "Pergunta 02 · Tempo até conseguir apagar", kind: "stepper", answerKey: "latencyMin", idealSec: [2, 10], hint: "2º clique rápido." },
+          { page: 3, isQuestion: true, code: "P3", short: "Madrugada", title: "Pergunta 03 · Desperta entre 2h e 4h?", kind: "single", answerKey: "wakeFrequency", idealSec: [2, 10], hint: "3º clique rápido." },
+          { page: 4, isQuestion: false, code: "T04", short: "Loading", title: "Tela 04 · Loading Relâmpago (2,4s)", kind: "loading", answerKey: null, idealSec: [2, 4], hint: "Transição imediata para oferta." },
+          { page: 5, isQuestion: false, isKeyMilestone: true, code: "Oferta", short: "PV R$ 47", title: "Tela 05 · Oferta Direta Personalizada R$ 47", kind: "offer", answerKey: null, idealSec: [12, 90], hint: "Conversão direta para público quente de preço." }
+        ]
+      };
 
       const LABELS = {
-        age: {
-          "18-29": "18 – 29 anos",
-          "30-39": "30 – 39 anos",
-          "40-54": "40 – 54 anos",
-          "55+": "55+ anos"
-        },
+        age: { "18-29": "18 – 29 anos", "30-39": "30 – 39 anos", "40-54": "40 – 54 anos", "55+": "55+ anos" },
         mindState: {
           "40abas": "40 abas abertas pensando no amanhã",
-          exausto: "Corpo moído, mas mente a mil",
-          "3am": "Acorda às 3h da manhã e trava",
+          exausto: "Corpo moído, mas mente/peito acesos",
+          "3am": "Acorda às 3h da manhã e perde o sono",
           demora: "Rola 30+ min até pegar no sono"
         },
         bodyZones: {
-          pensamentos: "Pensamentos repetitivos na cama",
+          pensamentos: "Pensamentos repetitivos",
           ombros: "Maxilar, nuca ou ombros tensos",
           relogio: "Olho no relógio calculando horas",
-          peito: "Peito apertado / coração batendo forte",
-          pernas: "Pernas inquietas rolando no colchão"
+          peito: "Peito aceso / coração forte",
+          pernas: "Pernas inquietas no colchão"
         },
         dayImpact: {
-          foco: "Foco destruído / dia arrastado",
-          humor: "Irritação e falta de paciência",
-          saude: "Ansiedade e saúde cobrando a conta",
-          medo: "Medo e angústia na hora de deitar"
+          foco: "Zumbi à base de café / zero foco",
+          humor: "Sem paciência com quem ama",
+          saude: "Ansiedade e saúde cobrando",
+          medo: "Angústia/solidão na madrugada"
         },
         pastAttempts: {
-          tudo: "Já tentou de tudo (meditação/chuva) s/ efeito",
-          remedios: "Melatonina ou remédios (acorda pesado)",
-          chas: "Chás ou higiene do sono (perde efeito)",
-          primeira: "Buscando método fisiológico pela 1ª vez"
+          tudo: "Meditação/chuva sem efeito",
+          remedios: "Melatonina ou remédios",
+          chas: "Chás ou higiene do sono",
+          primeira: "Buscando método pela 1ª vez"
         },
         barriers: {
-          meditacao: "Zero paciência p/ meditação lenta (20m)",
-          "medo-remedio": "Medo de depender de remédio / ressaca",
-          gominhas: "Já gastou com gominhas sem efeito",
-          telas: "Cérebro hiperestimulado por telas/trabalho",
-          rapido: "Precisa de algo rápido (5 min no escuro)"
-        },
-        goals: {
-          rapido: "Apagar em poucos minutos ao deitar",
-          direto: "Dormir direto sem acordar às 3h",
-          energia: "Acordar disposto(a) e mente limpa",
-          calma: "Desligar ansiedade e aperto no peito",
-          foco: "Render no trabalho sem viver de café"
+          meditacao: "Sem paciência p/ meditação lenta",
+          "medo-remedio": "Medo de viciar em remédio / grogue",
+          gominhas: "Gominhas/melatonina viraram farinha",
+          telas: "Superestimulado de telas/trabalho",
+          rapido: "Precisa de 5 min prático no escuro"
         },
         wakeFrequency: {
-          sempre: "Quase toda noite acorda / levanta moído",
-          "as-vezes": "Às vezes (semanas estressantes)",
-          raramente: "Raramente (luta maior é pegar no sono)"
+          sempre: "Quase toda noite acorda às 3h",
+          "as-vezes": "Às vezes acorda cansado",
+          raramente: "Raramente (luta é pegar no sono)"
         },
         routine: {
-          fora: "Trabalho fora sob pressão e prazos",
-          home: "Home office / empreendedor (não desliga)",
-          familia: "Casa, família e mil pendências mentais",
-          corrida: "Rotina corrida e horários irregulares"
-        },
-        preBedHabit: {
-          celular: "Rola vídeos no celular até o olho arder",
-          tv: "TV ou vídeo ligado p/ distrair a mente",
-          escuro: "Apaga tudo, mas mente dispara no silêncio",
-          relogio: "Tenta relaxar olhando quantas horas faltam"
+          fora: "Chega tarde (noite é único tempo)",
+          familia: "Casa, família e pendências",
+          home: "Trabalha com mente a mil até tarde"
         },
         commitment: {
-          sim: "Sim, me comprometo pelas 7 noites",
-          hoje: "Quero dar play já hoje à noite",
-          duvidas: "Quero ver, ainda tenho dúvidas"
+          hoje: "Quer testar já hoje à noite",
+          sim: "Comprometido por 7 noites",
+          tudo: "É tudo o que mais precisa",
+          duvidas: "Quer ver diagnóstico antes"
         },
-        firstResult: {
-          apagar: "Apagar rápido sem pensar no amanhã",
-          "3am": "Dormir direto sem acordar às 3h",
-          energia: "Levantar com energia no 1º alarme",
-          paz: "Peito calmo e corpo leve ao deitar"
+        betWon: {
+          ganhou: "Sentiu ombros e peito soltarem",
+          leve: "Acalmou em segundos"
+        },
+        countingTrap: {
+          acordado: "Contar segundos mantém acordado",
+          perco: "Se perde na conta e volta a pensar"
         }
       };
 
       const SHORT_LABELS = {
-        mindState: { "40abas": "40 abas abertas", exausto: "Exausto e ligado", "3am": "Despertar 3h", demora: "Demora 30+ min" },
-        dayImpact: { foco: "Foco destruído", humor: "Humor / irritação", saude: "Saúde / ansiedade", medo: "Medo de deitar" },
-        pastAttempts: { tudo: "Tentou tudo", remedios: "Melatonina/remédio", chas: "Chás/higiene", primeira: "1ª vez" },
-        wakeFrequency: { sempre: "Quase toda noite", "as-vezes": "Às vezes", raramente: "Raramente" },
-        routine: { fora: "Trabalho fora", home: "Home office", familia: "Casa e família", corrida: "Rotina corrida" },
-        preBedHabit: { celular: "Celular na cama", tv: "TV / vídeo", escuro: "Mente dispara escuro", relogio: "Conta horas" },
-        commitment: { sim: "Sim, 7 noites", hoje: "Hoje à noite", duvidas: "Com dúvidas" },
-        firstResult: { apagar: "Apagar rápido", "3am": "Sem acordar 3h", energia: "Energia manhã", paz: "Peito calmo" }
+        mindState: { "40abas": "40 abas abertas", exausto: "Exausto e aceso", "3am": "Despertar 3h", demora: "Demora 30+ min" },
+        dayImpact: { foco: "Zumbi / sem foco", humor: "Irritação", saude: "Ansiedade", medo: "Angústia noite" },
+        wakeFrequency: { sempre: "Sempre 3h", "as-vezes": "Às vezes", raramente: "Raramente" }
       };
 
+      /* Simulação realista para explorar a Arena A/B/C/D/E */
       function buildDemoSessions() {
-        let seed = 4219;
+        let seed = 7719;
         const rand = () => {
           seed = (seed * 16807) % 2147483647;
           return (seed - 1) / 2147483646;
         };
-        const pickWeighted = (items) => {
-          const r = rand();
-          let acc = 0;
-          for (const [val, w] of items) {
-            acc += w;
-            if (r <= acc) return val;
-          }
-          return items[items.length - 1][0];
-        };
-
-        const names = ["Mariana", "Carlos", "Fernanda", "Rafael", "Juliana", "Rodrigo", "Patrícia", "Lucas", "Camila", "Bruno", "Aline", "Thiago", "Renata", "André", "Bianca", "Felipe"];
-        const campaigns = [
-          ["01_CBO_ESCALA_NERVO_VAGO", 0.52],
-          ["02_ABO_TESTE_CRIATIVOS", 0.31],
-          ["03_REMARKETING_IG_7D", 0.17]
-        ];
-        const adsetsByCamp = {
-          "01_CBO_ESCALA_NERVO_VAGO": [
-            ["Conj_01_Aberto_28_55", 0.48, 1.15],
-            ["Conj_02_Interesse_TDAH_Ansiedade", 0.34, 1.32],
-            ["Conj_03_Lookalike_1pct_Compradores", 0.18, 1.25]
-          ],
-          "02_ABO_TESTE_CRIATIVOS": [
-            ["Conj_Aberto_Teste_Hooks", 0.60, 0.88],
-            ["Conj_Interesse_Insonia_Melatonina", 0.40, 1.05]
-          ],
-          "03_REMARKETING_IG_7D": [
-            ["Conj_Engajou_IG_Visitou_LP", 1.0, 1.55]
-          ]
-        };
-        const creatives = [
-          ["nativo_01_stories_tarjas_pretas", 0.28, 0.25],
-          ["criativo_04_notas_40_abas", 0.25, 0.22],
-          ["criativo_02_stanford_5min", 0.20, 0.19],
-          ["nativo_03_postit_cabeceira", 0.15, 0.17],
-          ["nativo_05_maike_lanche_r47", 0.12, 0.15]
-        ];
-        const placements = [
-          ["Instagram_Stories", 0.46],
-          ["Instagram_Reels", 0.38],
-          ["Facebook_Reels_Feed", 0.16]
+        const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+        const names = ["Mariana", "Carlos", "Fernanda", "Rafael", "Juliana", "Rodrigo", "Patrícia", "Lucas", "Camila", "Bruno", "Aline", "Thiago"];
+        const variantProfiles = [
+          { v: "A", count: 90, total: 16, startRate: 0.64, midRet: 0.72, icRate: 0.21, convRate: 0.24, camp: "01_CBO_TESTE_TESES", cr: "criativo_04_notas_40_abas" },
+          { v: "B", count: 95, total: 16, startRate: 0.78, midRet: 0.77, icRate: 0.26, convRate: 0.29, camp: "01_CBO_TESTE_TESES", cr: "criativo_cortisol_3h" },
+          { v: "C", count: 75, total: 11, startRate: 0.84, midRet: 0.81, icRate: 0.24, convRate: 0.27, camp: "02_ABO_CORTISOL_SPIN", cr: "nativo_02_texto_puro_quando" },
+          { v: "D", count: 65, total: 12, startRate: 0.81, midRet: 0.74, icRate: 0.33, convRate: 0.35, camp: "02_ABO_EXPERIMENTO", cr: "criativo_02_stanford_5min" },
+          { v: "E", count: 35, total: 5, startRate: 0.88, midRet: 0.90, icRate: 0.31, convRate: 0.28, camp: "03_CRIATIVOS_PRECO_R47", cr: "nativo_01_stories_tarjas_pretas" }
         ];
 
-        const stepPassProb = {
-          1: 0.80, 2: 0.96, 3: 0.96, 4: 0.93, 5: 0.97, 6: 0.96,
-          7: 0.88, 8: 0.97, 9: 0.97, 10: 0.98, 11: 0.95, 12: 0.98, 13: 0.96, 14: 0.98, 15: 0.97,
-          16: 0.96, 17: 0.98, 18: 0.98, 19: 0.97, 20: 0.97, 21: 0.98, 22: 0.96, 23: 0.98,
-          24: 0.93, 25: 0.96, 26: 0.96, 27: 0.91
-        };
-
-        const list = [];
-        for (let i = 0; i < 340; i++) {
-          const camp = pickWeighted(campaigns);
-          const adsetPool = adsetsByCamp[camp];
-          const adset = pickWeighted(adsetPool.map(([n, w]) => [n, w]));
-          const adsetMult = adsetPool.find((x) => x[0] === adset)[2];
-          const cr = pickWeighted(creatives.map(([c, w]) => [c, w]));
-          const crBaseIc = creatives.find((x) => x[0] === cr)[2];
-          const term = pickWeighted(placements);
-          const hour = pickWeighted([[23, 0.24], [1, 0.18], [2, 0.14], [21, 0.16], [15, 0.15], [9, 0.13]]);
-          const isNightOwl = hour >= 22 || hour <= 4;
-
-          let maxPage = 1;
-          const visited = [1];
-          const dwell = {};
-          for (let p = 1; p < 28; p++) {
-            dwell[p] = p === 7 ? 8800 + Math.round(rand() * 4800)
-              : (p === 24 || p === 27) ? 6300 + Math.round(rand() * 1600)
-              : (p === 4 || p === 11 || p === 13) ? 6200 + Math.round(rand() * 3000)
-              : 3200 + Math.round(rand() * 2600);
-            const boost = isNightOwl ? 0.012 : 0;
-            if (rand() <= Math.min(0.99, stepPassProb[p] + boost)) {
-              maxPage = p + 1;
-              visited.push(maxPage);
-            } else {
-              break;
+        const out = [];
+        let idx = 0;
+        variantProfiles.forEach((prof) => {
+          for (let i = 0; i < prof.count; i++) {
+            idx++;
+            let maxPage = 1;
+            const dwell = { 1: 3600 + Math.round(rand() * 3000) };
+            if (rand() < prof.startRate) {
+              maxPage = 2;
+              const perStepPass = Math.pow(prof.midRet, 1 / Math.max(1, prof.total - 2));
+              for (let p = 2; p < prof.total; p++) {
+                dwell[p] = p === 6 && prof.v === "D" ? 14800 : 3400 + Math.round(rand() * 2800);
+                if (rand() < perStepPass) maxPage = p + 1;
+                else break;
+              }
             }
+            const reachedOffer = maxPage >= prof.total;
+            if (reachedOffer) dwell[prof.total] = 28000 + Math.round(rand() * 30000);
+            const checkoutClicked = reachedOffer && rand() < prof.icRate;
+            const purchased = checkoutClicked && rand() < prof.convRate;
+            const purchaseValue = purchased ? (rand() < 0.3 ? 66.9 : 47.0) : 0;
+
+            out.push({
+              id: "demo-" + idx,
+              startedAt: new Date(Date.now() - idx * 24 * 60000).toISOString(),
+              hour: pick([23, 0, 1, 2, 22, 15, 10]),
+              utm_source: "meta",
+              utm_campaign: prof.camp,
+              utm_medium: pick(["Conj_Aberto_28_55", "Conj_Interesse_TDAH_Ansiedade"]),
+              utm_content: prof.cr,
+              utm_term: pick(["Instagram_Stories", "Instagram_Reels"]),
+              variant: prof.v,
+              maxPage,
+              visitedPages: Array.from({ length: maxPage }, (_, k) => k + 1),
+              dwellByPage: dwell,
+              checkoutClicked,
+              purchased,
+              purchaseValue,
+              answers: {
+                _totalSteps: prof.total,
+                _reachedOffer: reachedOffer,
+                name: maxPage >= prof.total - 1 ? names[idx % names.length] : "",
+                age: maxPage >= 2 ? pick(["30-39", "40-54", "18-29", "55+"]) : "",
+                mindState: maxPage >= 2 ? pick(["40abas", "exausto", "3am", "demora"]) : "",
+                bodyZones: ["pensamentos", "ombros"],
+                dayImpact: maxPage >= 4 ? pick(["foco", "humor", "saude"]) : "",
+                pastAttempts: "remedios",
+                barriers: ["meditacao", "gominhas"],
+                wakeFrequency: pick(["sempre", "as-vezes"]),
+                latencyMin: pick([45, 60, 90]),
+                commitment: "hoje",
+                betWon: "ganhou",
+                countingTrap: "acordado"
+              }
+            });
           }
-          if (maxPage !== 28) {
-            dwell[maxPage] = 2400 + Math.round(rand() * 3500);
-          } else {
-            dwell[28] = 26000 + Math.round(rand() * 36000);
-          }
-
-          const icBoost = (isNightOwl ? 1.22 : 0.88) * adsetMult;
-          const checkoutClicked = maxPage === 28 && rand() < Math.min(0.52, crBaseIc * 1.45 * icBoost);
-          const purchased = checkoutClicked && rand() < (isNightOwl ? 0.34 : 0.24);
-          const hasBump = purchased && rand() < 0.32;
-          const purchaseValue = purchased ? (hasBump ? 66.90 : 47.00) : 0;
-
-          const age = pickWeighted([["30-39", 0.36], ["40-54", 0.34], ["18-29", 0.18], ["55+", 0.12]]);
-          const mindState = adset.includes("TDAH")
-            ? pickWeighted([["40abas", 0.60], ["exausto", 0.22], ["3am", 0.11], ["demora", 0.07]])
-            : pickWeighted([["40abas", 0.41], ["exausto", 0.27], ["3am", 0.21], ["demora", 0.11]]);
-          const dayImpact = pickWeighted([["foco", 0.38], ["saude", 0.27], ["humor", 0.21], ["medo", 0.14]]);
-          const pastAttempts = pickWeighted([["tudo", 0.41], ["remedios", 0.29], ["chas", 0.19], ["primeira", 0.11]]);
-          const wakeFrequency = pickWeighted([["sempre", 0.48], ["as-vezes", 0.36], ["raramente", 0.16]]);
-          const routine = pickWeighted([["home", 0.37], ["fora", 0.31], ["corrida", 0.18], ["familia", 0.14]]);
-          const preBedHabit = pickWeighted([["escuro", 0.39], ["celular", 0.33], ["relogio", 0.16], ["tv", 0.12]]);
-          const commitment = pickWeighted([["hoje", 0.49], ["sim", 0.41], ["duvidas", 0.10]]);
-          const firstResult = pickWeighted([["apagar", 0.44], ["3am", 0.24], ["energia", 0.19], ["paz", 0.13]]);
-
-          const bodyZones = [];
-          if (maxPage >= 4) {
-            bodyZones.push("pensamentos");
-            if (rand() < 0.66) bodyZones.push("ombros");
-            if (rand() < 0.54) bodyZones.push("relogio");
-            if (rand() < 0.44) bodyZones.push("peito");
-            if (rand() < 0.27) bodyZones.push("pernas");
-          }
-
-          const barriers = [];
-          if (maxPage >= 11) {
-            if (rand() < 0.72) barriers.push("meditacao");
-            if (rand() < 0.63) barriers.push("medo-remedio");
-            if (rand() < 0.58) barriers.push("rapido");
-            if (rand() < 0.48) barriers.push("telas");
-            if (rand() < 0.38) barriers.push("gominhas");
-            if (!barriers.length) barriers.push("rapido");
-          }
-
-          const goals = [];
-          if (maxPage >= 13) {
-            if (rand() < 0.81) goals.push("rapido");
-            if (rand() < 0.63) goals.push("energia");
-            if (rand() < 0.55) goals.push("direto");
-            if (rand() < 0.47) goals.push("calma");
-            if (!goals.length) goals.push("rapido");
-          }
-
-          const latencyMin = purchased ? 75 + Math.round(rand() * 35) : 45 + Math.round(rand() * 40);
-          const hoursSlept = Math.round((4.5 + rand() * 2.0) * 2) / 2;
-          const minsAgo = i * 37 + Math.round(rand() * 22);
-
-          list.push({
-            id: "demo-" + i,
-            startedAt: new Date(Date.now() - minsAgo * 60000).toISOString(),
-            hour,
-            utm_source: "meta",
-            utm_campaign: camp,
-            utm_medium: adset,
-            utm_content: cr,
-            utm_term: term,
-            maxPage,
-            visitedPages: visited,
-            dwellByPage: dwell,
-            checkoutClicked,
-            purchased,
-            purchaseValue,
-            answers: {
-              name: maxPage > 7 ? names[i % names.length] : "",
-              age: maxPage > 2 ? age : "",
-              mindState: maxPage > 3 ? mindState : "",
-              bodyZones: maxPage > 4 ? bodyZones : [],
-              dayImpact: maxPage > 8 ? dayImpact : "",
-              pastAttempts: maxPage > 9 ? pastAttempts : "",
-              barriers: maxPage > 11 ? barriers : [],
-              goals: maxPage > 13 ? goals : [],
-              wakeFrequency: maxPage > 14 ? wakeFrequency : "",
-              latencyMin,
-              hoursSlept,
-              desiredLatencyMin: 10,
-              routine: maxPage > 19 ? routine : "",
-              preBedHabit: maxPage > 20 ? preBedHabit : "",
-              commitment: maxPage > 22 ? commitment : "",
-              firstResult: maxPage > 23 ? firstResult : ""
-            }
-          });
-        }
-        return list;
+        });
+        return out;
       }
 
       const DEMO_DATA = buildDemoSessions();
       let cloudSessions = [];
       let cloudStatusMsg = "";
       let currentMode = "cloud"; // "cloud" | "demo" | "live"
-      let currentMainTab = "quiz"; // "quiz" | "leads" | "utms"
-      let currentCohort = "all"; // "all" | "started" | "offer_drop" | "buyers" | "paid"
-      let stepViewMode = "questions"; // "questions" | "all"
-      let metricMode = "answered"; // "answered" | "reached"
-      let pctBaseMode = "visitors"; // "visitors" | "starters"
-      let selectedInspectorPage = 2; // Default: Pergunta 1 (Tela 02)
+      let currentMainTab = "arena"; // "arena" | "quiz" | "leads" | "utms"
+      let currentVarFilter = "ALL"; // "ALL" | "A" | "B" | "C" | "D" | "E"
+      let currentCohort = "all";
+      let stepViewMode = "questions";
+      let metricMode = "answered";
+      let pctBaseMode = "visitors";
+      let selectedInspectorPage = 1;
       let expandedTablePages = {};
       let leadSearchQuery = "";
       let currentUtmDim = "utm_campaign";
       let drillFilter = null;
+      let liveWeights = { A: 50, B: 50, C: 0, D: 0, E: 0 };
 
       const whSpan = document.getElementById("hublaWebhookUrl");
       if (whSpan && window.location.origin.startsWith("http")) {
@@ -1715,90 +1674,40 @@
         return "R$ " + Number(val || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
-      /* Verifica se o lead efetivamente respondeu/concluiu a etapa p */
-      function hasCompletedStep(session, page) {
-        const mp = session.maxPage || 1;
-        if (page === 28) return !!session.checkoutClicked;
-        if (mp > page) return true;
-        const a = session.answers || {};
-        switch (page) {
-          case 2: return !!a.age;
-          case 3: return !!a.mindState;
-          case 4: return Array.isArray(a.bodyZones) && a.bodyZones.length > 0 && mp > 4;
-          case 7: return !!(a.name && String(a.name).trim()) && mp > 7;
-          case 8: return !!a.dayImpact;
-          case 9: return !!a.pastAttempts;
-          case 11: return Array.isArray(a.barriers) && a.barriers.length > 0 && mp > 11;
-          case 13: return Array.isArray(a.goals) && a.goals.length > 0 && mp > 13;
-          case 14: return !!a.wakeFrequency;
-          case 19: return !!a.routine;
-          case 20: return !!a.preBedHabit;
-          case 22: return !!a.commitment;
-          case 23: return !!a.firstResult;
-          default: return false;
-        }
+      function getSessionTotalSteps(s) {
+        const explicit = Number(s.answers?._totalSteps);
+        if (explicit > 0) return explicit;
+        const v = (s.variant || "A").toUpperCase();
+        if (s.maxPage > 16) return 28; // Sessões históricas v1 de 28 telas
+        return VARIANT_CATALOG[v]?.totalSteps || 16;
       }
 
-      function hasReachedStep(session, page) {
-        return (session.maxPage || 1) >= page;
+      function isSessionStarted(s) {
+        return (s.maxPage || 1) >= 2;
       }
 
-      /* Extrai a distribuição de respostas de qualquer pergunta */
-      function getAnswerBreakdownForPage(sessions, page) {
-        const meta = STEP_BY_PAGE[page];
-        if (!meta || !meta.answerKey) return null;
-        const key = meta.answerKey;
-        const counts = {};
-        let respondents = 0;
+      function isSessionQualified(s) {
+        const tot = getSessionTotalSteps(s);
+        return (s.maxPage || 1) >= Math.max(2, Math.ceil(tot / 2));
+      }
 
-        sessions.forEach((s) => {
-          if (!hasReachedStep(s, page)) return;
-          const a = s.answers || {};
-          const val = a[key];
+      function isSessionOfferReached(s) {
+        if (s.answers?._reachedOffer === true) return true;
+        const tot = getSessionTotalSteps(s);
+        return (s.maxPage || 1) >= tot;
+      }
 
-          if (meta.kind === "multi") {
-            if (Array.isArray(val) && val.length > 0) {
-              respondents++;
-              val.forEach((item) => { counts[item] = (counts[item] || 0) + 1; });
+      async function fetchAbWeights() {
+        try {
+          const r = await fetch("/api/ab-config");
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.weights) {
+              liveWeights = { A: 0, B: 0, C: 0, D: 0, E: 0, ...d.weights };
+              renderAbWeightsCards();
             }
-          } else if (meta.kind === "input") {
-            if (val && String(val).trim()) {
-              respondents++;
-              counts["Preencheu o nome"] = (counts["Preencheu o nome"] || 0) + 1;
-            }
-          } else if (meta.kind === "stepper") {
-            if (hasCompletedStep(s, page) && val !== undefined && val !== "") {
-              respondents++;
-              let bucket = String(val);
-              if (key === "latencyMin") {
-                const n = Number(val);
-                bucket = n <= 30 ? "Até 30 min na cama" : n <= 60 ? "35 a 60 min na cama" : n <= 90 ? "65 a 90 min na cama" : "Mais de 90 min na cama";
-              } else if (key === "hoursSlept") {
-                const n = Number(val);
-                bucket = n <= 4.5 ? "Até 4,5h por noite" : n <= 6.0 ? "5h a 6h por noite" : "6,5h+ por noite";
-              } else if (key === "desiredLatencyMin") {
-                const n = Number(val);
-                bucket = n <= 10 ? "Meta: apagar em 5–10 min" : n <= 15 ? "Meta: apagar em 11–15 min" : "Meta: 16+ min";
-              }
-              counts[bucket] = (counts[bucket] || 0) + 1;
-            }
-          } else if (val) {
-            respondents++;
-            counts[val] = (counts[val] || 0) + 1;
           }
-        });
-
-        const dict = LABELS[key] || {};
-        const items = Object.entries(counts)
-          .map(([k, c]) => ({
-            key: k,
-            label: dict[k] || k,
-            count: c,
-            pct: respondents > 0 ? (c / respondents) * 100 : 0
-          }))
-          .sort((a, b) => b.count - a.count);
-
-        return { respondents, items };
+        } catch {}
       }
 
       async function loadCloudData(explicitPin) {
@@ -1820,18 +1729,18 @@
           if (r.status === 401) {
             localStorage.removeItem(PIN_STORAGE_KEY);
             pinBox.style.display = "block";
-            pinMsg.innerHTML = `<span style="color: #ffd84a; font-weight: 700;">Senha incorreta!</span> Confira o valor configurado em <strong>ADMIN_PIN</strong> nas variáveis da Vercel.`;
+            pinMsg.innerHTML = `<span style="color: #ffd84a; font-weight: 700;">Senha incorreta!</span> Confira o valor salvo em <strong>ADMIN_PIN</strong> na Vercel.`;
             renderAll();
             return;
           }
-          if (!r.ok) throw new Error("API indisponível neste ambiente");
+          if (!r.ok) throw new Error("API indisponível localmente");
           localStorage.setItem(PIN_STORAGE_KEY, savedPin);
           pinBox.style.display = "none";
           const data = await r.json();
           cloudSessions = Array.isArray(data.sessions) ? data.sessions : [];
           cloudStatusMsg = data.configured === false ? " (Conecte o Supabase na Vercel)" : "";
           renderAll();
-        } catch (err) {
+        } catch {
           currentMode = "demo";
           pinBox.style.display = "none";
           syncModeButtons();
@@ -1855,11 +1764,7 @@
       }
 
       function getLiveSessions() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        } catch (e) {
-          return [];
-        }
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
       }
 
       function getBaseSessions() {
@@ -1868,155 +1773,189 @@
         return getLiveSessions();
       }
 
-      function getFilteredSessions() {
+      function getCohortFilteredSessions(ignoreVarFilter) {
         let raw = getBaseSessions();
+        if (!ignoreVarFilter && currentVarFilter !== "ALL") {
+          raw = raw.filter((s) => ((s.variant || "A").toUpperCase()) === currentVarFilter);
+        }
         if (drillFilter) {
           raw = raw.filter((s) => (s[drillFilter.key] || "direto") === drillFilter.value);
         }
-        if (currentCohort === "started") return raw.filter((s) => (s.maxPage || 1) >= 2);
+        if (currentCohort === "started") return raw.filter(isSessionStarted);
         if (currentCohort === "paid") return raw.filter((s) => s.purchased);
         if (currentCohort === "buyers") return raw.filter((s) => s.checkoutClicked);
-        if (currentCohort === "offer_drop") return raw.filter((s) => (s.maxPage || 1) >= 28 && !s.checkoutClicked);
+        if (currentCohort === "offer_drop") return raw.filter((s) => isSessionOfferReached(s) && !s.checkoutClicked);
         return raw;
       }
 
-      function renderRankList(containerId, countsMap, labelDict, totalBase, barClass) {
-        const el = document.getElementById(containerId);
-        const entries = Object.entries(countsMap)
-          .filter(([, c]) => c > 0)
-          .sort((a, b) => b[1] - a[1]);
+      /* Renderizar Cartões de Peso do Sorteio A/B/C/D/E */
+      function renderAbWeightsCards() {
+        const origin = window.location.origin.startsWith("http") ? window.location.origin : "https://segredo-nervo-vago.vercel.app";
+        const totalW = Object.values(liveWeights).reduce((a, b) => a + (Number(b) || 0), 0) || 1;
+        const wrap = document.getElementById("abWeightsCards");
 
-        if (!entries.length) {
-          el.innerHTML = `<p style="font-size: 13px; color: var(--ink-muted);">Sem respostas registradas neste filtro ainda.</p>`;
-          return entries;
-        }
+        wrap.innerHTML = ["A", "B", "C", "D", "E"].map((k) => {
+          const cat = VARIANT_CATALOG[k];
+          const w = Number(liveWeights[k] || 0);
+          const sharePct = w > 0 ? Math.round((w / totalW) * 100) : 0;
+          const fullUrl = origin + cat.path;
 
-        const denom = Math.max(1, totalBase);
-        el.innerHTML = entries.map(([key, count]) => {
-          const pct = Math.min(100, (count / denom) * 100);
-          const title = labelDict[key] || key;
           return `
-            <div class="rank-item">
-              <div class="rank-top">
-                <span>${escapeHtml(title)}</span>
-                <span class="rank-pct num">${pct.toFixed(1).replace(".", ",")}% (${count})</span>
+            <div class="ab-card ${w > 0 ? "active-split" : ""}">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                  <span style="font-family: var(--font-display); font-size: 13.5px; font-weight: 800; color: var(--ink);">${cat.short}</span>
+                  <span class="bench-tag ${w > 0 ? "ok" : "neutral"} num">${sharePct}% do tráfego</span>
+                </div>
+                <p style="font-size: 12px; color: var(--ink-secondary); margin-top: 5px; line-height: 1.38;">
+                  ${escapeHtml(cat.thesis)}
+                </p>
               </div>
-              <div class="rank-track">
-                <div class="rank-bar ${barClass || ""}" style="width: ${pct.toFixed(1)}%;"></div>
+
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <label for="wInput_${k}" style="font-size: 12px; font-weight: 700; color: var(--ink-muted);">Peso sorteio:</label>
+                  <input type="number" min="0" max="100" step="5" id="wInput_${k}" data-wkey="${k}" class="weight-input num" value="${w}" />
+                </div>
+
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" class="action-btn light copy-var-url" data-url="${escapeHtml(fullUrl)}" style="flex: 1; justify-content: center; padding: 6px 8px; font-size: 12px;">
+                    Copiar ${cat.path}
+                  </button>
+                  <a href="${cat.path}" target="_blank" rel="noopener" class="action-btn light" style="padding: 6px 9px; font-size: 12px;">Abrir</a>
+                </div>
               </div>
             </div>
           `;
         }).join("");
-        return entries;
-      }
 
-      function getTopPainForGroup(groupSessions) {
-        const counts = {};
-        groupSessions.forEach((s) => {
-          const m = s.answers?.mindState;
-          if (m) counts[m] = (counts[m] || 0) + 1;
+        wrap.querySelectorAll(".weight-input").forEach((inp) => {
+          inp.oninput = () => {
+            const key = inp.dataset.wkey;
+            liveWeights[key] = Math.max(0, Math.min(100, parseInt(inp.value || "0", 10) || 0));
+          };
         });
-        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-        if (!sorted.length) return "—";
-        return SHORT_LABELS.mindState[sorted[0][0]] || sorted[0][0];
+
+        wrap.querySelectorAll(".copy-var-url").forEach((btn) => {
+          btn.onclick = () => {
+            navigator.clipboard?.writeText(btn.dataset.url);
+            const orig = btn.textContent;
+            btn.textContent = "Copiado!";
+            setTimeout(() => { btn.textContent = orig; }, 1400);
+          };
+        });
       }
 
-      function classifyDwell(avgSec, idealRange) {
-        if (!avgSec || avgSec <= 0) return { label: "—", cls: "neutral" };
-        const [minS, maxS] = idealRange || [2, 15];
-        if (avgSec < minS) return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Passou rápido`, cls: "warn" };
-        if (avgSec > maxS) return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Lento/Atrito`, cls: "warn" };
-        return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Boa leitura`, cls: "ok" };
-      }
+      document.querySelectorAll(".preset-ab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const [a, b, c, d, e] = btn.dataset.preset.split(",").map(Number);
+          liveWeights = { A: a, B: b, C: c, D: d, E: e };
+          renderAbWeightsCards();
+        };
+      });
 
-      function renderStepInspector(sessions, totalVisitors, totalStarters, allStepStats) {
-        const box = document.getElementById("stepInspectorBox");
-        const st = allStepStats.find((x) => x.page === selectedInspectorPage) || allStepStats[1] || allStepStats[0];
-        if (!st || totalVisitors === 0) {
-          box.innerHTML = `
-            <div>
-              <h3 style="font-family: var(--font-display); font-size: 15.5px; font-weight: 800;">Raio-X da Pergunta</h3>
-              <p style="font-size: 13.5px; color: var(--ink-muted); margin-top: 4px;">Assim que os primeiros visitantes entrarem neste recorte, clique em qualquer coluna acima para ver quantas pessoas responderam, quantas saíram e as respostas mais clicadas.</p>
-            </div>
-          `;
+      document.getElementById("saveAbWeightsBtn").onclick = async () => {
+        const statusEl = document.getElementById("abSaveStatus");
+        const pin = localStorage.getItem(PIN_STORAGE_KEY) || "";
+        if (!pin) {
+          document.getElementById("pinAuthBox").style.display = "block";
+          statusEl.style.color = "var(--pain)";
+          statusEl.textContent = "Digite seu ADMIN_PIN acima primeiro!";
           return;
         }
-
-        const meta = st.meta;
-        const breakdown = getAnswerBreakdownForPage(sessions, st.page);
-        const dropStatus = st.lossPct > 5
-          ? `<span class="bench-tag bad">Perda de -${st.lossPct.toFixed(1).replace(".", ",")}% (Acima do teto de 5%)</span>`
-          : `<span class="bench-tag ok">Perda controlada de -${st.lossPct.toFixed(1).replace(".", ",")}% (Dentro da meta &le; 5%)</span>`;
-
-        let rightColHtml = "";
-        if (breakdown && breakdown.items.length > 0) {
-          rightColHtml = `
-            <div>
-              <div style="font-family: var(--font-display); font-size: 14px; font-weight: 800; margin-bottom: 10px;">
-                Distribuição das Respostas (${breakdown.respondents} responderam)
-              </div>
-              <div class="rank-list">
-                ${breakdown.items.map((it) => `
-                  <div class="rank-item">
-                    <div class="rank-top">
-                      <span>${escapeHtml(it.label)}</span>
-                      <span class="rank-pct num">${it.pct.toFixed(1).replace(".", ",")}% (${it.count})</span>
-                    </div>
-                    <div class="rank-track">
-                      <div class="rank-bar" style="width: ${Math.min(100, it.pct).toFixed(1)}%;"></div>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          `;
-        } else {
-          rightColHtml = `
-            <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;">
-              <div style="font-family: var(--font-display); font-size: 14px; font-weight: 800; margin-bottom: 6px;">
-                Diagnóstico de Comportamento Nesta Tela
-              </div>
-              <p style="font-size: 13px; color: var(--ink-secondary); line-height: 1.5;">
-                Esta é uma tela de transição/construção de valor (sem alternativa de múltipla escolha). Verifique o <strong>tempo médio de leitura (${st.avgSec > 0 ? st.avgSec.toFixed(1).replace(".", ",") + "s" : "—"})</strong>: se o lead avança em menos de 2s, ele não está lendo o argumento; se a perda passar de 5%, enxugue o texto da tela.
-              </p>
-            </div>
-          `;
+        statusEl.style.color = "var(--ink-muted)";
+        statusEl.textContent = "Salvando na Vercel/Supabase...";
+        try {
+          const resp = await fetch("/api/ab-config", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-admin-pin": pin },
+            body: JSON.stringify({ weights: liveWeights })
+          });
+          if (resp.ok) {
+            renderAbWeightsCards();
+            statusEl.style.color = "var(--go)";
+            statusEl.textContent = "Sorteio atualizado ao vivo!";
+            setTimeout(() => { statusEl.textContent = ""; }, 3500);
+          } else {
+            statusEl.style.color = "var(--pain)";
+            statusEl.textContent = "Erro ao salvar (verifique seu PIN).";
+          }
+        } catch {
+          statusEl.style.color = "var(--pain)";
+          statusEl.textContent = "Disponível apenas no link oficial da Vercel.";
         }
+      };
 
-        box.innerHTML = `
-          <div>
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-              <span class="bench-tag neutral num">Tela ${String(st.page).padStart(2, "0")}/28</span>
-              ${dropStatus}
-            </div>
-            <h3 style="font-family: var(--font-display); font-size: 16.5px; font-weight: 800; color: var(--ink);">
-              ${escapeHtml(meta.title)}
-            </h3>
-            <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 5px; line-height: 1.48;">
-              ${escapeHtml(meta.hint)}
-            </p>
+      function classifyDwell(avgSec, idealRange) {
+        if (!avgSec || avgSec <= 0) return { label: "—" };
+        const [minS, maxS] = idealRange || [2, 15];
+        if (avgSec < minS) return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Rápido` };
+        if (avgSec > maxS) return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Lento` };
+        return { label: `${avgSec.toFixed(1).replace(".", ",")}s · Boa leitura` };
+      }
 
-            <div class="inspector-stats">
-              <div class="mini-stat">
-                <div class="mini-stat-label">Chegaram na Tela</div>
-                <div class="mini-stat-val num">${st.reached} <span style="font-size: 12.5px; color: var(--ink-muted);">(${pctStr(st.reached, totalVisitors)})</span></div>
+      function getAnswerBreakdown(sessions, meta) {
+        if (!meta || !meta.answerKey) return null;
+        const key = meta.answerKey;
+        const counts = {};
+        let respondents = 0;
+
+        sessions.forEach((s) => {
+          if ((s.maxPage || 1) < meta.page) return;
+          const val = (s.answers || {})[key];
+          if (meta.kind === "multi") {
+            if (Array.isArray(val) && val.length > 0) {
+              respondents++;
+              val.forEach((item) => { counts[item] = (counts[item] || 0) + 1; });
+            }
+          } else if (meta.kind === "input") {
+            if (val && String(val).trim()) {
+              respondents++;
+              counts["Informou o nome"] = (counts["Informou o nome"] || 0) + 1;
+            } else if ((s.maxPage || 1) > meta.page) {
+              respondents++;
+              counts["Pulou o nome"] = (counts["Pulou o nome"] || 0) + 1;
+            }
+          } else if (meta.kind === "stepper") {
+            if ((s.maxPage || 1) > meta.page && val !== undefined) {
+              respondents++;
+              const n = Number(val);
+              const b = n <= 35 ? "Até 35 min na cama" : n <= 65 ? "40 a 65 min na cama" : "Mais de 70 min na cama";
+              counts[b] = (counts[b] || 0) + 1;
+            }
+          } else if (val) {
+            respondents++;
+            counts[val] = (counts[val] || 0) + 1;
+          }
+        });
+
+        const dict = LABELS[key] || {};
+        const items = Object.entries(counts)
+          .map(([k, c]) => ({ label: dict[k] || k, count: c, pct: respondents > 0 ? (c / respondents) * 100 : 0 }))
+          .sort((a, b) => b.count - a.count);
+        return { respondents, items };
+      }
+
+      function renderRankList(containerId, countsMap, labelDict, totalBase, barClass) {
+        const el = document.getElementById(containerId);
+        const entries = Object.entries(countsMap).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
+        if (!entries.length) {
+          el.innerHTML = `<p style="font-size: 13px; color: var(--ink-muted);">Sem respostas registradas neste recorte ainda.</p>`;
+          return;
+        }
+        const denom = Math.max(1, totalBase);
+        el.innerHTML = entries.map(([k, count]) => {
+          const pct = Math.min(100, (count / denom) * 100);
+          return `
+            <div class="rank-item">
+              <div class="rank-top">
+                <span>${escapeHtml(labelDict[k] || k)}</span>
+                <span class="rank-pct num">${pct.toFixed(1).replace(".", ",")}% (${count})</span>
               </div>
-              <div class="mini-stat">
-                <div class="mini-stat-label">${st.page === 28 ? "Clicaram Checkout" : "Responderam / Avançaram"}</div>
-                <div class="mini-stat-val num" style="color: var(--brand);">${st.completed} <span style="font-size: 12.5px; color: var(--ink-muted);">(${pctStr(st.completed, totalVisitors)})</span></div>
-              </div>
-              <div class="mini-stat">
-                <div class="mini-stat-label">${st.page === 28 ? "Saíram s/ Clicar IC" : "Saíram Nesta Etapa"}</div>
-                <div class="mini-stat-val num" style="color: ${st.exitedHere > 0 ? "var(--pain)" : "var(--go)"};">-${st.exitedHere}</div>
-              </div>
-              <div class="mini-stat">
-                <div class="mini-stat-label">Tempo Médio</div>
-                <div class="mini-stat-val num">${st.avgSec > 0 ? st.avgSec.toFixed(1).replace(".", ",") + "s" : "—"}</div>
-              </div>
+              <div class="rank-track"><div class="rank-bar ${barClass || ""}" style="width: ${pct.toFixed(1)}%;"></div></div>
             </div>
-          </div>
-          ${rightColHtml}
-        `;
+          `;
+        }).join("");
       }
 
       function renderAll() {
@@ -2025,594 +1964,499 @@
         document.getElementById("clearLiveBtn").style.display = currentMode === "live" && liveSessions.length > 0 ? "inline-flex" : "none";
 
         const allInMode = getBaseSessions();
-        const sessions = getFilteredSessions();
-        const modeLabel = currentMode === "cloud" ? "Produção (Supabase)" + cloudStatusMsg : currentMode === "demo" ? "Simulação de Escala (340 leads)" : "Testes Neste Navegador";
+        const sessions = getCohortFilteredSessions(false);
+        const modeLabel = currentMode === "cloud" ? "Produção (Supabase)" + cloudStatusMsg : currentMode === "demo" ? "Simulação da Arena (360)" : "Testes Neste Navegador";
+        const varLabel = currentVarFilter === "ALL" ? "Todas as Versões" : VARIANT_CATALOG[currentVarFilter].short;
 
         document.getElementById("activeFilterSummary").textContent =
-          `Exibindo ${sessions.length} de ${allInMode.length} sessões · ${modeLabel}`;
+          `${varLabel} · ${sessions.length} de ${allInMode.length} sessões · ${modeLabel}`;
 
-        /* Métricas Oficiais Padrão Inlead */
+        /* Métricas Globais do Recorte Selecionado */
         const totalVisitors = sessions.length;
-        const leadsAcquired = sessions.filter((s) => (s.maxPage || 1) >= 2).length;
+        const leadsAcquired = sessions.filter(isSessionStarted).length;
         const interactionRate = totalVisitors > 0 ? (leadsAcquired / totalVisitors) * 100 : 0;
-        const qualifiedLeads = sessions.filter((s) => (s.maxPage || 1) >= 14).length; // +50% das 28 etapas
-        const fullFlowsOffer = sessions.filter((s) => (s.maxPage || 1) >= 28).length; // Chegaram na última fase (T28)
+        const qualifiedLeads = sessions.filter(isSessionQualified).length;
+        const fullFlowsOffer = sessions.filter(isSessionOfferReached).length;
         const retentionFromLeads = leadsAcquired > 0 ? (fullFlowsOffer / leadsAcquired) * 100 : 0;
-        const retentionFromTop = totalVisitors > 0 ? (fullFlowsOffer / totalVisitors) * 100 : 0;
         const clickedIc = sessions.filter((s) => s.checkoutClicked).length;
         const passCheckoutFromOffer = fullFlowsOffer > 0 ? (clickedIc / fullFlowsOffer) * 100 : 0;
-        const passCheckoutFromTop = totalVisitors > 0 ? (clickedIc / totalVisitors) * 100 : 0;
         const paidCount = sessions.filter((s) => s.purchased).length;
         const checkoutConvRate = clickedIc > 0 ? (paidCount / clickedIc) * 100 : 0;
         const totalRevenue = sessions.reduce((acc, s) => acc + (s.purchaseValue || 0), 0);
-
-        /* 7-Card Scoreboard com Semáforo Automático das Metas */
-        const interBadge = totalVisitors === 0
-          ? `<span class="bench-tag neutral">Meta: &ge; 70%</span>`
-          : interactionRate >= 70
-            ? `<span class="bench-tag ok">Acima de 70% (OK)</span>`
-            : `<span class="bench-tag bad">Abaixo de 70% (Alerta)</span>`;
-
-        const retBadge = leadsAcquired === 0
-          ? `<span class="bench-tag neutral">Meta: &ge; 60%</span>`
-          : retentionFromLeads >= 60
-            ? `<span class="bench-tag ok">Meta &ge; 60% batida</span>`
-            : `<span class="bench-tag bad">Abaixo de 60%</span>`;
-
-        const icBadge = fullFlowsOffer === 0
-          ? `<span class="bench-tag neutral">Meta: &ge; 15%</span>`
-          : passCheckoutFromOffer >= 15
-            ? `<span class="bench-tag ok">Meta &ge; 15% batida</span>`
-            : `<span class="bench-tag bad">Abaixo de 15%</span>`;
-
-        const saleBadge = clickedIc === 0
-          ? `<span class="bench-tag neutral">Meta: &ge; 15%</span>`
-          : checkoutConvRate >= 30
-            ? `<span class="bench-tag ok">Oferta Top (&ge; 30%)</span>`
-            : checkoutConvRate >= 15
-              ? `<span class="bench-tag ok">Dentro da Meta (&ge; 15%)</span>`
-              : `<span class="bench-tag warn">Abaixo de 15%</span>`;
 
         document.getElementById("kpiLedger").innerHTML = `
           <div class="ledger-cell">
             <div class="ledger-head"><span>Visitantes</span></div>
             <div class="ledger-val num">${totalVisitors}</div>
-            <div class="ledger-sub">Acessaram a Tela 01</div>
-            <span class="bench-tag neutral num">100% do tráfego</span>
+            <div class="ledger-sub">${escapeHtml(varLabel)}</div>
+            <span class="bench-tag neutral num">100% do recorte</span>
           </div>
 
           <div class="ledger-cell">
             <div class="ledger-head"><span>Leads Adquiridos</span></div>
             <div class="ledger-val num">${leadsAcquired}</div>
-            <div class="ledger-sub">Iniciaram na Pergunta 1</div>
-            <span class="bench-tag neutral num">Saíram na Capa: ${Math.max(0, totalVisitors - leadsAcquired)}</span>
+            <div class="ledger-sub">Avançaram da Tela 01</div>
+            <span class="bench-tag neutral num">Saíram T01: ${Math.max(0, totalVisitors - leadsAcquired)}</span>
           </div>
 
           <div class="ledger-cell">
             <div class="ledger-head"><span>Taxa de Interação</span></div>
             <div class="ledger-val num" style="color: ${totalVisitors && interactionRate < 70 ? "var(--pain)" : "var(--ink)"};">${pctStr(leadsAcquired, totalVisitors)}</div>
-            <div class="ledger-sub">Visitantes que interagiram</div>
-            ${interBadge}
+            <div class="ledger-sub">Meta da aula: &ge; 70%</div>
+            ${totalVisitors === 0 ? `<span class="bench-tag neutral">Meta &ge; 70%</span>` : interactionRate >= 70 ? `<span class="bench-tag ok">Acima de 70% (OK)</span>` : `<span class="bench-tag bad">Abaixo de 70%</span>`}
           </div>
 
           <div class="ledger-cell">
             <div class="ledger-head"><span>Leads Qualificados</span></div>
             <div class="ledger-val num">${qualifiedLeads}</div>
-            <div class="ledger-sub num">+50% do quiz (${pctStr(qualifiedLeads, totalVisitors)})</div>
+            <div class="ledger-sub num">+50% das etapas (${pctStr(qualifiedLeads, totalVisitors)})</div>
             <span class="bench-tag neutral num">${pctStr(qualifiedLeads, leadsAcquired)} dos iniciados</span>
           </div>
 
           <div class="ledger-cell">
-            <div class="ledger-head"><span>Fluxos Completos (PV)</span></div>
+            <div class="ledger-head"><span>Retenção Oferta (PV)</span></div>
             <div class="ledger-val num">${fullFlowsOffer}</div>
-            <div class="ledger-sub num">Retenção: <strong>${pctStr(fullFlowsOffer, leadsAcquired)}</strong> (${pctStr(fullFlowsOffer, totalVisitors)} total)</div>
-            ${retBadge}
+            <div class="ledger-sub num"><strong>${pctStr(fullFlowsOffer, leadsAcquired)}</strong> dos leads (${pctStr(fullFlowsOffer, totalVisitors)} total)</div>
+            ${leadsAcquired === 0 ? `<span class="bench-tag neutral">Meta &ge; 60%</span>` : retentionFromLeads >= 60 ? `<span class="bench-tag ok">Meta &ge; 60% OK</span>` : `<span class="bench-tag bad">Abaixo de 60%</span>`}
           </div>
 
           <div class="ledger-cell">
             <div class="ledger-head"><span>Passam p/ Checkout</span></div>
             <div class="ledger-val num" style="color: var(--brand);">${clickedIc}</div>
-            <div class="ledger-sub num"><strong>${pctStr(clickedIc, fullFlowsOffer)}</strong> da PV · ${pctStr(clickedIc, totalVisitors)} do topo</div>
-            ${icBadge}
+            <div class="ledger-sub num"><strong>${pctStr(clickedIc, fullFlowsOffer)}</strong> da PV · ${pctStr(clickedIc, totalVisitors)} total</div>
+            ${fullFlowsOffer === 0 ? `<span class="bench-tag neutral">Meta &ge; 15%</span>` : passCheckoutFromOffer >= 15 ? `<span class="bench-tag ok">Meta &ge; 15% OK</span>` : `<span class="bench-tag bad">Abaixo de 15%</span>`}
           </div>
 
           <div class="ledger-cell">
-            <div class="ledger-head"><span>Conversão Checkout</span></div>
+            <div class="ledger-head"><span>Conversão &amp; Receita</span></div>
             <div class="ledger-val num" style="color: var(--go);">${paidCount} <span style="font-size: 14px;">(${pctStr(paidCount, clickedIc)})</span></div>
             <div class="ledger-sub num" style="font-weight: 700; color: var(--go);">${moneyBRL(totalRevenue)}</div>
-            ${saleBadge}
+            ${clickedIc === 0 ? `<span class="bench-tag neutral">Meta &ge; 15%</span>` : checkoutConvRate >= 30 ? `<span class="bench-tag ok">Oferta Top (&ge; 30%)</span>` : checkoutConvRate >= 15 ? `<span class="bench-tag ok">Dentro da Meta</span>` : `<span class="bench-tag warn">Abaixo de 15%</span>`}
           </div>
         `;
 
-        /* Alternar Abas Principais */
+        /* Alternar Abas */
+        document.getElementById("tabArenaView").style.display = currentMainTab === "arena" ? "flex" : "none";
         document.getElementById("tabQuizView").style.display = currentMainTab === "quiz" ? "flex" : "none";
         document.getElementById("tabLeadsView").style.display = currentMainTab === "leads" ? "flex" : "none";
         document.getElementById("tabUtmsView").style.display = currentMainTab === "utms" ? "flex" : "none";
 
-        /* Calcular Estatísticas Completas das 28 Telas */
-        const allStepStats = STEPS_META.map((meta) => {
-          const p = meta.page;
-          const reached = sessions.filter((s) => hasReachedStep(s, p)).length;
-          const completed = sessions.filter((s) => hasCompletedStep(s, p)).length;
-          const exitedHere = Math.max(0, reached - completed);
-          const lossPct = reached > 0 ? (exitedHere / reached) * 100 : 0;
-          const dwellers = sessions.filter((s) => s.dwellByPage && s.dwellByPage[p] > 0);
-          const avgSec = dwellers.length ? dwellers.reduce((a, s) => a + s.dwellByPage[p], 0) / dwellers.length / 1000 : 0;
-          return {
-            page: p,
-            meta,
-            reached,
-            completed,
-            exitedHere,
-            lossPct,
-            avgSec
+        /* ==========================================
+           ABA 1: PLACAR COMPARATIVO A vs B vs C vs D vs E
+        =========================================== */
+        const baseForArena = getCohortFilteredSessions(true);
+        const varRows = ["A", "B", "C", "D", "E"].map((vKey) => {
+          const cat = VARIANT_CATALOG[vKey];
+          const vSess = baseForArena.filter((s) => ((s.variant || "A").toUpperCase()) === vKey);
+          const vis = vSess.length;
+          const st = vSess.filter(isSessionStarted).length;
+          const inter = vis > 0 ? (st / vis) * 100 : 0;
+          const of = vSess.filter(isSessionOfferReached).length;
+          const ret = st > 0 ? (of / st) * 100 : 0;
+          const ic = vSess.filter((s) => s.checkoutClicked).length;
+          const passIc = of > 0 ? (ic / of) * 100 : 0;
+          const paid = vSess.filter((s) => s.purchased).length;
+          const rev = vSess.reduce((a, s) => a + (s.purchaseValue || 0), 0);
+          const rpv = vis > 0 ? rev / vis : 0;
+          return { vKey, cat, vis, st, inter, of, ret, ic, passIc, paid, rev, rpv };
+        });
+
+        const bestRpv = Math.max(...varRows.filter((r) => r.vis >= 5).map((r) => r.rpv), 0);
+        const bestInter = Math.max(...varRows.filter((r) => r.vis >= 5).map((r) => r.inter), 0);
+
+        document.getElementById("arenaCompareBody").innerHTML = varRows.map((r) => {
+          const isLeader = r.vis >= 5 && ((bestRpv > 0 && r.rpv === bestRpv) || (bestRpv === 0 && bestInter > 0 && r.inter === bestInter));
+          return `
+            <tr style="${isLeader ? "background: var(--go-tint);" : ""}">
+              <td>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <strong style="color: var(--ink); font-size: 14px;">${escapeHtml(r.cat.name)}</strong>
+                  ${isLeader ? `<span class="bench-tag ok">LÍDER ATUAL</span>` : ""}
+                </div>
+                <div style="font-size: 12px; color: var(--ink-muted); margin-top: 2px;">${escapeHtml(r.cat.thesis)}</div>
+              </td>
+              <td class="num" style="font-weight: 800;">${r.vis}</td>
+              <td class="num"><span class="drop-pill ${r.vis === 0 ? "mid" : r.inter >= 70 ? "ok" : "high"}">${pctStr(r.st, r.vis)} (${r.st})</span></td>
+              <td class="num"><span class="drop-pill ${r.st === 0 ? "mid" : r.ret >= 60 ? "ok" : "mid"}">${pctStr(r.of, r.st)} (${r.of})</span></td>
+              <td class="num"><span class="drop-pill ${r.of === 0 ? "mid" : r.passIc >= 15 ? "ok" : "high"}">${pctStr(r.ic, r.of)} (${r.ic})</span></td>
+              <td class="num" style="font-weight: 800; color: var(--go);">${r.paid} (${pctStr(r.paid, r.ic)})</td>
+              <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(r.rev)}</td>
+              <td class="num" style="font-weight: 800;">${moneyBRL(r.rpv)}</td>
+              <td>
+                <button type="button" class="action-btn light inspect-var-btn" data-varkey="${r.vKey}" style="padding: 6px 10px; font-size: 12px;">
+                  Ver Gráfico
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".inspect-var-btn").forEach((btn) => {
+          btn.onclick = () => {
+            currentVarFilter = btn.dataset.varkey;
+            currentMainTab = "quiz";
+            selectedInspectorPage = 1;
+            document.querySelectorAll("[data-varfilter]").forEach((b) => {
+              b.classList.toggle("active-var", b.dataset.varfilter === currentVarFilter);
+            });
+            document.querySelectorAll(".main-tab-btn").forEach((b) => {
+              b.classList.toggle("active", b.dataset.maintab === "quiz");
+            });
+            renderAll();
           };
         });
 
-        /* Lista filtrada conforme modo: Por Pergunta (Capa + P1..P16 + Oferta) vs Todas as 28 Telas */
+        renderAbWeightsCards();
+
+        /* ==========================================
+           ABA 2: GRÁFICO POR PERGUNTA DA VERSÃO ATIVA
+        =========================================== */
+        /* Determina qual mapa de etapas usar no gráfico */
+        let activeStepsSchemaKey = currentVarFilter !== "ALL" ? currentVarFilter : "B";
+        if (currentVarFilter === "ALL" && sessions.length > 0) {
+          const vCounts = {};
+          sessions.forEach((s) => {
+            const vk = (s.variant || "A").toUpperCase();
+            vCounts[vk] = (vCounts[vk] || 0) + 1;
+          });
+          activeStepsSchemaKey = Object.entries(vCounts).sort((a, b) => b[1] - a[1])[0][0] || "B";
+        }
+
+        const schemaSteps = VARIANT_STEPS[activeStepsSchemaKey] || VARIANT_STEPS.B;
+        const schemaTotal = schemaSteps.length;
+        const chartSessions = currentVarFilter === "ALL"
+          ? sessions.filter((s) => ((s.variant || "A").toUpperCase()) === activeStepsSchemaKey)
+          : sessions;
+
+        document.getElementById("chartSectionTitle").textContent =
+          `Gráfico por Pergunta — ${VARIANT_CATALOG[activeStepsSchemaKey]?.name || "Quiz"} (${chartSessions.length} visitas nesta versão)`;
+
+        const cVis = chartSessions.length;
+        const cLeads = chartSessions.filter(isSessionStarted).length;
+        const cOffer = chartSessions.filter(isSessionOfferReached).length;
+        const cIc = chartSessions.filter((s) => s.checkoutClicked).length;
+        const cPaid = chartSessions.filter((s) => s.purchased).length;
+        const cRev = chartSessions.reduce((a, s) => a + (s.purchaseValue || 0), 0);
+        const cPassIc = cOffer > 0 ? (cIc / cOffer) * 100 : 0;
+
+        const allStepStats = schemaSteps.map((meta) => {
+          const p = meta.page;
+          const isLast = p === schemaTotal;
+          const reached = chartSessions.filter((s) => isLast ? isSessionOfferReached(s) : (s.maxPage || 1) >= p).length;
+          const completed = chartSessions.filter((s) => isLast ? !!s.checkoutClicked : ((s.maxPage || 1) > p || isSessionOfferReached(s))).length;
+          const exitedHere = Math.max(0, reached - completed);
+          const lossPct = reached > 0 ? (exitedHere / reached) * 100 : 0;
+          const dwellers = chartSessions.filter((s) => s.dwellByPage && s.dwellByPage[p] > 0);
+          const avgSec = dwellers.length ? dwellers.reduce((a, s) => a + s.dwellByPage[p], 0) / dwellers.length / 1000 : 0;
+          return { page: p, meta, reached, completed, exitedHere, lossPct, avgSec };
+        });
+
         const visibleSteps = stepViewMode === "questions"
           ? allStepStats.filter((st) => st.meta.isQuestion || st.meta.isKeyMilestone)
           : allStepStats;
 
-        const baseDenom = pctBaseMode === "starters" ? Math.max(1, leadsAcquired) : Math.max(1, totalVisitors);
+        const baseDenom = pctBaseMode === "starters" ? Math.max(1, cLeads) : Math.max(1, cVis);
 
-        /* ==========================================
-           1. RENDERIZAR GRÁFICO VISUAL DE COLUNAS
-        =========================================== */
         const chartEl = document.getElementById("visualStepChart");
-        if (totalVisitors === 0) {
-          chartEl.innerHTML = `<div style="width: 100%; text-align: center; padding: 60px 20px; color: var(--ink-muted); font-weight: 600;">Nenhum visitante registrado neste período/filtro ainda.</div>`;
+        if (cVis === 0) {
+          chartEl.innerHTML = `<div style="width: 100%; text-align: center; padding: 56px 20px; color: var(--ink-muted); font-weight: 600;">Nenhum visitante registrado nesta versão ainda. Use os botões "Isolar Versão" acima para alternar entre A, B, C, D ou E.</div>`;
         } else {
           const colsHtml = [];
-
           visibleSteps.forEach((st, idx) => {
-            /* No modo 'Por Pergunta', a queda entre colunas consecutivas mostra exatamente onde perdemos gente */
-            let countVal;
-            if (st.page === 1) {
-              countVal = metricMode === "answered" ? st.completed : st.reached;
-              if (stepViewMode === "questions" && metricMode === "reached") countVal = st.reached;
-            } else if (st.page === 28) {
-              countVal = st.reached; // Chegaram na Oferta
-            } else {
-              countVal = metricMode === "answered" ? st.completed : st.reached;
-            }
-
+            const isOffer = st.page === schemaTotal;
+            const countVal = isOffer ? st.reached : (metricMode === "answered" ? st.completed : st.reached);
             const prevVal = idx === 0
-              ? totalVisitors
-              : (visibleSteps[idx - 1].page === 28 ? visibleSteps[idx - 1].reached : (metricMode === "answered" ? visibleSteps[idx - 1].completed : visibleSteps[idx - 1].reached));
-
+              ? cVis
+              : (visibleSteps[idx - 1].page === schemaTotal
+                  ? visibleSteps[idx - 1].reached
+                  : (metricMode === "answered" ? visibleSteps[idx - 1].completed : visibleSteps[idx - 1].reached));
             const stepLossPct = idx === 0
-              ? (st.page === 1 && metricMode === "answered" ? st.lossPct : 0)
+              ? (metricMode === "answered" ? st.lossPct : 0)
               : (prevVal > 0 ? Math.max(0, ((prevVal - countVal) / prevVal) * 100) : 0);
 
-            const pctRaw = totalVisitors > 0 ? Math.min(100, (countVal / baseDenom) * 100) : 0;
-            const barColorClass = st.page === 28
-              ? "goal"
-              : stepLossPct > 9
-                ? "leak"
-                : stepLossPct > 5
-                  ? "warn"
-                  : "healthy";
-
-            const dropTagHtml = (idx === 0 && metricMode === "reached")
+            const pctRaw = Math.min(100, (countVal / baseDenom) * 100);
+            const barCls = isOffer ? "goal" : stepLossPct > 9 ? "leak" : stepLossPct > 5 ? "warn" : "healthy";
+            const flagHtml = (idx === 0 && metricMode === "reached")
               ? `<span class="vcol-drop-flag ok">Topo</span>`
               : `<span class="vcol-drop-flag ${stepLossPct > 5 ? "alert" : "ok"} num">-${stepLossPct.toFixed(1).replace(".", ",")}%</span>`;
 
             colsHtml.push(`
-              <button type="button" class="vcol ${selectedInspectorPage === st.page ? "selected" : ""}" data-inspage="${st.page}" title="${escapeHtml(st.meta.title)}">
-                ${dropTagHtml}
+              <button type="button" class="vcol ${selectedInspectorPage === st.page ? "selected" : ""}" data-inspage="${st.page}">
+                ${flagHtml}
                 <span class="vcol-pct num">${pctRaw.toFixed(0)}%</span>
                 <span class="vcol-count num">${countVal}</span>
-                <div class="vcol-track">
-                  <div class="vcol-fill ${barColorClass}" style="height: ${Math.max(3, pctRaw).toFixed(1)}%;"></div>
-                </div>
-                <span class="vcol-code">${st.meta.code}</span>
+                <div class="vcol-track"><div class="vcol-fill ${barCls}" style="height: ${Math.max(3, pctRaw).toFixed(1)}%;"></div></div>
+                <span class="vcol-code">${escapeHtml(st.meta.code)}</span>
                 <span class="vcol-short">${escapeHtml(st.meta.short)}</span>
               </button>
             `);
           });
 
-          /* Colunas finais de Checkout (IC) e Venda Paga */
-          const icPct = Math.min(100, (clickedIc / baseDenom) * 100);
-          const icDropFromOffer = fullFlowsOffer > 0 ? Math.max(0, ((fullFlowsOffer - clickedIc) / fullFlowsOffer) * 100) : 0;
+          const icPct = Math.min(100, (cIc / baseDenom) * 100);
           colsHtml.push(`
-            <button type="button" class="vcol ${selectedInspectorPage === 28 ? "selected" : ""}" data-inspage="28" title="Cliques no Botão de Checkout (Hubla)">
-              <span class="vcol-drop-flag ${passCheckoutFromOffer < 15 ? "alert" : "ok"} num">PV→IC ${pctStr(clickedIc, fullFlowsOffer)}</span>
+            <button type="button" class="vcol" data-inspage="${schemaTotal}">
+              <span class="vcol-drop-flag ${cPassIc < 15 ? "alert" : "ok"} num">PV→IC ${pctStr(cIc, cOffer)}</span>
               <span class="vcol-pct num" style="color: var(--go);">${icPct.toFixed(1).replace(".", ",")}%</span>
-              <span class="vcol-count num">${clickedIc}</span>
-              <div class="vcol-track">
-                <div class="vcol-fill goal" style="height: ${Math.max(3, icPct).toFixed(1)}%;"></div>
-              </div>
+              <span class="vcol-count num">${cIc}</span>
+              <div class="vcol-track"><div class="vcol-fill goal" style="height: ${Math.max(3, icPct).toFixed(1)}%;"></div></div>
               <span class="vcol-code" style="color: var(--go);">Checkout</span>
               <span class="vcol-short">Hubla IC</span>
-            </button>
-          `);
-
-          const paidPct = Math.min(100, (paidCount / baseDenom) * 100);
-          colsHtml.push(`
-            <button type="button" class="vcol" data-inspage="28" title="Compras Pagas na Hubla">
-              <span class="vcol-drop-flag ok num">Conv. ${pctStr(paidCount, clickedIc)}</span>
-              <span class="vcol-pct num" style="color: var(--go);">${paidPct.toFixed(1).replace(".", ",")}%</span>
-              <span class="vcol-count num">${paidCount}</span>
-              <div class="vcol-track">
-                <div class="vcol-fill goal" style="height: ${Math.max(3, paidPct).toFixed(1)}%;"></div>
-              </div>
-              <span class="vcol-code" style="color: var(--go);">Vendas</span>
-              <span class="vcol-short">Pagas</span>
             </button>
           `);
 
           chartEl.innerHTML = colsHtml.join("");
           chartEl.querySelectorAll(".vcol").forEach((btn) => {
             btn.onclick = () => {
-              selectedInspectorPage = parseInt(btn.dataset.inspage, 10) || 2;
+              selectedInspectorPage = parseInt(btn.dataset.inspage, 10) || 1;
               renderAll();
             };
           });
         }
 
-        renderStepInspector(sessions, totalVisitors, leadsAcquired, allStepStats);
+        /* Inspector da Etapa Clicada */
+        const inspBox = document.getElementById("stepInspectorBox");
+        const curSt = allStepStats.find((x) => x.page === selectedInspectorPage) || allStepStats[0];
+        if (!curSt || cVis === 0) {
+          inspBox.innerHTML = `<div><h3 style="font-family: var(--font-display); font-size: 15.5px; font-weight: 800;">Raio-X da Etapa</h3><p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">Clique em uma barra acima quando houver visitas nesta versão.</p></div>`;
+        } else {
+          const bd = getAnswerBreakdown(chartSessions, curSt.meta);
+          const rightHtml = bd && bd.items.length
+            ? `<div>
+                <div style="font-family: var(--font-display); font-size: 14px; font-weight: 800; margin-bottom: 10px;">Respostas nesta pergunta (${bd.respondents})</div>
+                <div class="rank-list">
+                  ${bd.items.map((it) => `
+                    <div class="rank-item">
+                      <div class="rank-top"><span>${escapeHtml(it.label)}</span><span class="rank-pct num">${it.pct.toFixed(1).replace(".", ",")}% (${it.count})</span></div>
+                      <div class="rank-track"><div class="rank-bar" style="width: ${Math.min(100, it.pct).toFixed(1)}%;"></div></div>
+                    </div>
+                  `).join("")}
+                </div>
+               </div>`
+            : `<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;">
+                <div style="font-family: var(--font-display); font-size: 14px; font-weight: 800; margin-bottom: 5px;">Dica de Otimização Nesta Tela</div>
+                <p style="font-size: 13px; color: var(--ink-secondary); line-height: 1.48;">${escapeHtml(curSt.meta.hint)}</p>
+               </div>`;
 
-        /* ==========================================
-           2. AUDITORIA AUTOMÁTICA DAS 5 REGRAS DA AULA
-        =========================================== */
-        const midStepsOver5 = allStepStats.filter((s) => s.page >= 2 && s.page <= 27 && s.reached >= 3 && s.lossPct > 5.0);
-        const fastSkips = allStepStats.filter((s) => s.page >= 2 && s.page <= 26 && s.avgSec > 0 && s.avgSec < 1.8);
+          inspBox.innerHTML = `
+            <div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                <span class="bench-tag neutral num">Etapa ${curSt.page}/${schemaTotal}</span>
+                <span class="bench-tag ${curSt.lossPct > 5 ? "bad" : "ok"} num">Perda: -${curSt.lossPct.toFixed(1).replace(".", ",")}%</span>
+              </div>
+              <h3 style="font-family: var(--font-display); font-size: 16.5px; font-weight: 800;">${escapeHtml(curSt.meta.title)}</h3>
+              <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">${escapeHtml(curSt.meta.hint)}</p>
+              <div class="inspector-stats">
+                <div class="mini-stat"><div class="mini-stat-label">Chegaram</div><div class="mini-stat-val num">${curSt.reached}</div></div>
+                <div class="mini-stat"><div class="mini-stat-label">Avançaram</div><div class="mini-stat-val num" style="color: var(--brand);">${curSt.completed}</div></div>
+                <div class="mini-stat"><div class="mini-stat-label">Saíram Aqui</div><div class="mini-stat-val num" style="color: var(--pain);">-${curSt.exitedHere}</div></div>
+                <div class="mini-stat"><div class="mini-stat-label">Tempo Médio</div><div class="mini-stat-val num">${curSt.avgSec > 0 ? curSt.avgSec.toFixed(1).replace(".", ",") + "s" : "—"}</div></div>
+              </div>
+            </div>
+            ${rightHtml}
+          `;
+        }
 
-        const rulesRows = [
-          {
-            name: "1. Taxa de Interação (Capa → P1)",
-            val: pctStr(leadsAcquired, totalVisitors) + ` (${leadsAcquired}/${totalVisitors})`,
-            target: "Acima de 70%",
-            status: totalVisitors === 0 ? ["Aguardando dados", "neutral"] : interactionRate >= 70 ? ["APROVADO", "ok"] : ["ATENÇÃO (< 70%)", "bad"],
-            advice: interactionRate >= 70 || totalVisitors === 0
-              ? "Boa conexão entre os criativos e a Capa! Mais de 70% de quem clica no anúncio entra no quiz."
-              : "Abaixo de 70%: ou a Capa não está conectada com a promessa do criativo, ou precisa quebrar mais o padrão. Lembrete: subidas/duplicações bruscas de campanha na Meta podem jogar bots nas primeiras horas."
-          },
-          {
-            name: "2. Perda Entre Etapas (P1 → T27)",
-            val: midStepsOver5.length === 0 ? "Nenhuma > 5%" : `${midStepsOver5.length} etapa(s) > 5%`,
-            target: "No máximo 5% / etapa",
-            status: totalVisitors === 0 ? ["Aguardando dados", "neutral"] : midStepsOver5.length === 0 ? ["APROVADO", "ok"] : [`CORRIGIR (${midStepsOver5.length})`, "bad"],
-            advice: midStepsOver5.length === 0
-              ? "Excelente fluidez! Nenhuma pergunta intermediária está perdendo mais de 5% dos leads."
-              : "Etapas perdendo mais de 5% agora: " + midStepsOver5.sort((a, b) => b.lossPct - a.lossPct).slice(0, 4).map((x) => `<strong>${x.meta.code} · ${x.meta.short} (-${x.lossPct.toFixed(1).replace(".", ",")}%)</strong>`).join(", ") + ". Simplifique ou encurte essas telas."
-          },
-          {
-            name: "3. Retenção até a Última Fase (T28)",
-            val: `${pctStr(fullFlowsOffer, leadsAcquired)} dos leads (${pctStr(fullFlowsOffer, totalVisitors)} total)`,
-            target: "Acima de 60%",
-            status: leadsAcquired === 0 ? ["Aguardando dados", "neutral"] : retentionFromLeads >= 60 ? ["APROVADO", "ok"] : ["BAIXA (< 60%)", "bad"],
-            advice: retentionFromLeads >= 60 || leadsAcquired === 0
-              ? "Retenção forte até a Oferta! Lembrete importante: retenção alta sozinha só vale dinheiro quando combinada com Passagem ao Checkout acima de 15%."
-              : "Você está perdendo gente demais no meio do caminho antes de verem o preço de R$ 47. Ataque as etapas vermelhas da tabela abaixo."
-          },
-          {
-            name: "4. Passam para o Checkout (IC)",
-            val: `${pctStr(clickedIc, fullFlowsOffer)} da PV (${pctStr(clickedIc, leadsAcquired)} dos leads)`,
-            target: "Acima de 15%",
-            status: fullFlowsOffer === 0 ? ["Aguardando dados", "neutral"] : passCheckoutFromOffer >= 15 ? ["APROVADO", "ok"] : ["ABAIXO DE 15%", "bad"],
-            advice: passCheckoutFromOffer >= 15 || fullFlowsOffer === 0
-              ? (passCheckoutFromOffer > 45 && paidCount === 0
-                  ? "Passagem muito alta sem venda proporcional pode indicar clique por curiosidade — confira se o preço R$ 47 está claro antes do botão."
-                  : "Boa passagem da Página de Oferta (Tela 28) para o Checkout da Hubla!")
-              : "Menos de 15% dos que leem a Tela 28 clicam em comprar: reforce a ancoragem de valor, os prints reais ou analise a rolagem da Tela 28 no Microsoft Clarity."
-          },
-          {
-            name: "5. Conversão do Checkout & Leitura",
-            val: `${pctStr(paidCount, clickedIc)} (${paidCount} vendas)`,
-            target: "Mín. 15% · Top 30%+",
-            status: clickedIc === 0 ? ["Aguardando cliques", "neutral"] : checkoutConvRate >= 30 ? ["OFERTA TOP (30%+)", "ok"] : checkoutConvRate >= 15 ? ["DENTRO DA META", "ok"] : ["REVISAR CHECKOUT", "warn"],
-            advice: (clickedIc > 0 && checkoutConvRate < 15)
-              ? "Conversão do checkout abaixo de 15%: revise o visual/confiança do checkout na Hubla, destaque do Pix imediato e eventuais vendas ainda não marcadas pelo Webhook."
-              : fastSkips.length > 0
-                ? `Conversão saudável. Atenção ao tempo de tela: leads estão passando em menos de 1,8s por ${fastSkips.map((f) => f.meta.code).join(", ")}.`
-                : "Ritmo de leitura engajado nas perguntas e conversão saudável para ticket de R$ 47."
-          }
+        /* Auditoria das 5 Regras */
+        const cInterRate = cVis > 0 ? (cLeads / cVis) * 100 : 0;
+        const cRetRate = cLeads > 0 ? (cOffer / cLeads) * 100 : 0;
+        const cConvRate = cIc > 0 ? (cPaid / cIc) * 100 : 0;
+        const midLeaks = allStepStats.filter((s) => s.page >= 2 && s.page < schemaTotal && s.reached >= 3 && s.lossPct > 5.0);
+
+        const auditRows = [
+          ["1. Taxa de Interação (Tela 01 → Etapa 02)", `${pctStr(cLeads, cVis)} (${cLeads}/${cVis})`, "Acima de 70%", cVis === 0 ? ["Sem dados", "neutral"] : cInterRate >= 70 ? ["APROVADO", "ok"] : ["ABAIXO DE 70%", "bad"], cInterRate >= 70 || cVis === 0 ? "Entrada saudável conectada aos criativos." : "Teste esta versão contra a Variante B (Segredo do Cortisol) ou Variante C (Zero Capa) na Arena!"],
+          ["2. Perda Máxima Entre Etapas", midLeaks.length === 0 ? "Nenhuma > 5%" : `${midLeaks.length} etapa(s) > 5%`, "Até 5% / etapa", cVis === 0 ? ["Sem dados", "neutral"] : midLeaks.length === 0 ? ["APROVADO", "ok"] : [`CORRIGIR (${midLeaks.length})`, "bad"], midLeaks.length === 0 ? "Nenhuma etapa intermediária está vazando acima de 5%." : "Vazamentos acima de 5%: " + midLeaks.map((x) => `${x.meta.code} (-${x.lossPct.toFixed(1).replace(".", ",")}%)`).join(", ")],
+          ["3. Retenção até a Oferta Final", `${pctStr(cOffer, cLeads)} dos leads`, "Acima de 60%", cLeads === 0 ? ["Sem dados", "neutral"] : cRetRate >= 60 ? ["APROVADO", "ok"] : ["BAIXA (< 60%)", "bad"], cRetRate >= 60 || cLeads === 0 ? "Mais de 60% de quem inicia chega na Oferta de R$ 47." : "Muitos leads desistindo antes da Oferta — compare com uma versão mais curta (C ou E)."],
+          ["4. Passam para o Checkout (IC)", `${pctStr(cIc, cOffer)} da PV`, "Acima de 15%", cOffer === 0 ? ["Sem dados", "neutral"] : cPassIc >= 15 ? ["APROVADO", "ok"] : ["ABAIXO DE 15%", "bad"], cPassIc >= 15 || cOffer === 0 ? "Boa passagem da Oferta para a Hubla." : "Teste a Variante D (Experimento Prático) para aumentar o desejo antes do preço."],
+          ["5. Conversão do Checkout Hubla", `${pctStr(cPaid, cIc)} (${cPaid} vendas)`, "15% a 30%+", cIc === 0 ? ["Sem cliques", "neutral"] : cConvRate >= 15 ? ["APROVADO", "ok"] : ["REVISAR", "warn"], `Receita acumulada nesta versão: ${moneyBRL(cRev)}.`]
         ];
 
-        document.getElementById("auditRulesBody").innerHTML = rulesRows.map((r) => `
+        document.getElementById("auditRulesBody").innerHTML = auditRows.map((r) => `
           <tr>
-            <td style="font-weight: 800; color: var(--ink);">${r.name}</td>
-            <td class="num" style="font-weight: 800;">${r.val}</td>
-            <td class="num" style="color: var(--ink-secondary); font-weight: 600;">${r.target}</td>
-            <td><span class="bench-tag ${r.status[1]}">${r.status[0]}</span></td>
-            <td style="font-size: 13px; color: var(--ink-secondary); line-height: 1.45;">${r.advice}</td>
+            <td style="font-weight: 800;">${r[0]}</td>
+            <td class="num" style="font-weight: 800;">${r[1]}</td>
+            <td class="num" style="color: var(--ink-secondary); font-weight: 600;">${r[2]}</td>
+            <td><span class="bench-tag ${r[3][1]}">${r[3][0]}</span></td>
+            <td style="font-size: 13px; color: var(--ink-secondary);">${r[4]}</td>
           </tr>
         `).join("");
 
-        /* ==========================================
-           3. TABELA AUTOMÁTICA ETAPA POR ETAPA (EXPANSÍVEL)
-        =========================================== */
-        const tbody = document.getElementById("funnelBody");
-        if (totalVisitors === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--ink-muted);">Nenhuma sessão registrada neste filtro.</td></tr>`;
+        /* Tabela Etapa por Etapa */
+        const fBody = document.getElementById("funnelBody");
+        if (cVis === 0) {
+          fBody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--ink-muted);">Sem sessões nesta versão ainda.</td></tr>`;
         } else {
-          const tableRows = [];
-
+          const rows = [];
           visibleSteps.forEach((st) => {
-            const pctVal = (metricMode === "answered" && st.page !== 28 ? st.completed : st.reached) / baseDenom * 100;
-            const pctClamped = Math.min(100, Math.max(0, pctVal));
-            const isOver5 = st.lossPct > 5.0 && st.page !== 28;
-            const isOfferLow = st.page === 28 && st.reached > 0 && passCheckoutFromOffer < 15;
-            const highlightLeak = isOver5 || isOfferLow;
-            const dwellInfo = classifyDwell(st.avgSec, st.meta.idealSec);
-            const canExpand = !!st.meta.answerKey;
-            const isExpanded = !!expandedTablePages[st.page];
+            const isOffer = st.page === schemaTotal;
+            const pctVal = Math.min(100, ((isOffer ? st.reached : (metricMode === "answered" ? st.completed : st.reached)) / baseDenom) * 100);
+            const isLeak = (!isOffer && st.lossPct > 5.0) || (isOffer && st.reached > 0 && cPassIc < 15);
+            const canExp = !!st.meta.answerKey;
+            const isExp = !!expandedTablePages[activeStepsSchemaKey + "_" + st.page];
+            const badge = isOffer
+              ? `<span class="drop-pill ${cPassIc >= 15 ? "ok" : "high"} num">${pctStr(cIc, st.reached)} vão p/ IC</span>`
+              : `<span class="drop-pill ${st.lossPct > 5 ? "high" : st.lossPct > 3 ? "mid" : "ok"} num">-${st.lossPct.toFixed(1).replace(".", ",")}%</span>`;
 
-            const lossBadge = st.page === 28
-              ? `<span class="drop-pill ${passCheckoutFromOffer >= 15 ? "ok" : "high"} num">${pctStr(clickedIc, st.reached)} vão p/ IC</span>`
-              : `<span class="drop-pill ${st.lossPct > 5 ? "high" : st.lossPct > 3 ? "mid" : "ok"} num">-${st.lossPct.toFixed(1).replace(".", ",")}% ${st.lossPct > 5 ? "· ALERTA" : "· OK"}</span>`;
-
-            tableRows.push(`
-              <tr class="${highlightLeak ? "leak-row" : ""} ${canExpand ? "clickable-row" : ""}" data-expandpage="${canExpand ? st.page : ""}">
+            rows.push(`
+              <tr class="${isLeak ? "leak-row" : ""} ${canExp ? "clickable-row" : ""}" data-exppage="${canExp ? st.page : ""}">
                 <td style="font-weight: 700;">
-                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <div style="display: flex; justify-content: space-between; gap: 8px;">
                     <span>${escapeHtml(st.meta.title)}</span>
-                    ${canExpand ? `<span style="font-size: 12px; color: var(--brand); font-weight: 800; white-space: nowrap;">${isExpanded ? "Ocultar ▴" : "Respostas ▾"}</span>` : ""}
+                    ${canExp ? `<span style="font-size: 12px; color: var(--brand); font-weight: 800;">${isExp ? "Ocultar ▴" : "Respostas ▾"}</span>` : ""}
                   </div>
                 </td>
                 <td>
                   <div style="display: flex; align-items: center; gap: 8px;">
-                    <div class="bar-wrap"><div class="bar-fill ${st.page === 28 ? "offer" : highlightLeak ? "leak" : ""}" style="width: ${pctClamped.toFixed(1)}%;"></div></div>
-                    <span class="num" style="font-weight: 800; font-size: 12.5px; min-width: 44px;">${pctClamped.toFixed(1).replace(".", ",")}%</span>
+                    <div class="bar-wrap"><div class="bar-fill ${isOffer ? "offer" : isLeak ? "leak" : ""}" style="width: ${pctVal.toFixed(1)}%;"></div></div>
+                    <span class="num" style="font-weight: 800; font-size: 12.5px; min-width: 44px;">${pctVal.toFixed(1).replace(".", ",")}%</span>
                   </div>
                 </td>
-                <td class="num" style="font-weight: 700;">${st.reached} <span style="color: var(--ink-muted); font-weight: 500; font-size: 12px;">(${pctStr(st.reached, totalVisitors)})</span></td>
-                <td class="num" style="font-weight: 800; color: var(--brand);">${st.completed} <span style="color: var(--ink-muted); font-weight: 500; font-size: 12px;">(${pctStr(st.completed, totalVisitors)})</span></td>
+                <td class="num" style="font-weight: 700;">${st.reached}</td>
+                <td class="num" style="font-weight: 800; color: var(--brand);">${st.completed}</td>
                 <td class="num" style="font-weight: 700; color: ${st.exitedHere > 0 ? "var(--pain)" : "var(--ink-muted)"};">${st.exitedHere > 0 ? "-" + st.exitedHere : "0"}</td>
-                <td>${lossBadge}</td>
-                <td class="num" style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${dwellInfo.label}</td>
+                <td>${badge}</td>
+                <td class="num" style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${classifyDwell(st.avgSec, st.meta.idealSec).label}</td>
               </tr>
             `);
 
-            if (canExpand && isExpanded) {
-              const bd = getAnswerBreakdownForPage(sessions, st.page);
-              const inner = bd && bd.items.length
-                ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;">
-                    ${bd.items.map((it) => `
-                      <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;">
-                        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700;">
-                          <span>${escapeHtml(it.label)}</span>
-                          <span class="num" style="color: var(--brand);">${it.pct.toFixed(1).replace(".", ",")}% (${it.count})</span>
-                        </div>
-                        <div class="rank-track" style="margin-top: 6px;">
-                          <div class="rank-bar" style="width: ${Math.min(100, it.pct).toFixed(1)}%;"></div>
-                        </div>
-                      </div>
-                    `).join("")}
-                   </div>`
-                : `<span style="font-size: 13px; color: var(--ink-muted);">Ainda sem respostas gravadas para esta pergunta.</span>`;
-
-              tableRows.push(`
+            if (canExp && isExp) {
+              const bd = getAnswerBreakdown(chartSessions, st.meta);
+              rows.push(`
                 <tr class="expand-row">
-                  <td colspan="7">${inner}</td>
+                  <td colspan="7">
+                    ${bd && bd.items.length
+                      ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
+                          ${bd.items.map((it) => `
+                            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;">
+                              <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700;">
+                                <span>${escapeHtml(it.label)}</span>
+                                <span class="num" style="color: var(--brand);">${it.pct.toFixed(1).replace(".", ",")}% (${it.count})</span>
+                              </div>
+                              <div class="rank-track" style="margin-top: 6px;"><div class="rank-bar" style="width: ${Math.min(100, it.pct).toFixed(1)}%;"></div></div>
+                            </div>
+                          `).join("")}
+                         </div>`
+                      : `<span style="font-size: 13px; color: var(--ink-muted);">Ainda sem respostas registradas.</span>`}
+                  </td>
                 </tr>
               `);
             }
           });
-
-          /* Linhas Finais de Checkout e Compra */
-          const icPctTop = Math.min(100, (clickedIc / baseDenom) * 100);
-          const paidPctTop = Math.min(100, (paidCount / baseDenom) * 100);
-          tableRows.push(`
-            <tr style="background: #f1f7fe;">
-              <td style="font-weight: 800; color: var(--brand);">Checkout · Passaram para a Hubla (IC)</td>
-              <td>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <div class="bar-wrap"><div class="bar-fill" style="width: ${icPctTop.toFixed(1)}%;"></div></div>
-                  <span class="num" style="font-weight: 800; font-size: 12.5px; min-width: 44px;">${icPctTop.toFixed(1).replace(".", ",")}%</span>
-                </div>
-              </td>
-              <td class="num" style="font-weight: 800;">${clickedIc}</td>
-              <td class="num" style="font-weight: 800; color: var(--go);">${paidCount} pagaram</td>
-              <td class="num" style="color: var(--pain); font-weight: 700;">-${Math.max(0, clickedIc - paidCount)} no checkout</td>
-              <td><span class="drop-pill ${passCheckoutFromOffer >= 15 ? "ok" : "high"} num">${pctStr(clickedIc, fullFlowsOffer)} da Oferta</span></td>
-              <td class="num" style="font-size: 12.5px; color: var(--ink-muted);">Meta: &ge; 15%</td>
-            </tr>
-            <tr style="background: var(--go-tint);">
-              <td style="font-weight: 800; color: var(--go);">Venda Aprovada (Hubla R$ 47)</td>
-              <td>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <div class="bar-wrap"><div class="bar-fill offer" style="width: ${paidPctTop.toFixed(1)}%;"></div></div>
-                  <span class="num" style="font-weight: 800; font-size: 12.5px; min-width: 44px; color: var(--go);">${paidPctTop.toFixed(1).replace(".", ",")}%</span>
-                </div>
-              </td>
-              <td class="num" style="font-weight: 800; color: var(--go);">${paidCount}</td>
-              <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(totalRevenue)}</td>
-              <td class="num">—</td>
-              <td><span class="drop-pill ${checkoutConvRate >= 15 ? "ok" : "mid"} num">Conv. IC: ${pctStr(paidCount, clickedIc)}</span></td>
-              <td class="num" style="font-size: 12.5px; color: var(--go); font-weight: 700;">Meta: &ge; 15% a 30%</td>
-            </tr>
-          `);
-
-          tbody.innerHTML = tableRows.join("");
-          tbody.querySelectorAll("tr[data-expandpage]").forEach((tr) => {
-            const p = parseInt(tr.dataset.expandpage, 10);
+          fBody.innerHTML = rows.join("");
+          fBody.querySelectorAll("tr[data-exppage]").forEach((tr) => {
+            const p = parseInt(tr.dataset.exppage, 10);
             if (!p) return;
             tr.onclick = () => {
-              expandedTablePages[p] = !expandedTablePages[p];
+              const key = activeStepsSchemaKey + "_" + p;
+              expandedTablePages[key] = !expandedTablePages[key];
               selectedInspectorPage = p;
               renderAll();
             };
           });
         }
 
-        /* ==========================================
-           4. VOZ DO CLIENTE + HORÁRIOS
-        =========================================== */
-        const painCounts = {}, desireCounts = {}, barrierCounts = {}, zoneCounts = {};
-        let ansPain = 0, ansGoals = 0, ansBar = 0, ansZone = 0;
+        /* VoC */
+        const painCounts = {}, barrierCounts = {};
+        let pBase = 0, bBase = 0;
         sessions.forEach((s) => {
           const a = s.answers || {};
-          if (a.dayImpact || a.mindState) ansPain++;
-          if (a.dayImpact) painCounts["imp_" + a.dayImpact] = (painCounts["imp_" + a.dayImpact] || 0) + 1;
-          if (a.mindState) painCounts["mind_" + a.mindState] = (painCounts["mind_" + a.mindState] || 0) + 1;
-          if (Array.isArray(a.goals) && a.goals.length) { ansGoals++; a.goals.forEach((g) => { desireCounts[g] = (desireCounts[g] || 0) + 1; }); }
-          if (Array.isArray(a.barriers) && a.barriers.length) { ansBar++; a.barriers.forEach((b) => { barrierCounts[b] = (barrierCounts[b] || 0) + 1; }); }
-          if (Array.isArray(a.bodyZones) && a.bodyZones.length) { ansZone++; a.bodyZones.forEach((z) => { zoneCounts[z] = (zoneCounts[z] || 0) + 1; }); }
+          if (a.mindState || a.dayImpact) pBase++;
+          if (a.mindState) painCounts["m_" + a.mindState] = (painCounts["m_" + a.mindState] || 0) + 1;
+          if (a.dayImpact) painCounts["d_" + a.dayImpact] = (painCounts["d_" + a.dayImpact] || 0) + 1;
+          if (Array.isArray(a.barriers) && a.barriers.length) {
+            bBase++;
+            a.barriers.forEach((b) => { barrierCounts[b] = (barrierCounts[b] || 0) + 1; });
+          }
         });
-
-        const mergedPainLabels = {};
-        Object.entries(LABELS.dayImpact).forEach(([k, v]) => { mergedPainLabels["imp_" + k] = v; });
-        Object.entries(LABELS.mindState).forEach(([k, v]) => { mergedPainLabels["mind_" + k] = v; });
-
-        renderRankList("painRank", painCounts, mergedPainLabels, Math.max(ansPain, 1), "pain");
-        renderRankList("desireRank", desireCounts, LABELS.goals, Math.max(ansGoals, 1), "green");
-        renderRankList("barrierRank", barrierCounts, LABELS.barriers, Math.max(ansBar, 1), "");
-        renderRankList("zoneRank", zoneCounts, LABELS.bodyZones, Math.max(ansZone, 1), "");
-
-        const buckets = [
-          { label: "Madrugada (00h às 05h)", match: (h) => h >= 0 && h < 5, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 },
-          { label: "Noite na Cama (21h às 23h59)", match: (h) => h >= 21 && h <= 23, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 },
-          { label: "Tarde (12h às 20h59)", match: (h) => h >= 12 && h < 21, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 },
-          { label: "Manhã Pós-Insônia (05h às 11h59)", match: (h) => h >= 5 && h < 12, v: 0, st: 0, of: 0, ic: 0, paid: 0, rev: 0 }
-        ];
-        sessions.forEach((s) => {
-          const h = typeof s.hour === "number" ? s.hour : 22;
-          const b = buckets.find((x) => x.match(h)) || buckets[1];
-          b.v++;
-          if ((s.maxPage || 1) >= 2) b.st++;
-          if ((s.maxPage || 1) >= 28) b.of++;
-          if (s.checkoutClicked) b.ic++;
-          if (s.purchased) { b.paid++; b.rev += (s.purchaseValue || 47); }
-        });
-        document.getElementById("hourTableBody").innerHTML = buckets.map((b) => `
-          <tr>
-            <td style="font-weight: 700;">${b.label}</td>
-            <td class="num" style="font-weight: 700;">${b.v}</td>
-            <td class="num">${pctStr(b.st, b.v)}</td>
-            <td class="num">${pctStr(b.of, b.st)} (${b.of})</td>
-            <td class="num">${b.ic} (${pctStr(b.ic, b.of)})</td>
-            <td class="num" style="font-weight: 800; color: var(--go);">${b.paid}</td>
-            <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(b.rev)}</td>
-          </tr>
-        `).join("");
+        const pDict = {};
+        Object.entries(LABELS.mindState).forEach(([k, v]) => { pDict["m_" + k] = v; });
+        Object.entries(LABELS.dayImpact).forEach(([k, v]) => { pDict["d_" + k] = v; });
+        renderRankList("painRank", painCounts, pDict, pBase, "pain");
+        renderRankList("barrierRank", barrierCounts, LABELS.barriers, bBase, "");
 
         /* ==========================================
-           5. ABA 2: PLANILHA DE LEADS ETAPA A ETAPA (INLEAD)
+           ABA 3: PLANILHA DE LEADS (ESTILO INLEAD)
         =========================================== */
         const q = leadSearchQuery.trim().toLowerCase();
-        const searchedLeads = q
+        const searched = q
           ? sessions.filter((s) => {
               const a = s.answers || {};
-              const hay = [
-                a.name, a.age, a.mindState, a.dayImpact,
-                s.utm_campaign, s.utm_medium, s.utm_content, s.id
-              ].join(" ").toLowerCase();
-              return hay.includes(q);
+              return [a.name, s.variant, a.age, a.mindState, s.utm_campaign, s.utm_content, s.id].join(" ").toLowerCase().includes(q);
             })
           : sessions;
 
-        const matrixSlice = searchedLeads.slice(0, 120);
-        document.getElementById("leadsMatrixCount").textContent =
-          `Mostrando ${matrixSlice.length} de ${searchedLeads.length} leads`;
+        const slice = searched.slice(0, 120);
+        document.getElementById("leadsMatrixCount").textContent = `Mostrando ${slice.length} de ${searched.length} leads`;
 
-        function stepCell(s, page, valText) {
-          const mp = s.maxPage || 1;
-          const dw = s.dwellByPage && s.dwellByPage[page] ? (s.dwellByPage[page] / 1000).toFixed(0) + "s" : "";
-          if (mp < page) return `<td class="cell-empty">—</td>`;
-          if (mp === page && page < 28) {
-            return `<td class="cell-exit" title="Abandonou na Tela ${page}">Saiu aqui ${dw ? "(" + dw + ")" : ""}</td>`;
-          }
-          return `<td class="cell-ans" title="${escapeHtml(valText || "Concluído")}">${escapeHtml(valText || "Clicou")}</td>`;
-        }
-
-        const matrixBody = document.getElementById("leadsMatrixBody");
-        if (!matrixSlice.length) {
-          matrixBody.innerHTML = `<tr><td colspan="19" style="text-align: center; padding: 26px; color: var(--ink-muted);">Nenhum lead encontrado para este filtro.</td></tr>`;
+        const mBody = document.getElementById("leadsMatrixBody");
+        if (!slice.length) {
+          mBody.innerHTML = `<tr><td colspan="11" style="text-align: center; padding: 24px; color: var(--ink-muted);">Nenhum lead neste recorte.</td></tr>`;
         } else {
-          matrixBody.innerHTML = matrixSlice.map((s) => {
+          mBody.innerHTML = slice.map((s) => {
             const a = s.answers || {};
-            const mp = s.maxPage || 1;
+            const vk = (s.variant || "A").toUpperCase();
+            const tot = getSessionTotalSteps(s);
+            const reachedOf = isSessionOfferReached(s);
             const dtStr = s.startedAt
               ? new Date(s.startedAt).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
-              : (typeof s.hour === "number" ? `${String(s.hour).padStart(2, "0")}h` : "—");
+              : "—";
 
-            const statusBadge = s.purchased
+            const statusTag = s.purchased
               ? `<span class="status-tag paid">PAGO ${moneyBRL(s.purchaseValue || 47)}</span>`
               : s.checkoutClicked
                 ? `<span class="status-tag ic">Checkout</span>`
-                : mp >= 28
+                : reachedOf
                   ? `<span class="status-tag offer">Viu Oferta</span>`
-                  : `<span class="status-tag mid">Saiu T${String(mp).padStart(2, "0")}</span>`;
+                  : `<span class="status-tag mid">Saiu T${String(s.maxPage || 1).padStart(2, "0")}/${tot}</span>`;
 
             const markBtn = currentMode === "cloud" && !s.purchased
               ? `<button type="button" class="mark-paid-btn" data-sid="${escapeHtml(s.id)}" style="margin-left: 6px; border: 1px solid var(--go-border); background: var(--go-tint); color: var(--go); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer;">+ Venda</button>`
               : "";
-
-            const zonesTxt = Array.isArray(a.bodyZones) && a.bodyZones.length ? `${a.bodyZones.length} sinal(is)` : "";
-            const barTxt = Array.isArray(a.barriers) && a.barriers.length ? `${a.barriers.length} barreira(s)` : "";
-            const goalTxt = Array.isArray(a.goals) && a.goals.length ? `${a.goals.length} meta(s)` : "";
-            const calcTxt = mp > 18 ? `${a.latencyMin || 60}m→${a.desiredLatencyMin || 10}m (${a.hoursSlept || 5.5}h)` : "";
-            const offerDw = s.dwellByPage && s.dwellByPage[28] ? `${Math.round(s.dwellByPage[28] / 1000)}s na PV` : "Viu PV";
-
-            const offerTd = mp < 28
-              ? `<td class="cell-empty">—</td>`
-              : (!s.checkoutClicked ? `<td class="cell-exit">Leu e saiu (${offerDw})</td>` : `<td class="cell-pass">${offerDw}</td>`);
-
-            const icTd = s.purchased
-              ? `<td class="cell-pass">COMPROU (${moneyBRL(s.purchaseValue || 47)})</td>`
-              : s.checkoutClicked
-                ? `<td class="cell-ans" style="color: var(--brand); font-weight: 800;">Clicou Checkout</td>`
-                : `<td class="cell-empty">—</td>`;
 
             return `
               <tr>
                 <td class="sticky-lead">
                   <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
                     <div>
-                      <div style="font-weight: 800; color: var(--ink);">${escapeHtml(a.name || "Visitante s/ nome")}</div>
+                      <div style="font-weight: 800; color: var(--ink);">${escapeHtml(a.name || "Visitante s/ nome")} <span style="color: var(--brand);">[Quiz ${vk}]</span></div>
                       <div class="num" style="font-size: 12px; color: var(--ink-muted);">${dtStr}</div>
                     </div>
-                    <div>${statusBadge}${markBtn}</div>
+                    <div>${statusTag}${markBtn}</div>
                   </div>
                 </td>
-                ${mp === 1 ? `<td class="cell-exit">Saiu na Capa</td>` : `<td class="cell-pass">Iniciou</td>`}
-                ${stepCell(s, 2, a.age)}
-                ${stepCell(s, 3, SHORT_LABELS.mindState[a.mindState] || a.mindState)}
-                ${stepCell(s, 4, zonesTxt)}
-                ${stepCell(s, 7, a.name)}
-                ${stepCell(s, 8, SHORT_LABELS.dayImpact[a.dayImpact] || a.dayImpact)}
-                ${stepCell(s, 9, SHORT_LABELS.pastAttempts[a.pastAttempts] || a.pastAttempts)}
-                ${stepCell(s, 11, barTxt)}
-                ${stepCell(s, 13, goalTxt)}
-                ${stepCell(s, 14, SHORT_LABELS.wakeFrequency[a.wakeFrequency] || a.wakeFrequency)}
-                ${mp < 16 ? `<td class="cell-empty">—</td>` : (mp >= 16 && mp <= 18 ? `<td class="cell-exit">Saiu T${mp}</td>` : `<td class="cell-ans num">${escapeHtml(calcTxt)}</td>`)}
-                ${stepCell(s, 19, SHORT_LABELS.routine[a.routine] || a.routine)}
-                ${stepCell(s, 20, SHORT_LABELS.preBedHabit[a.preBedHabit] || a.preBedHabit)}
-                ${stepCell(s, 22, SHORT_LABELS.commitment[a.commitment] || a.commitment)}
-                ${stepCell(s, 23, SHORT_LABELS.firstResult[a.firstResult] || a.firstResult)}
-                ${offerTd}
-                ${icTd}
-                <td style="font-size: 12px; color: var(--ink-secondary);" title="${escapeHtml((s.utm_campaign || "direto") + " / " + (s.utm_medium || "") + " / " + (s.utm_content || ""))}">
-                  <strong>${escapeHtml(s.utm_content || "direto")}</strong> · ${escapeHtml(s.utm_campaign || "direto")}
-                </td>
+                ${!isSessionStarted(s) ? `<td class="cell-exit">Saiu na T01</td>` : `<td class="cell-pass">Iniciou</td>`}
+                <td class="${a.mindState ? "cell-ans" : "cell-empty"}">${escapeHtml(SHORT_LABELS.mindState[a.mindState] || a.mindState || "—")}</td>
+                <td class="${a.age ? "cell-ans num" : "cell-empty"}">${escapeHtml(a.age || "—")}</td>
+                <td class="${a.dayImpact ? "cell-ans" : "cell-empty"}">${escapeHtml(SHORT_LABELS.dayImpact[a.dayImpact] || a.dayImpact || "—")}</td>
+                <td class="cell-ans">${Array.isArray(a.barriers) && a.barriers.length ? a.barriers.length + " item(ns)" : (a.pastAttempts || "—")}</td>
+                <td class="cell-ans">${escapeHtml(SHORT_LABELS.wakeFrequency[a.wakeFrequency] || a.wakeFrequency || "—")}</td>
+                <td class="cell-ans num">${a.latencyMin ? a.latencyMin + " min" : "—"}</td>
+                ${!reachedOf ? `<td class="cell-empty">—</td>` : (!s.checkoutClicked ? `<td class="cell-exit">Saiu na PV</td>` : `<td class="cell-pass">Avançou IC</td>`)}
+                ${s.purchased ? `<td class="cell-pass">COMPROU (${moneyBRL(s.purchaseValue || 47)})</td>` : s.checkoutClicked ? `<td class="cell-ans" style="color: var(--brand); font-weight: 800;">Clicou Checkout</td>` : `<td class="cell-empty">—</td>`}
+                <td style="font-size: 12px; color: var(--ink-secondary);"><strong>${escapeHtml(s.utm_content || "direto")}</strong> · ${escapeHtml(s.utm_campaign || "direto")}</td>
               </tr>
             `;
           }).join("");
 
-          matrixBody.querySelectorAll(".mark-paid-btn").forEach((btn) => {
+          mBody.querySelectorAll(".mark-paid-btn").forEach((btn) => {
             btn.onclick = async () => {
               const sid = btn.dataset.sid;
               const valStr = window.prompt("Valor da venda aprovada na Hubla (R$):", "47");
               if (!valStr) return;
               const val = parseFloat(valStr.replace(",", ".")) || 47;
               const pin = localStorage.getItem(PIN_STORAGE_KEY) || "";
-              btn.textContent = "...";
               const resp = await fetch("/api/mark-sale", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "x-admin-pin": pin },
                 body: JSON.stringify({ sessionId: sid, purchased: true, value: val })
               });
               if (resp.ok) loadCloudData();
-              else alert("Não foi possível registrar a venda.");
+              else alert("Não foi possível salvar a venda.");
             };
           });
         }
 
         /* ==========================================
-           6. ABA 3: EXPLORADOR DE UTMs & COMPRAS
+           ABA 4: EXPLORADOR DE UTMs & COMPRAS
         =========================================== */
         const dimHeaders = {
           utm_campaign: "Nome da Campanha (utm_campaign)",
@@ -2624,16 +2468,8 @@
 
         const drillBar = document.getElementById("drilldownBar");
         if (drillFilter) {
-          drillBar.innerHTML = `
-            <span class="drill-chip">
-              Filtrado por: ${escapeHtml(drillFilter.value)}
-              <button type="button" id="clearDrillBtn" aria-label="Remover filtro">×</button>
-            </span>
-          `;
-          document.getElementById("clearDrillBtn").onclick = () => {
-            drillFilter = null;
-            renderAll();
-          };
+          drillBar.innerHTML = `<span class="drill-chip">Filtrado por: ${escapeHtml(drillFilter.value)} <button type="button" id="clearDrillBtn">×</button></span>`;
+          document.getElementById("clearDrillBtn").onclick = () => { drillFilter = null; renderAll(); };
         } else {
           drillBar.innerHTML = "";
         }
@@ -2645,32 +2481,33 @@
           const g = groups[key];
           g.rows.push(s);
           g.visits++;
-          if ((s.maxPage || 1) >= 2) g.started++;
-          if ((s.maxPage || 1) >= 28) g.offer++;
+          if (isSessionStarted(s)) g.started++;
+          if (isSessionOfferReached(s)) g.offer++;
           if (s.checkoutClicked) g.ic++;
-          if (s.purchased) {
-            g.paid++;
-            g.rev += (s.purchaseValue || 47);
-          }
+          if (s.purchased) { g.paid++; g.rev += (s.purchaseValue || 47); }
         });
 
         const sortedUtms = Object.entries(groups).sort((a, b) => b[1].rev - a[1].rev || b[1].ic - a[1].ic || b[1].visits - a[1].visits);
         document.getElementById("utmExplorerBody").innerHTML = sortedUtms.length
           ? sortedUtms.map(([name, g]) => {
               const interPct = g.visits > 0 ? (g.started / g.visits) * 100 : 0;
+              const topMind = (() => {
+                const mc = {};
+                g.rows.forEach((r) => { if (r.answers?.mindState) mc[r.answers.mindState] = (mc[r.answers.mindState] || 0) + 1; });
+                const top = Object.entries(mc).sort((a, b) => b[1] - a[1])[0];
+                return top ? (SHORT_LABELS.mindState[top[0]] || top[0]) : "—";
+              })();
               return `
                 <tr class="clickable-row" data-drillval="${escapeHtml(name)}">
                   <td style="font-weight: 800; color: var(--brand);">${escapeHtml(name)}</td>
                   <td class="num" style="font-weight: 700;">${g.visits}</td>
-                  <td class="num">
-                    <span class="drop-pill ${interPct >= 70 ? "ok" : "high"}">${pctStr(g.started, g.visits)}</span>
-                  </td>
+                  <td class="num"><span class="drop-pill ${interPct >= 70 ? "ok" : "high"}">${pctStr(g.started, g.visits)}</span></td>
                   <td class="num">${pctStr(g.offer, g.started)} (${g.offer})</td>
                   <td class="num" style="font-weight: 700;">${g.ic} (${pctStr(g.ic, g.offer)})</td>
                   <td class="num" style="font-weight: 800; color: var(--go);">${g.paid}</td>
                   <td class="num" style="font-weight: 700;">${pctStr(g.paid, g.ic)}</td>
                   <td class="num" style="font-weight: 800; color: var(--go);">${moneyBRL(g.rev)}</td>
-                  <td style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${escapeHtml(getTopPainForGroup(g.rows))}</td>
+                  <td style="font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">${escapeHtml(topMind)}</td>
                 </tr>
               `;
             }).join("")
@@ -2679,29 +2516,31 @@
         document.querySelectorAll("#utmExplorerBody .clickable-row").forEach((tr) => {
           tr.onclick = () => {
             const val = tr.dataset.drillval;
-            if (currentUtmDim === "utm_campaign") {
-              drillFilter = { key: "utm_campaign", value: val };
-              currentUtmDim = "utm_medium";
-            } else if (currentUtmDim === "utm_medium") {
-              drillFilter = { key: "utm_medium", value: val };
-              currentUtmDim = "utm_content";
-            } else {
-              drillFilter = { key: currentUtmDim, value: val };
-            }
-            document.querySelectorAll(".subtab-btn").forEach((b) => {
-              b.classList.toggle("active", b.dataset.utmdim === currentUtmDim);
-            });
+            if (currentUtmDim === "utm_campaign") { drillFilter = { key: "utm_campaign", value: val }; currentUtmDim = "utm_medium"; }
+            else if (currentUtmDim === "utm_medium") { drillFilter = { key: "utm_medium", value: val }; currentUtmDim = "utm_content"; }
+            else { drillFilter = { key: currentUtmDim, value: val }; }
+            document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.utmdim === currentUtmDim));
             renderAll();
           };
         });
       }
 
-      /* Listeners de Navegação e Filtros */
+      /* Listeners Globais */
       document.querySelectorAll(".main-tab-btn").forEach((btn) => {
         btn.onclick = () => {
           currentMainTab = btn.dataset.maintab;
           document.querySelectorAll(".main-tab-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll("[data-varfilter]").forEach((btn) => {
+        btn.onclick = () => {
+          currentVarFilter = btn.dataset.varfilter;
+          selectedInspectorPage = 1;
+          document.querySelectorAll("[data-varfilter]").forEach((b) => b.classList.remove("active-var"));
+          btn.classList.add("active-var");
           renderAll();
         };
       });
@@ -2747,123 +2586,77 @@
         };
       });
 
-      document.getElementById("modeCloudBtn").onclick = () => {
-        currentMode = "cloud";
-        drillFilter = null;
-        syncModeButtons();
-        loadCloudData();
-      };
+      document.getElementById("modeCloudBtn").onclick = () => { currentMode = "cloud"; drillFilter = null; syncModeButtons(); loadCloudData(); };
+      document.getElementById("modeDemoBtn").onclick = () => { currentMode = "demo"; drillFilter = null; syncModeButtons(); renderAll(); };
+      document.getElementById("modeLiveBtn").onclick = () => { currentMode = "live"; drillFilter = null; syncModeButtons(); renderAll(); };
+      document.getElementById("refreshCloudBtn").onclick = () => { if (currentMode === "cloud") loadCloudData(); else renderAll(); };
+      document.getElementById("daysSelect").onchange = () => { if (currentMode === "cloud") loadCloudData(); };
 
-      document.getElementById("modeDemoBtn").onclick = () => {
-        currentMode = "demo";
-        drillFilter = null;
-        syncModeButtons();
-        renderAll();
-      };
-
-      document.getElementById("modeLiveBtn").onclick = () => {
-        currentMode = "live";
-        drillFilter = null;
-        syncModeButtons();
-        renderAll();
-      };
-
-      document.getElementById("refreshCloudBtn").onclick = () => {
-        if (currentMode === "cloud") loadCloudData();
-        else renderAll();
-      };
-
-      document.getElementById("daysSelect").onchange = () => {
-        if (currentMode === "cloud") loadCloudData();
-      };
-
-      document.querySelectorAll(".cohort-pill").forEach((btn) => {
+      document.querySelectorAll("[data-cohort]").forEach((btn) => {
         btn.onclick = () => {
           currentCohort = btn.dataset.cohort;
-          document.querySelectorAll(".cohort-pill").forEach((b) => b.classList.remove("active", "active-paid"));
+          document.querySelectorAll("[data-cohort]").forEach((b) => b.classList.remove("active", "active-paid"));
           btn.classList.add(currentCohort === "paid" ? "active-paid" : "active");
           renderAll();
         };
       });
 
       document.getElementById("copyWebhookBtn").onclick = () => {
-        const wh = document.getElementById("hublaWebhookUrl").textContent;
-        navigator.clipboard?.writeText(wh);
+        navigator.clipboard?.writeText(document.getElementById("hublaWebhookUrl").textContent);
         const btn = document.getElementById("copyWebhookBtn");
         btn.textContent = "Copiado!";
-        setTimeout(() => { btn.textContent = "Copiar Webhook"; }, 1800);
+        setTimeout(() => { btn.textContent = "Copiar Webhook"; }, 1600);
       };
 
       document.getElementById("copyUtmBtn").onclick = () => {
-        const raw = "utm_source=meta&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}&utm_term={{placement}}";
-        navigator.clipboard?.writeText(raw);
+        navigator.clipboard?.writeText("utm_source=meta&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}&utm_term={{placement}}");
         const btn = document.getElementById("copyUtmBtn");
         btn.textContent = "Copiado!";
-        setTimeout(() => { btn.textContent = "Copiar Código"; }, 1800);
+        setTimeout(() => { btn.textContent = "Copiar Código"; }, 1600);
       };
 
-      document.getElementById("clearLiveBtn").onclick = () => {
-        localStorage.removeItem(STORAGE_KEY);
-        renderAll();
-      };
+      document.getElementById("clearLiveBtn").onclick = () => { localStorage.removeItem(STORAGE_KEY); renderAll(); };
 
       document.getElementById("exportCsvBtn").onclick = () => {
-        const rows = getFilteredSessions();
-        const header = [
-          "id", "data_hora", "nome", "tela_maxima", "clicou_checkout", "comprou_hubla", "valor_pago",
-          "p1_idade", "p2_cabeca", "p3_corpo", "p5_dor_dia", "p6_tentativas", "p7_barreiras", "p8_desejos",
-          "p9_madrugada", "p10_min_cama", "p11_horas_sono", "p12_meta_min", "p13_rotina", "p14_pre_sono",
-          "p15_pacto", "p16_primeiro_resultado", "utm_campaign", "utm_medium", "utm_content", "utm_term"
-        ];
+        const rows = getCohortFilteredSessions(false);
+        const header = ["id", "versao_quiz", "data_hora", "nome", "tela_maxima", "chegou_oferta", "clicou_checkout", "comprou_hubla", "valor_pago", "idade", "cabeca_cama", "dor_dia", "madrugada", "utm_campaign", "utm_medium", "utm_content"];
         const csv = [
           header.join(","),
           ...rows.map((s) => {
             const a = s.answers || {};
             return [
               s.id,
+              s.variant || "A",
               `"${s.startedAt || ""}"`,
               `"${(a.name || "").replace(/"/g, '""')}"`,
               s.maxPage || 1,
+              isSessionOfferReached(s) ? "SIM" : "NAO",
               s.checkoutClicked ? "SIM" : "NAO",
               s.purchased ? "SIM" : "NAO",
               s.purchaseValue || 0,
               a.age || "",
               a.mindState || "",
-              `"${(a.bodyZones || []).join(";")}"`,
               a.dayImpact || "",
-              a.pastAttempts || "",
-              `"${(a.barriers || []).join(";")}"`,
-              `"${(a.goals || []).join(";")}"`,
               a.wakeFrequency || "",
-              a.latencyMin ?? "",
-              a.hoursSlept ?? "",
-              a.desiredLatencyMin ?? "",
-              a.routine || "",
-              a.preBedHabit || "",
-              a.commitment || "",
-              a.firstResult || "",
               `"${s.utm_campaign || "direto"}"`,
               `"${s.utm_medium || ""}"`,
-              `"${s.utm_content || "direto"}"`,
-              `"${s.utm_term || ""}"`
+              `"${s.utm_content || "direto"}"`
             ].join(",");
           })
         ].join("\n");
-
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `analytics-nervo-vago-${currentMode}.csv`;
+        link.download = `arena-ab-sono-perfeito-${currentMode}.csv`;
         link.click();
         URL.revokeObjectURL(url);
       };
 
-      window.addEventListener("storage", (ev) => {
-        if (ev.key === STORAGE_KEY) renderAll();
-      });
+      window.addEventListener("storage", (ev) => { if (ev.key === STORAGE_KEY) renderAll(); });
 
       renderAll();
+      fetchAbWeights();
       loadCloudData();
     })();
   </script>
